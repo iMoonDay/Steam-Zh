@@ -468,7 +468,14 @@ export async function batch(ids, action, name, bulk = false) {
     );
   } else {
     check(
-      ["manual", "lock", "auto", "original", "unlock"].includes(action),
+      [
+        "manual",
+        "clearManualName",
+        "lock",
+        "auto",
+        "original",
+        "unlock",
+      ].includes(action),
       "未知操作",
     );
     await write(
@@ -480,7 +487,9 @@ export async function batch(ids, action, name, bulk = false) {
           const row = resolve(s, id, s.games[id]?.original);
           if (
             (action === "lock" && !row.choice) ||
-            (row.mode === "locked" && !["unlock", "manual"].includes(action)) ||
+            (action === "clearManualName" && !row.manualName) ||
+            (row.mode === "locked" &&
+              !["unlock", "manual", "clearManualName"].includes(action)) ||
             (action === "auto" && row.mode === "auto") ||
             (action === "original" && row.mode === "original") ||
             (action === "unlock" && row.mode !== "locked")
@@ -497,7 +506,10 @@ export async function batch(ids, action, name, bulk = false) {
               locked: false,
               updated_at,
             };
-            if (row.mode !== "locked") rules[id] = null;
+            if (row.mode !== "locked")
+              rules[id] = { mode: "source", library: "manual", updated_at };
+          } else if (action === "clearManualName") {
+            manual[id] = null;
           } else if (action === "lock") {
             rules[id] = {
               mode: "locked",
@@ -507,7 +519,11 @@ export async function batch(ids, action, name, bulk = false) {
               label: row.choice.label,
               library: previous?.library,
             };
-          } else if (action === "unlock" && previous.library) {
+          } else if (
+            action === "unlock" &&
+            previous.library &&
+            (previous.library !== "manual" || row.manualName)
+          ) {
             rules[id] = {
               mode: "source",
               library: previous.library,

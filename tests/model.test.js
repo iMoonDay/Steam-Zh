@@ -109,23 +109,23 @@ test("per-game source follows title edits and falls back while unavailable", () 
   delete s.libs.a.entries[220];
   assert.equal(resolve(s, "220").choice.library, "b");
 });
-test("identical titles use the highest priority source without changing a saved preference", () => {
+test("identical titles retain distinct libraries and the selected source", () => {
   const s = init();
   s.heyboxCache[220].name = "甲";
   s.rules[220] = { mode: "source", library: "heybox" };
   const row = resolve(s, "220");
   assert.deepEqual(
     row.candidates.map((c) => c.library),
-    ["b", "a"],
+    ["b", "a", "heybox"],
   );
   assert.equal(row.choice.name, "甲");
-  assert.equal(row.choice.library, "a");
-  assert.equal(row.preferred, "a");
+  assert.equal(row.choice.library, "heybox");
+  assert.equal(row.preferred, "heybox");
   assert.equal(s.rules[220].library, "heybox");
   s.settings = { libraryOrder: ["heybox", "a", "b"] };
   assert.deepEqual(
     resolve(s, "220").candidates.map((c) => c.library),
-    ["heybox", "b"],
+    ["heybox", "a", "b"],
   );
   s.libs.heybox.enabled = false;
   assert.deepEqual(
@@ -133,7 +133,23 @@ test("identical titles use the highest priority source without changing a saved 
     ["a", "b"],
   );
   s.libs.b.entries[220].name = "甲";
-  assert.equal(resolve(s, "220").candidates.length, 1);
+  assert.equal(resolve(s, "220").candidates.length, 2);
+});
+test("only an explicit selection uses the manual entry", () => {
+  const s = init();
+  s.libs.manual = { id: "manual", enabled: true, entries: { 220: item("乙") } };
+  assert.equal(resolve(s, "220").choice.library, "b");
+  s.rules[220] = { mode: "source", library: "missing" };
+  assert.equal(resolve(s, "220").choice.library, "b");
+  s.libs = { manual: s.libs.manual };
+  delete s.rules[220];
+  assert.equal(resolve(s, "220").status, "pending");
+  assert.equal(exportFile(s).entries[220], undefined);
+  s.prefs.skip = true;
+  assert.equal(resolve(s, "220", "原名").status, "skipped");
+  s.rules[220] = { mode: "source", library: "manual" };
+  assert.equal(resolve(s, "220", "原名").choice.library, "manual");
+  assert.equal(exportFile(s).entries[220].name, "乙");
 });
 test("priority, removal, offline and fallback", () => {
   const s = init();

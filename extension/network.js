@@ -291,6 +291,11 @@ export function syncing(lib) {
 }
 
 const pushing = new Set();
+export function prepareRestore() {
+  check(!pushing.size, "请等待译名推送完成后再恢复");
+  cancel(true);
+  previews.clear();
+}
 function writable(id) {
   const lib = state.libs[id];
   check(lib?.enabled && lib.access === "auth_write", "该译名库未启用授权读写");
@@ -437,7 +442,7 @@ async function fetchCandidate(id, lib, signal, preview) {
       s.rules[id].library === key
     ) {
       patch.changes = { [id]: entry.name ? entry : null };
-    } else if (!entry.error && !s.rules[id] && !s.manual[id]) {
+    } else if (!entry.error && !s.rules[id]) {
       const best = ordered(s.libs, s.settings.libraryOrder)
         .filter(online)
         .map((l) => (l.id === key ? entry : cached(s, l, id)))

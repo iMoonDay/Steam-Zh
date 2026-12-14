@@ -21,7 +21,7 @@ export async function testGameMenu(ui, api, two) {
   await ui.keyboard.press("ArrowDown");
   await ui.keyboard.press("ArrowRight");
   await command("source").last().waitFor();
-  assert.equal(await command("source").count(), 3);
+  assert.equal(await command("source").count(), 4);
   assert.equal(
     await command("source").last().locator("b").innerText(),
     "第二来源",

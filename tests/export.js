@@ -62,7 +62,8 @@ export async function testExport(ui, api) {
       (await api("export", { delta: true })).entries,
     );
     assert.deepEqual(Object.keys(files[2][1].entries), ["220"]);
-    assert.deepEqual(files[3][1], await api("exportSettings"));
+    assert.deepEqual(files[3][1].prefs, (await api("exportSettings")).prefs);
+    assert.ok(!files[3][1].rules && !files[3][1].subscriptions);
     await ui.evaluate(() => {
       window.cancelSave = false;
     });
@@ -155,13 +156,21 @@ async function testLibraryFiles(ui, api) {
   await assert.rejects(api("importLibraries", { file: broken }));
   assert.deepEqual(await api("exportSettings"), before);
   await upload(button, bundle);
+  await ui.locator("#allParts").check();
+  await ui.locator("dialog .primary").click();
+  await ui.locator("dialog .transfer-summary").waitFor();
   await ui.locator("dialog .primary").click();
   await ui.locator("dialog").waitFor({ state: "hidden" });
   const restored = await api("exportLibraries");
-  assert.deepEqual(restored.libraries, bundle.libraries);
-  const backup = (await api("backups"))[0];
-  assert.equal(backup.label, "导入整个译名库");
-  await api("restore", { id: backup.id });
+  assert.deepEqual(
+    restored.libraries.map((lib) => lib.id),
+    ids,
+  );
+  await ui.locator("[data-tab=prefs]").click();
+  await ui.locator("[data-action=undoImport]").click();
+  await ui.locator("dialog .primary").click();
+  await ui.locator("dialog").waitFor({ state: "hidden" });
+  await ui.locator("[data-tab=libs]").click();
   assert.deepEqual(await api("exportSettings"), before);
   console.log(
     "Whole library archive, validation, cancellation and rollback OK",

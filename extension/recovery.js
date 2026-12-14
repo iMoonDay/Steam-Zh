@@ -18,6 +18,7 @@ import {
   libraryEntries,
 } from "./model.js";
 import { state, write, record } from "./db.js";
+import { transferFile } from "./transfer.js";
 import { validateGlossary } from "./glossary.js";
 import { configuredGameLinks, validateGameLinks } from "./game-links.js";
 import {
@@ -107,9 +108,7 @@ function onlineConfig(lib) {
 }
 
 export function exportLibraries() {
-  return {
-    format: "steam-zh-libraries",
-    version: 1,
+  return transferFile("libraries", {
     locale: "zh-Hans",
     updated_at: now(),
     libraries: libraryList(state.libs, state.settings.libraryOrder).map(
@@ -122,12 +121,11 @@ export function exportLibraries() {
         return { id, name, platform, enabled, entries };
       },
     ),
-  };
+  });
 }
 
 export function exportSettings() {
-  return {
-    format: "steam-zh-settings",
+  return transferFile("settings", {
     gameLinks: configuredGameLinks(state.settings.gameLinks),
     libraryOrder: libraryList(state.libs, state.settings.libraryOrder).map(
       libraryRef,
@@ -135,7 +133,6 @@ export function exportSettings() {
     organization: state.organization,
     glossary: state.settings.glossary ?? [],
     sources: Object.values(state.libs).filter(online).map(onlineConfig),
-    version: 1,
     prefs: Object.fromEntries(
       Object.keys(defaults).map((k) => [k, state.prefs[k]]),
     ),
@@ -151,7 +148,7 @@ export function exportSettings() {
         return [id, rule];
       }),
     ),
-  };
+  });
 }
 function setRule(patch, id, value) {
   check(validId(id), "AppID 无效");
@@ -232,7 +229,20 @@ export async function importLibraries(file) {
       );
       ids.add(id);
       const name = title(item.name);
-      const entries = parseFile({ ...file, entries: item.entries });
+      const values =
+        online(item) && file.archive
+          ? Object.fromEntries(
+              Object.entries(item.entries).map(([key, entry]) => [
+                key,
+                {
+                  ...entry,
+                  locked: false,
+                  updated_at: entry.updated_at ?? file.updated_at,
+                },
+              ]),
+            )
+          : item.entries;
+      const entries = parseFile({ ...file, entries: values });
       const old = s.libs[id];
       check(!old || old.platform === platform, "译名库类型冲突 · " + name);
       const order = old?.order ?? Date.now() + ids.size;
@@ -304,6 +314,23 @@ export async function importLibraries(file) {
 }
 
 export async function importSettings(file) {
+  if (file?.scope === "preferences") {
+    check(
+      file.prefs &&
+        typeof file.prefs === "object" &&
+        !Array.isArray(file.prefs),
+      "设置文件缺少有效的偏好",
+    );
+    file = {
+      format: file.format,
+      version: file.version,
+      prefs: { ...defaults, ...file.prefs },
+      glossary: file.glossary ?? [],
+      gameLinks: file.gameLinks ?? configuredGameLinks(),
+      rules: {},
+      subscriptions: [],
+    };
+  }
   check(
     file?.format === "steam-zh-settings" &&
       file.version === 1 &&
@@ -432,11 +459,16 @@ export async function importSettings(file) {
 }
 
 export async function undoRule(id, key) {
-  await write(async () => {
+  await write(async (s) => {
     const item = (await record("history", id))?.find((h) => h.key === key);
     check(item, "记录不存在");
     const patch = { rules: {}, changes: {} };
-    if (item.ruleChanged !== false) setRule(patch, id, item.before);
+    const keepLock =
+      s.rules[id]?.mode === "locked" &&
+      Object.hasOwn(item, "beforeManual") &&
+      item.after?.mode !== "locked";
+    if (item.ruleChanged !== false && !keepLock)
+      setRule(patch, id, item.before);
     if (Object.hasOwn(item, "beforeManual"))
       patch.manual = { [id]: item.beforeManual };
     return patch;

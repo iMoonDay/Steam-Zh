@@ -63,6 +63,11 @@ export async function testTranslation(ui, api, worker, one, two) {
     await closeJob();
   }
   assert.equal(await worker.evaluate(() => requests.length), 2);
+  await api("edit", { id, action: "manual", name: "自定义初光" });
+  await ui
+    .locator(`[data-source-game="${id}"]`)
+    .filter({ hasText: "手动指定" })
+    .waitFor();
   await open();
   await command("fill").getByText("汉化", { exact: true }).hover();
   assert.equal(await command("fill").getAttribute("aria-expanded"), "false");
@@ -75,7 +80,7 @@ export async function testTranslation(ui, api, worker, one, two) {
   assert.equal((await row()).choice.library, one.id);
   assert.deepEqual(
     (await row()).candidates.map((c) => c.name),
-    ["初光", "晨曦"],
+    ["自定义初光", "初光", "晨曦"],
   );
   await closeJob();
   for (const key of ids) await ui.locator(`[data-row="${key}"]`).check();
@@ -99,7 +104,11 @@ export async function testTranslation(ui, api, worker, one, two) {
   assert.equal(await input(custom).inputValue(), "雨夜");
   assert.equal(await input(blank).inputValue(), "");
   assert.equal(await input(id).inputValue(), "初光");
-  await ui.locator(`.translation-options [data-library="${two.id}"]`).click();
+  await ui
+    .locator(
+      `[data-game="${id}"] .translation-options [data-library="${two.id}"]`,
+    )
+    .click();
   assert.equal(await input(id).inputValue(), "晨曦");
   assert.equal((await row()).choice.library, one.id);
   for (const width of [1200, 390]) {
@@ -117,7 +126,8 @@ export async function testTranslation(ui, api, worker, one, two) {
   await ui.locator("dialog").waitFor({ state: "hidden" });
   assert.equal((await row()).choice.library, two.id);
   assert.equal((await row(custom)).manualName, "雨夜");
-  assert.equal((await row(custom)).candidates.length, 2);
+  assert.equal((await row(custom)).choice.library, "manual");
+  assert.equal((await row(custom)).candidates.length, 3);
   assert.equal((await row(blank)).choice, undefined);
   await open();
   await command("fill").locator(".fill-arrow").hover();

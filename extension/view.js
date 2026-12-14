@@ -442,6 +442,11 @@ export function settings(p) {
     }) +
     "<h2>数据管理</h2>" +
     '<div class="line actions">' +
+    button("saveBackup", "download", "导出备份") +
+    button("loadBackup", "upload", "导入数据") +
+    button("undoImport", "rotate-ccw", "撤销上次导入") +
+    "</div>" +
+    '<div class="line actions">' +
     button("savePrefs", "download", "导出设置") +
     button("loadPrefs", "upload", "导入设置") +
     button("backups", "hard-drive", "恢复备份") +

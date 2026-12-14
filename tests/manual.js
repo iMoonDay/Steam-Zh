@@ -15,6 +15,31 @@ export async function testManual(ui, api, source) {
   await edit("manual", "第一版");
   assert.equal((await row()).status, "translated");
   assert.equal((await row()).choice.library, "manual");
+  assert.equal((await row()).preferred, "manual");
+  await edit("auto");
+  assert.equal((await row()).choice.library, source);
+  assert.equal((await row()).manualName, "第一版");
+  await ui.reload();
+  const picker = ui.locator('[data-source-game="220"]');
+  await picker.click();
+  await ui.locator('#sourceOptions [data-library="manual"]').click();
+  await picker.filter({ hasText: "手动指定" }).waitFor();
+  await ui.locator('[data-id="220"][data-action=edit]').click();
+  await ui.locator('dialog [data-action="clearManualName"]').click();
+  await ui.locator("dialog").waitFor({ state: "hidden" });
+  assert.equal((await row()).mode, "auto");
+  assert.equal((await row()).manualName, undefined);
+  assert.equal((await row()).choice.library, source);
+  await api("undo", { id, key: (await api("history", { id }))[0].key });
+  assert.equal((await row()).choice.library, "manual");
+  await api("selectSource", { id, library: source });
+  await ui.reload();
+  await picker.click({ button: "right" });
+  await ui.locator('#gameMenu [data-command="clearManualName"]').click();
+  await ui.locator("#notice").filter({ hasText: "已清除手动译名" }).waitFor();
+  assert.equal((await row()).preferred, source);
+  assert.equal((await row()).manualName, undefined);
+  await edit("manual", "第一版");
   assert.equal(
     (await api("export", { delta: true })).entries[id].locked,
     false,
@@ -55,10 +80,12 @@ export async function testManual(ui, api, source) {
   assert.equal((await row()).choice.name, "第二版");
   await edit("unlock");
   assert.equal((await row()).choice.library, source);
+  assert.equal((await row()).mode, "auto");
   await api("restore", {
     id: (await api("backups")).find((b) => b.label === "清空手动指定词库").id,
   });
-  assert.equal((await row()).choice.name, "第二版");
+  assert.equal((await row()).manualName, "第二版");
+  assert.equal((await row()).choice.library, source);
   await api("save", { lib: { ...manual, names: {} } });
   const names = { [id]: "来源旧名" };
   const lib = { name: "来源测试", platform: "local", enabled: true, names };

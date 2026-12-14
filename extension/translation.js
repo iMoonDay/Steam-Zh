@@ -1,6 +1,7 @@
 import { state, write } from "./db.js";
 import { lookup, notify } from "./network.js";
 import {
+  automaticCandidate,
   cacheKey,
   canQuery,
   check,
@@ -52,17 +53,16 @@ export async function compareName(id, report) {
   await write((s) => {
     const patch = {};
     const row = previewRow(s, id, entries, patch);
-    best = row.candidates[0];
+    best = automaticCandidate(row.candidates);
     error = row.error;
     if (best) {
-      const explicit =
-        s.prefs.skip && hasHan(row.original) && best.library !== "manual";
+      const explicit = s.prefs.skip && hasHan(row.original);
       patch.rules = {
         [id]: explicit
           ? { mode: "source", library: best.library, updated_at: now() }
           : null,
       };
-    } else patch.changes = { [id]: null };
+    } else if (row.choice?.library !== "manual") patch.changes = { [id]: null };
     return patch;
   });
   if (!best && error) throw new Error(error);
@@ -81,7 +81,6 @@ export async function applyNames(items) {
           row.candidates.some((c) => c.library === library && c.name === name),
           "译名已变更，请重新查询。",
         );
-        patch.rules[id] = { mode: "source", library, updated_at };
       } else {
         patch.manual[id] = {
           name: title(name),
@@ -89,8 +88,12 @@ export async function applyNames(items) {
           locked: false,
           updated_at,
         };
-        patch.rules[id] = null;
       }
+      patch.rules[id] = {
+        mode: "source",
+        library: library || "manual",
+        updated_at,
+      };
     }
     return patch;
   }, "手动汉化");

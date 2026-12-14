@@ -85,9 +85,8 @@ export async function testRecovery(ui, worker, api) {
   assert.equal(data.rows.find((r) => r.id === "400").kind, "新增");
   const candidate = async () =>
     (await row()).candidates.find((c) => c.library === lib.id)?.name;
-  // Identical names from the two repositories appear only once in candidates.
   assert.equal(data.rows.find((r) => r.id === "220").before, "半条命 2");
-  assert.ok((await row()).candidates.some((c) => c.name === "半条命 2"));
+  assert.equal(await candidate(), "半条命 2");
   assert.equal((await candidate()) === "远程新译名", false);
   await api("applyPull", { id: lib.id, key: data.key });
   assert.equal(await candidate(), "远程新译名");

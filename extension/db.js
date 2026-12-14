@@ -10,7 +10,8 @@ import {
   resolve as resolveTitle,
 } from "./model.js";
 
-const stores = [
+export const databaseVersion = 16;
+export const stores = [
   "games",
   "rules",
   "manual",
@@ -28,8 +29,9 @@ const stores = [
 ];
 const hotStores = stores.filter((k) => k !== "history" && k !== "backups");
 const opened = new Promise((resolve, reject) => {
-  const req = indexedDB.open("steam-zh", 15);
+  const req = indexedDB.open("steam-zh", databaseVersion);
   req.onupgradeneeded = ({ oldVersion }) => {
+    req.result.createObjectStore("importUndo");
     if (req.result.objectStoreNames.contains("disabledSources"))
       req.result.deleteObjectStore("disabledSources");
     for (const k of stores) {
@@ -155,41 +157,89 @@ function prunePresets(tx, presets) {
 }
 
 export const state = {};
-const ready = opened.then(
-  (db) =>
-    new Promise((resolve, reject) => {
-      const tx = db.transaction(hotStores);
-      for (const key of hotStores) {
-        const store = tx.objectStore(key);
-        const keys = store.getAllKeys(),
-          values = store.getAll();
-        values.onsuccess = () => {
-          state[key] = Object.fromEntries(
-            keys.result.map((id, i) => [id, values.result[i]]),
-          );
-        };
-      }
-      tx.onabort = () => reject(tx.error);
-      tx.oncomplete = () => {
-        state.prefs = { ...defaults, ...upgradePrefs(state.settings.default) };
-        // Keep per-game edits and backups granular while exposing a normal local dictionary.
-        state.libs.manual = {
-          id: "manual",
-          name: "手动指定",
-          platform: "local",
-          enabled: true,
-          entries: state.manual,
-        };
-        for (const lib of Object.values(state.libs))
-          if (!lib.platform && providerIds.includes(lib.id))
-            lib.platform = lib.id;
-        resolve(db);
+function readStores(db, names) {
+  return new Promise((resolve, reject) => {
+    const data = {};
+    const tx = db.transaction(names);
+    for (const key of names) {
+      const store = tx.objectStore(key);
+      const keys = store.getAllKeys(),
+        values = store.getAll();
+      values.onsuccess = () => {
+        data[key] = Object.fromEntries(
+          keys.result.map((id, i) => [id, values.result[i]]),
+        );
       };
-    }),
-);
+    }
+    tx.onabort = () => reject(tx.error);
+    tx.oncomplete = () => resolve(data);
+  });
+}
+function runtimeState(data) {
+  const next = Object.fromEntries(hotStores.map((k) => [k, data[k]]));
+  next.prefs = { ...defaults, ...upgradePrefs(next.settings.default) };
+  // Keep per-game edits and backups granular while exposing a normal local dictionary.
+  next.libs = { ...next.libs };
+  next.libs.manual = {
+    id: "manual",
+    name: "手动指定",
+    platform: "local",
+    enabled: true,
+    entries: next.manual,
+  };
+  for (const lib of Object.values(next.libs))
+    if (!lib.platform && providerIds.includes(lib.id)) lib.platform = lib.id;
+  return next;
+}
+const ready = opened.then(async (db) => {
+  Object.assign(state, runtimeState(await readStores(db, hotStores)));
+  return db;
+});
+
+export async function fullSnapshot(names = stores) {
+  await read();
+  return readStores(await ready, names);
+}
 
 // Serialize read-modify-write operations. Only expose committed values to readers.
 let tail = ready;
+// Build against the latest committed state, without generating history for a restore.
+export function replaceSnapshot(namesToRead, build, beforeReplace) {
+  const task = tail.then(async () => {
+    const db = await ready;
+    const current = await readStores(db, namesToRead);
+    const { data, undo } = await build(current);
+    const names = Object.keys(data);
+    const next = runtimeState({ ...state, ...data });
+    beforeReplace();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction([...names, "importUndo"], "readwrite", {
+        durability: "strict",
+      });
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error || new Error("完整恢复失败"));
+      try {
+        tx.objectStore("importUndo").put(undo, "last");
+        tx.objectStore("importUndo").put(
+          { time: undo.time, parts: Object.keys(undo.sections) },
+          "summary",
+        );
+        for (const key of names) {
+          const store = tx.objectStore(key);
+          store.clear();
+          for (const [id, value] of Object.entries(data[key]))
+            store.add(value, id);
+        }
+      } catch (error) {
+        tx.abort();
+        reject(error);
+      }
+    });
+    Object.assign(state, next);
+  });
+  tail = task.catch(() => {});
+  return task;
+}
 export async function read() {
   await ready;
   await tail;
@@ -229,6 +279,14 @@ export function write(build, backupLabel) {
   const task = tail.then(async () => {
     const db = await ready;
     const patch = await build(state);
+    // Clear the active selection on single deletions and dictionary edits alike.
+    for (const [id, entry] of Object.entries(patch.manual ?? {})) {
+      if (entry !== null || Object.hasOwn(patch.rules ?? {}, id)) continue;
+      const rule = state.rules[id];
+      if (rule?.mode !== "source" || rule.library !== "manual") continue;
+      patch.rules ??= {};
+      patch.rules[id] = null;
+    }
     trackRegistration(patch);
     const edited = new Set([
       ...Object.keys(patch.rules ?? {}),

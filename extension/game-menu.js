@@ -78,6 +78,9 @@ export function gameMenu(rows, menu, selected, getState, execute) {
     );
     return (
       item("edit", "pencil", "编辑译名") +
+      (row.manualName
+        ? item("clearManualName", "trash-2", "清除手动译名")
+        : "") +
       item("sources", "library-big", "译名来源", row.mode === "locked") +
       item(
         "auto",

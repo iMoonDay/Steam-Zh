@@ -435,6 +435,8 @@ export function ordered(libs, ids) {
 
 // Manual entries are resolved locally and never participate in source lookups.
 export const isLookupSource = (lib) => lib.id !== "manual";
+export const automaticCandidate = (candidates) =>
+  candidates.find((c) => c.library !== "manual");
 
 export function resolve(
   state,
@@ -445,9 +447,9 @@ export function resolve(
 ) {
   const { prefs, rules } = state;
   const rule = rules[id];
-  let preferred = rule?.mode === "source" ? rule.library : undefined;
+  const preferred = rule?.mode === "source" ? rule.library : undefined;
   const mode = rule?.mode || "auto";
-  const byName = new Map();
+  const candidates = [];
   let manualName,
     checked = false,
     error = "";
@@ -463,17 +465,8 @@ export function resolve(
         error += (error ? " / " : "") + l.name + " · " + entry.error;
     }
     if (!entry?.name) continue;
-    // Libraries are already ordered by priority. Keep the first source per title.
-    if (!byName.has(entry.name))
-      byName.set(entry.name, {
-        ...entry,
-        locked: false,
-        label: l.name,
-        library: l.id,
-      });
-    if (l.id === preferred) preferred = byName.get(entry.name).library;
+    candidates.push({ ...entry, locked: false, label: l.name, library: l.id });
   }
-  const candidates = [...byName.values()];
   const selected = preferred && candidates.find((c) => c.library === preferred);
   let status, choice;
   if (mode === "locked") {
@@ -490,17 +483,13 @@ export function resolve(
   else if (selected) {
     choice = selected;
     status = "translated";
-  } else if (
-    prefs.skip &&
-    hasHan(original) &&
-    candidates[0]?.library !== "manual"
-  )
-    status = "skipped";
-  else if (candidates.length) {
-    choice = candidates[0];
-    status = "translated";
-  } else if (error) status = "error";
-  else status = checked ? "missing" : "pending";
+  } else if (prefs.skip && hasHan(original)) status = "skipped";
+  else {
+    choice = automaticCandidate(candidates);
+    if (choice) status = "translated";
+    else if (error) status = "error";
+    else status = checked ? "missing" : "pending";
+  }
   return {
     id,
     original,

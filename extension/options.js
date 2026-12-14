@@ -14,6 +14,13 @@ import {
   sourceLabel,
 } from "./view.js";
 import { mirrorEditor } from "./mirror-editor.js";
+import {
+  exportBackup,
+  restoreBackup,
+  saveSingle,
+  undoImport,
+} from "./backup-dialog.js";
+import { overview } from "./transfer.js";
 import { tooltips } from "./tooltip.js";
 import { libraryDrag } from "./library-drag.js";
 import { gameSelection } from "./game-selection.js";
@@ -80,6 +87,7 @@ const dialog = $("dialog"),
   form = $("#form");
 const syncFields = fieldPickers($("#pickerOptions"), form);
 dialog.addEventListener("close", () => {
+  if (!dialog.open) form.onsubmit = null;
   for (const input of form.querySelectorAll("input[type=password]"))
     input.value = "";
 });
@@ -282,6 +290,7 @@ function modal(title, body, submit, handler, extra = "") {
       if (submitter) submitter.disabled = true;
       try {
         const message = await handler(Object.fromEntries(new FormData(form)));
+        if (typeof message === "function") return message();
         dialog.close();
         if (message) notice(message);
         await reload();
@@ -331,6 +340,9 @@ function editGame(row) {
         ? "词条已保存，当前译名仍锁定"
         : "已保存到手动指定词库";
     },
+    row?.manualName
+      ? button("clearManualName", "trash-2", "清除手动译名", row.id)
+      : "",
   );
 }
 async function permission(id, endpoint) {
@@ -582,13 +594,7 @@ async function saveExport(data) {
     throw new Error("当前环境不支持选择保存位置，无法导出文件。");
   let type = "export";
   let suggestedName = data.delta ? "steam-zh-changes.json" : "steam-zh.json";
-  if (data.settings) {
-    type = "exportSettings";
-    suggestedName = "steam-zh-settings.json";
-  } else if (data.libraries) {
-    type = "exportLibraries";
-    suggestedName = "steam-zh-libraries.json";
-  } else if (data.id) {
+  if (data.id) {
     type = "exportLibrary";
     const lib = state.libs.find((l) => l.id === data.id);
     if (!lib) throw new Error("译名库不存在");
@@ -609,15 +615,13 @@ async function saveExport(data) {
     if (error.name === "AbortError") return "已取消导出";
     throw error;
   }
-  const file = await call(type, data);
+  const result = await call(type, data);
+  const file = result.entries ? { 概览: overview(result), ...result } : result;
   const content = JSON.stringify(file, null, 2);
   const writable = await handle.createWritable();
   await writable.write(content);
   await writable.close();
-  if (data.libraries) return "已导出 " + file.libraries.length + " 个译名库";
-  return data.settings
-    ? "已导出设置"
-    : "已导出 " + Object.keys(file.entries).length + " 条译名";
+  return "已导出 " + Object.keys(file.entries).length + " 条译名";
 }
 async function previewPull(lib) {
   const { id } = lib;
@@ -818,10 +822,17 @@ async function action(a, id, b) {
       return editTemplate(state.prefs, modal, call);
     case "editReplacements":
       return editReplacements(state.prefs, modal, call);
-    case "savePrefs":
-      return notice(await saveExport({ settings: true }));
+    case "saveBackup":
+      return exportBackup(modal);
+    case "undoImport":
+      return undoImport(confirmRemoval, reset);
+    case "import":
+    case "importLibraries":
     case "loadPrefs":
-      return $("#preferences").click();
+    case "loadBackup":
+      return $("#backupFile").click();
+    case "savePrefs":
+      return notice(await saveSingle("settings"));
     case "new":
     case "edit":
       return editGame(row);
@@ -842,12 +853,8 @@ async function action(a, id, b) {
       selection.reset();
       selected.clear();
       return renderGames();
-    case "import":
-      return $("#file").click();
-    case "importLibraries":
-      return $("#librariesFile").click();
     case "exportLibraries":
-      return notice(await saveExport({ libraries: true }));
+      return notice(await saveSingle("libraries"));
     case "importLibrary": {
       const input = $("#libraryFile");
       input.dataset.target = id ?? "";
@@ -858,12 +865,24 @@ async function action(a, id, b) {
     case "export":
       return modal(
         "导出 JSON",
-        `<label>导出范围${picker('name="scope"', { all: "全部有效译名", delta: "本地汉化增量" })}</label>`,
+        `<label>导出范围${picker('name="scope"', { all: "全部有效译名", delta: "本地汉化增量", games: "游戏记录（含规则和历史）" })}</label>`,
         "选择保存位置",
-        (v) => saveExport({ delta: v.scope === "delta" }),
+        (v) =>
+          v.scope === "games"
+            ? saveSingle("games")
+            : saveExport({ delta: v.scope === "delta" }),
       );
     case "download":
       return notice(await saveExport({ ids: id ? [id] : [...selected] }));
+    case "clearManualName":
+      await call("edit", { id, action: a });
+      if (dialog.open) dialog.close();
+      notice(
+        row.mode === "locked"
+          ? "已清除手动译名，当前译名仍锁定"
+          : "已清除手动译名",
+      );
+      break;
     case "auto":
       await call("edit", { id, action: "auto" });
       dialog.close();
@@ -1007,48 +1026,30 @@ document.addEventListener("change", (e) =>
         for (const input of document.querySelectorAll("#rows [data-row]"))
           input.checked = el.checked;
       renderSelection();
-    } else if (el.id === "preferences" && el.files.length) {
-      const file = el.files[0];
+    } else if (el.id === "backupFile" && el.files.length) {
+      const files = [...el.files];
       el.value = "";
-      const data = JSON.parse(await file.text());
-      if (data?.format !== "steam-zh-settings" || data.version !== 1)
-        throw new Error("请选择有效的设置文件");
-      modal(
-        "导入设置",
-        `<p>导入「${esc(file.name)}」后，将应用文件中的设置、游戏规则及在线来源配置。现有仓库订阅及已绑定凭据的来源将保留原配置。新增接口需手动启用并授权。</p><p>导入后的网络模式 · ${(data.prefs?.offline ?? state.prefs.offline) ? "离线模式" : "联网"}</p>`,
-        "确认导入",
-        async () => {
-          const n = await call("importSettings", { file: data });
-          return "设置已导入，新增 " + n + " 个来源";
-        },
-      );
-    } else if (el.id === "librariesFile" && el.files.length) {
-      const file = el.files[0];
-      el.value = "";
-      const data = JSON.parse(await file.text());
-      if (
-        data?.format !== "steam-zh-libraries" ||
-        data.version !== 1 ||
-        !Array.isArray(data.libraries) ||
-        !data.libraries.length
-      )
-        throw new Error("请选择有效的整库文件");
-      modal(
-        "导入整库",
-        `<p>将按「${esc(file.name)}」中的顺序导入 ${data.libraries.length} 个译名库。本机独有的库保留在末尾。</p>
-        <p>同一词典按 AppID 合并，重复词条以文件为准。远程快照会更新，已授权的来源保留本机数据。新增接口和私有仓库需重新授权。</p>
-        <p>导入前将自动备份。个人规则和其他设置保持不变。</p>`,
-        "确认导入",
-        async () => {
-          const { count, preserved } = await call("importLibraries", {
-            file: data,
-          });
-          return (
-            `已导入 ${count - preserved} 个译名库` +
-            (preserved ? `，保留 ${preserved} 个已授权来源` : "")
+      if (files.length === 1 && files[0].name.toLowerCase().endsWith(".json")) {
+        const file = files[0];
+        const data = JSON.parse(await file.text());
+        if (
+          data?.type === "steam-buff-names" ||
+          (!data?.format && data?.entries)
+        ) {
+          const result = await call("import", { file: data, name: file.name });
+          notice(
+            "已导入 " +
+              result.count +
+              " 条译名" +
+              (result.skipped !== undefined
+                ? "，跳过 " + result.skipped + " 条无译名记录"
+                : "，保留 " + result.conflicts + " 条个人规则"),
           );
-        },
-      );
+          await reload();
+          return tab("libs");
+        }
+      }
+      await restoreBackup(files, modal, confirmRemoval, reset);
     } else if (el.id === "libraryFile" && el.files.length) {
       const file = el.files[0];
       const id = el.dataset.target || undefined;
@@ -1078,20 +1079,6 @@ document.addEventListener("change", (e) =>
         notice(await load());
         await reload();
       }
-    } else if (el.id === "file" && el.files.length) {
-      const file = el.files[0];
-      el.value = "";
-      const r = await call("import", {
-        file: JSON.parse(await file.text()),
-        name: file.name,
-      });
-      notice(
-        r.skipped !== undefined
-          ? `Steam Buff 已导入 ${r.count} 条，跳过 ${r.skipped} 条无译名记录`
-          : `已导入 ${r.count} 条，保留已有个人规则 ${r.conflicts} 条`,
-      );
-      await reload();
-      tab("libs");
     }
   }),
 );

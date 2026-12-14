@@ -16,6 +16,7 @@ import {
 const logLimit = 200;
 const batchSize = 4;
 let busy = false;
+export const fillBusy = () => busy;
 const missing = (row) => ["pending", "missing", "error"].includes(row.status);
 function cooldown(s) {
   const sources = ordered(s.libs, s.settings.libraryOrder).filter(online);

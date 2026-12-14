@@ -102,6 +102,20 @@ export async function testContextMenu(page, worker, api) {
     );
     assert.equal(focused?.name.value, "管理中心");
     await page.keyboard.press("Escape");
+    for (const selector of ["#clearManualName", "#clearInEditor"]) {
+      await edit("待清除");
+      await click("button[type=submit]");
+      await page.waitForFunction(
+        () => document.querySelector("span").textContent === "待清除",
+      );
+      await first.click({ button: "right" });
+      if (selector === "#clearInEditor") await click("#edit");
+      await click(selector);
+      await page.waitForFunction(
+        () => document.querySelector("span").textContent === "半条命2",
+      );
+      assert.equal((await api("localNames", { id: "manual" }))[220], undefined);
+    }
     await edit("右键测试");
     await click("button[type=submit]");
     await page.waitForFunction(

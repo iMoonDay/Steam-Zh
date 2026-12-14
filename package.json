@@ -6,10 +6,12 @@
   "scripts": {
     "pinyin": "node tools/pinyin.js",
     "icons": "node tools/icons.js",
+    "fflate": "node tools/fflate.js",
     "test": "node --test tests/*.test.js",
-    "smoke": "node tests/browser.js && node tests/sources.js && node tests/optimization.js && node tests/app-types.js && node tests/glossary.js"
+    "smoke": "node tests/browser.js && node tests/sources.js && node tests/optimization.js && node tests/app-types.js && node tests/glossary.js && node tests/full-backup.js"
   },
   "devDependencies": {
+    "fflate": "0.8.4",
     "lucide-static": "1.91.0",
     "pinyin-pro": "3.29.5",
     "playwright": "1.60.0",

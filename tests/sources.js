@@ -223,7 +223,7 @@ try {
     (await api("snapshot")).rows.find((r) => r.id === "570");
   assert.deepEqual(
     (await row()).candidates.map((c) => c.name),
-    ["第一来源", "第二来源"],
+    ["第一来源", "第二来源", "第二来源"],
   );
   await ui.reload();
   const picker = ui.locator('[data-source-game="570"]');
@@ -233,10 +233,14 @@ try {
   await testTooltip(ui, picker);
   await picker.click();
   await panel.waitFor();
-  assert.equal(await options.count(), 4);
+  assert.equal(await options.count(), 5);
   assert.equal(await options.nth(1).locator("b").innerText(), "游戏原名");
   assert.equal(await panel.locator("[data-source-toggle]").count(), 0);
-  await options.last().locator("small").click();
+  await panel.locator(`[data-library="${duplicate.id}"]`).click();
+  await picker.filter({ hasText: "重复来源" }).waitFor();
+  assert.equal((await row()).choice.library, duplicate.id);
+  await picker.click();
+  await panel.locator(`[data-library="${two.id}"] small`).click();
   await cell.filter({ hasText: "第二来源" }).waitFor();
   assert.equal((await row()).choice.library, two.id);
   assert.equal((await api("export")).entries[570].name, "第二来源");
@@ -288,10 +292,6 @@ try {
   await testGameMenu(ui, api, two);
   await testLinkEditor(ui, api);
   await testTranslation(ui, api, worker, one, two);
-  await assert.rejects(
-    api("selectSource", { id: "570", library: duplicate.id }),
-    /不可用/,
-  );
   await api("remove", { lib: duplicate });
   await assert.rejects(
     api("selectSource", { id: "570", library: "missing" }),

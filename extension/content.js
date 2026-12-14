@@ -30,8 +30,8 @@ header{padding:5px 9px 8px;border-bottom:1px solid #ffffff24;margin-bottom:4px;o
 small{display:block;color:#9cb4c3;font-size:12px}
 button,input{font:inherit;color:inherit;border:0;border-radius:3px;padding:6px 10px}
 button{background:transparent;text-align:left;cursor:pointer}
-[role=menu]:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-[role=menu] button{display:grid;place-items:center;height:34px}
+[role=menu]:not([hidden]){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+[role=menu] button:not([hidden]){display:grid;place-items:center;height:34px}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 [role=menu] button:disabled{opacity:.45;cursor:default}
 button:enabled:hover,button:focus-visible{background:#405463}
@@ -45,6 +45,9 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
 <button role="menuitem" id="edit" title="编辑" aria-label="编辑">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
 </button>
+<button role="menuitem" id="clearManualName" title="清除手动译名" aria-label="清除手动译名">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/></svg>
+</button>
 <button role="menuitem" id="fill" title="汉化" aria-label="汉化">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
 </button>
@@ -54,12 +57,15 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
 </div>
 <form hidden>
 <input maxlength="512" required aria-label="手动译名">
+<button type="button" id="clearInEditor">清除手动译名</button>
 <button type="button" id="close">取消</button>
 <button type="submit">保存到手动指定</button></form><div role="alert"></div></section>`;
     const box = shadow.querySelector("section"),
       form = shadow.querySelector("form"),
       input = shadow.querySelector("input");
     const editButton = shadow.getElementById("edit");
+    const clearButton = shadow.getElementById("clearManualName");
+    const clearInEditor = shadow.getElementById("clearInEditor");
     const fillButton = shadow.getElementById("fill");
     const menu = shadow.querySelector('[role="menu"]');
     const error = shadow.querySelector('[role="alert"]');
@@ -77,6 +83,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       target = { record, id: record.id, saving: false };
       shadow.querySelector("span").textContent = record.original;
       shadow.querySelector("small").textContent = "AppID " + record.id;
+      clearButton.hidden = clearInEditor.hidden = !record.data?.manualName;
       fillButton.disabled =
         prefs.offline ||
         !!record.data?.name ||
@@ -158,6 +165,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       save("manual");
     };
     fillButton.onclick = () => save("fill");
+    clearButton.onclick = clearInEditor.onclick = () => save("clearManualName");
 
     function current(r) {
       return (
@@ -351,7 +359,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       )
         return;
       e.preventDefault();
-      const items = [...menu.querySelectorAll("button:enabled")];
+      const items = [...menu.querySelectorAll("button:enabled:not([hidden])")];
       const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
       items[
         (items.indexOf(shadow.activeElement) + step + items.length) %

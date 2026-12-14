@@ -1328,6 +1328,103 @@ dialog label.diff-row {
 .diff-row:has(:checked) {
   background: var(--selected);
 }
+.transfer-summary {
+  overflow-x: auto;
+  margin: 14px 0;
+  display: grid;
+  grid-template-columns: minmax(4.4em, 1.5fr) repeat(
+      5,
+      minmax(max-content, 1fr)
+    );
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.transfer-row {
+  display: contents;
+}
+.transfer-row > * {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 2px;
+  align-content: center;
+}
+.transfer-row > :first-child {
+  text-align: left;
+}
+.transfer-row:first-child {
+  color: var(--muted);
+}
+.transfer-row > :nth-child(4):not([role="columnheader"]) {
+  color: var(--accent);
+}
+.transfer-summary small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.part-row,
+.backup-formats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.part-row {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+#backupChoices .part-row label.record,
+.backup-formats label.record {
+  margin: 0;
+  border: 0;
+  flex: 1;
+}
+.part-row select {
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font: inherit;
+}
+.part-row select:disabled {
+  opacity: 0.5;
+}
+.transfer-libraries {
+  padding: 0;
+  max-height: 180px;
+  overflow: auto;
+}
+.transfer-libraries li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding-block: 4px;
+  overflow-wrap: anywhere;
+}
+.transfer-libraries meter {
+  width: 100%;
+}
+#backupChoices .backup-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sm);
+}
+#backupChoices .backup-parts label.record {
+  margin: 0;
+  padding: 7px 8px;
+}
+#backupChoices fieldset {
+  min-width: 0;
+  margin: var(--md) 0;
+  padding: var(--sm) var(--md);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+#backupChoices label.record {
+  justify-content: flex-start;
+  cursor: pointer;
+}
 dialog label {
   display: grid;
   gap: var(--sm);

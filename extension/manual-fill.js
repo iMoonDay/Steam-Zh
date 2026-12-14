@@ -120,7 +120,7 @@ export async function manualFill(rows, modal, call, saved) {
     inputs.set(id, row.querySelector("input"));
     const options = row.querySelector(".translation-options");
     options.innerHTML = choices(results.get(id));
-    select(row, options.querySelector("button"));
+    select(row, options.querySelector('button:not([data-library="manual"])'));
   }
   updateSubmit();
   list.hidden = false;

@@ -1,4 +1,5 @@
 import { read, state, write, record } from "./db.js";
+import "./full-backup.js";
 import { queueAppTypes } from "./app-types.js";
 import { validateGameLinks } from "./game-links.js";
 import { seriesName, validateGlossary } from "./glossary.js";
@@ -224,7 +225,11 @@ async function handle(m, sender) {
             locked: false,
             source: "manual",
           };
-          patch.rules[id] = null;
+          patch.rules[id] = {
+            mode: "source",
+            library: "manual",
+            updated_at: patch.manual[id].updated_at,
+          };
         }
         return patch;
       }, "统一系列译名");

@@ -65,7 +65,7 @@ export async function testDelete(ui, api, worker) {
   assert.deepEqual(await api("history", { id }), []);
   assert.equal(await cacheCount(), 0);
   assert.equal((await api("export", { delta: true })).entries[id], undefined);
-  assert.equal((await api("export")).entries[id].name, "手动译名");
+  assert.equal((await api("export")).entries[id].name, "词典译名");
   const backup = (await api("backups"))[0];
   assert.equal(backup.count, 1);
   await api("restore", { id: backup.id });
@@ -84,7 +84,8 @@ export async function testDelete(ui, api, worker) {
   await query();
   const fresh = (await rows())[0];
   assert.equal(fresh.mode, "auto");
-  assert.equal(fresh.choice.name, "手动译名");
+  assert.equal(fresh.choice.name, "词典译名");
+  assert.equal(fresh.manualName, "手动译名");
   assert.equal(fresh.organization, undefined);
   console.log("Delete, cancel, backup, restore, batch and rediscovery OK");
 }
