@@ -23,4 +23,4 @@
 
 ## 参考与致谢
 
-本项目在设计与开发过程中参考了 **Steam Buff** 和 **Steam Unify**。感谢这两个项目的作者和贡献者。
+本项目在设计与开发过程中参考了 [Steam Buff](https://github.com/SuCaiJun/Steam_Buff) 和 [Steam Unify](https://github.com/moutou232/steam-unify)。感谢这两个项目的作者和贡献者。
