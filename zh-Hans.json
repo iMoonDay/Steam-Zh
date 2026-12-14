@@ -1,0 +1,6085 @@
+{
+  "概览": {
+    "译名": 1012,
+    "已锁定": 0
+  },
+  "version": 1,
+  "locale": "zh-Hans",
+  "updated_at": "2026-12-14T20:17:18.635Z",
+  "entries": {
+    "10": {
+      "name": "反恐精英",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "20": {
+      "name": "军团要塞经典版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "30": {
+      "name": "胜利之日",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "40": {
+      "name": "死亡竞技：经典版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "50": {
+      "name": "半条命：针锋相对",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "60": {
+      "name": "跳跃袭击",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "70": {
+      "name": "半条命",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "80": {
+      "name": "反恐精英：零点行动",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "90": {
+      "name": "半条命 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "100": {
+      "name": "反恐精英：零点行动 删减任务",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "130": {
+      "name": "半条命：蓝色沸点",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "205": {
+      "name": "起源引擎 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "211": {
+      "name": "起源引擎 SDK",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "215": {
+      "name": "起源引擎 SDK 2006 基础版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "218": {
+      "name": "起源引擎 SDK 2007 基础版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "219": {
+      "name": "半条命2 试玩版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "220": {
+      "name": "半条命2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "240": {
+      "name": "反恐精英：起源",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "280": {
+      "name": "半条命：起源",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "300": {
+      "name": "胜利之日：起源",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "310": {
+      "name": "起源引擎 2007 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "320": {
+      "name": "半条命2：死亡竞赛",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "340": {
+      "name": "半条命2：失落的海岸线",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "360": {
+      "name": "半条命死亡竞技：起源",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "380": {
+      "name": "半条命2：第一章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "400": {
+      "name": "传送门",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "410": {
+      "name": "传送门 试玩版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "420": {
+      "name": "半条命2：第二章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "440": {
+      "name": "军团要塞2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "480": {
+      "name": "太空大战！",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "500": {
+      "name": "求生之路",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "513": {
+      "name": "求生之路 创作工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "550": {
+      "name": "求生之路2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "563": {
+      "name": "求生之路2 创作工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "570": {
+      "name": "刀塔2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "620": {
+      "name": "传送门2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "629": {
+      "name": "传送门2 创作工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "630": {
+      "name": "异形丛生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "635": {
+      "name": "异形丛生 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "640": {
+      "name": "异形丛生 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "644": {
+      "name": "传送门2 发布工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "730": {
+      "name": "反恐精英2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "740": {
+      "name": "反恐精英：全球攻势 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "745": {
+      "name": "反恐精英：全球攻势 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1213": {
+      "name": "红色管弦乐：东线41-45",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1273": {
+      "name": "杀戮空间 测试版专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1840": {
+      "name": "起源引擎电影编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2145": {
+      "name": "魔法门之黑暗弥赛亚 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2403": {
+      "name": "凶船 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2500": {
+      "name": "阴影地带",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2505": {
+      "name": "阴影地带 编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3590": {
+      "name": "植物大战僵尸：年度版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3700": {
+      "name": "狙击精英",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3830": {
+      "name": "疯狂世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4270": {
+      "name": "赛车07 试玩版专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4940": {
+      "name": "物竞天择2 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "6000": {
+      "name": "星球大战：共和国突击队",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "6100": {
+      "name": "伊特",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "7520": {
+      "name": "两个世界2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "7670": {
+      "name": "生化奇兵",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "8680": {
+      "name": "赛车07：皇冠假日版 试玩版专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "8710": {
+      "name": "STCC瑞典房车锦标赛 试玩版专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "8730": {
+      "name": "GTR进化 试玩版专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "8770": {
+      "name": "职业赛车 试玩版专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "8850": {
+      "name": "生化奇兵2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "8870": {
+      "name": "生化奇兵：无限 传承版",
+      "source": "heybox",
+      "updated_at": "2026-12-14T01:47:03.345Z",
+      "locked": false
+    },
+    "11200": {
+      "name": "阴影地带之幸存者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "13180": {
+      "name": "美国陆军3 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17300": {
+      "name": "孤岛危机",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17330": {
+      "name": "孤岛危机：弹头",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17340": {
+      "name": "孤岛危机：弹头",
+      "source": "heybox",
+      "updated_at": "2026-12-14T01:47:03.602Z",
+      "locked": false
+    },
+    "17410": {
+      "name": "镜之边缘",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17505": {
+      "name": "僵尸恐慌：起源 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17515": {
+      "name": "骑士时代 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17525": {
+      "name": "半条命2 联机模组专用服务器（Synergy）",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17535": {
+      "name": "D.I.P.R.I.P. 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17555": {
+      "name": "Eternal Silence 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17575": {
+      "name": "海盗、维京与骑士2 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "17585": {
+      "name": "反乌托邦 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "18010": {
+      "name": "暗黑雨崖 第一章 试玩版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "18030": {
+      "name": "暗黑雨崖 第二章 试玩版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "20900": {
+      "name": "巫师加强版（导演剪辑）",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "20920": {
+      "name": "巫师2：国王刺客加强版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "20930": {
+      "name": "巫师2：国王刺客 附加内容",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "21690": {
+      "name": "生化危机5",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "22150": {
+      "name": "欧陆风云3 完全版 试玩版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "26800": {
+      "name": "时空幻境",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "34120": {
+      "name": "异形战场 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "34270": {
+      "name": "世嘉创世经典合集",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "34870": {
+      "name": "狙击手：幽灵战士2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "35140": {
+      "name": "蝙蝠侠：阿卡姆疯人院年度版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "35700": {
+      "name": "三位一体",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "35720": {
+      "name": "三位一体2：完整故事",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "40700": {
+      "name": "机械迷城",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "41005": {
+      "name": "英雄萨姆高清版：首次遭遇 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "41015": {
+      "name": "英雄萨姆高清版：第二次遭遇 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "41040": {
+      "name": "英雄萨姆高清版：第二次遭遇 编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "41080": {
+      "name": "英雄萨姆3 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "42750": {
+      "name": "使命召唤：现代战争3（2011） 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "42910": {
+      "name": "魔能",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "43110": {
+      "name": "地铁2033",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "43160": {
+      "name": "地铁：最后的曙光完整版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "43210": {
+      "name": "鬼镇：地狱降临 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "46500": {
+      "name": "塞伯利亚之谜",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "46510": {
+      "name": "塞伯利亚之谜2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "48000": {
+      "name": "地狱边境",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "49520": {
+      "name": "无主之地2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "50620": {
+      "name": "暗黑血统",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "55230": {
+      "name": "黑道圣徒3",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "55280": {
+      "name": "国土防线 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "63220": {
+      "name": "周一格斗之夜 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "63380": {
+      "name": "狙击精英V2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "70010": {
+      "name": "恐龙降临日 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "70120": {
+      "name": "黑客双重进化",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "72310": {
+      "name": "突破 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "72780": {
+      "name": "边缘战士 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "91720": {
+      "name": "黑客战队：异度神兆 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "95400": {
+      "name": "艾波与欧波",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "96810": {
+      "name": "核心之力 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "105600": {
+      "name": "泰拉瑞亚",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "108600": {
+      "name": "僵尸毁灭工程",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "108710": {
+      "name": "心灵杀手",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "108800": {
+      "name": "孤岛危机2 加强版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "111710": {
+      "name": "核子黎明 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "113200": {
+      "name": "以撒的结合",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "200260": {
+      "name": "蝙蝠侠：阿卡姆之城年度版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "203160": {
+      "name": "古墓丽影 年度版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "203300": {
+      "name": "美国陆军：演习场 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "203770": {
+      "name": "十字军之王2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "204450": {
+      "name": "狂野西部：枪手",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "206440": {
+      "name": "去月球",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "208050": {
+      "name": "狙击精英V2 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "208650": {
+      "name": "蝙蝠侠：阿卡姆骑士",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "210970": {
+      "name": "见证者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "212542": {
+      "name": "红色管弦乐队2 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "214340": {
+      "name": "德波尼亚",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "215350": {
+      "name": "杀戮空间 Win32 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "215360": {
+      "name": "杀戮空间 Linux 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "216280": {
+      "name": "英雄萨姆3 Linux 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "216840": {
+      "name": "地牢守护者 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "218620": {
+      "name": "收获日2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "220070": {
+      "name": "骑士精神：中世纪战争 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "221040": {
+      "name": "生化危机6",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "222480": {
+      "name": "生化危机启示录",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "222840": {
+      "name": "求生之路 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "222860": {
+      "name": "求生之路2 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "223160": {
+      "name": "摧残 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "223240": {
+      "name": "红色管弦乐：东线41-45 Windows 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "223250": {
+      "name": "红色管弦乐：东线41-45 Linux 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "223350": {
+      "name": "僵尸末日 服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "223540": {
+      "name": "求生之路2 测试版创作工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "223710": {
+      "name": "恐惧之泣",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "223750": {
+      "name": "数字战斗模拟：世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "224620": {
+      "name": "原始杀戮 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "224900": {
+      "name": "钢铁苍穹：入侵",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "225080": {
+      "name": "兄弟：双子传说",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "225540": {
+      "name": "正当防卫3",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "226470": {
+      "name": "孤岛惊魂3 地图编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "227040": {
+      "name": "求生之路2 测试版 Win32 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "227050": {
+      "name": "求生之路2 测试版 Linux 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "227300": {
+      "name": "欧洲卡车模拟2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "228300": {
+      "name": "勿忘我",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "229950": {
+      "name": "生化危机6 性能测试工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "230030": {
+      "name": "斩妖除魔：地狱诅咒 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "230230": {
+      "name": "神界：原罪",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "230410": {
+      "name": "星际战甲",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "231390": {
+      "name": "生化危机6 性能测试工具（日版）",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "231430": {
+      "name": "英雄连2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "233450": {
+      "name": "监狱建筑师",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "233720": {
+      "name": "外科手术模拟",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "233780": {
+      "name": "武装突袭3 服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "234670": {
+      "name": "火影忍者疾风传：究极忍者风暴3 完全爆发",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "235900": {
+      "name": "RPG制作大师XP",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "237410": {
+      "name": "叛乱 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "238090": {
+      "name": "狙击精英3",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "238320": {
+      "name": "逃生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "238370": {
+      "name": "魔能2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "238460": {
+      "name": "战斗砖块剧场",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "238690": {
+      "name": "风起云涌 测试版专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "239140": {
+      "name": "消逝的光芒",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "241260": {
+      "name": "福尔摩斯：罪与罚",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "241930": {
+      "name": "中土世界：暗影魔多",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "242700": {
+      "name": "不义联盟：人中之神终极版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "242760": {
+      "name": "森林",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "243470": {
+      "name": "看门狗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "243730": {
+      "name": "起源引擎 SDK 2013 基础版 单人模式",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "243750": {
+      "name": "起源引擎 SDK 2013 基础版 多人模式",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "244310": {
+      "name": "起源引擎 SDK 2013 基础版 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "245850": {
+      "name": "饥荒 模组工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "246420": {
+      "name": "王国保卫战",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "248390": {
+      "name": "打造世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "248610": {
+      "name": "破门而入",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "250900": {
+      "name": "以撒的结合：重生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "251470": {
+      "name": "倒塔：升天",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "251570": {
+      "name": "七日杀",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "254430": {
+      "name": "半条命 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "254700": {
+      "name": "生化危机4",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "255470": {
+      "name": "半条命死亡竞技：起源 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "255710": {
+      "name": "城市：天际线",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "258680": {
+      "name": "骑士精神：无敌勇士 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "260230": {
+      "name": "勇敢的心：世界大战",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "261020": {
+      "name": "反恐行动：红色利剑 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "261140": {
+      "name": "正当防卫2 多人模组专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "261550": {
+      "name": "骑马与砍杀2：霸主",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "261570": {
+      "name": "精灵与黑暗森林",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "262060": {
+      "name": "暗黑地牢",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "264380": {
+      "name": "水仙1+2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "264710": {
+      "name": "深海迷航",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "265360": {
+      "name": "王国崛起 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "265550": {
+      "name": "丧尸围城3：天启版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "265930": {
+      "name": "模拟山羊",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "266910": {
+      "name": "狙击精英3 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "268050": {
+      "name": "恶灵附身",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "268910": {
+      "name": "茶杯头",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "274190": {
+      "name": "武装原型",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "275850": {
+      "name": "无人深空",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "281990": {
+      "name": "群星",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "282070": {
+      "name": "这是我的战争",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "282800": {
+      "name": "100%鲜橙汁",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "285710": {
+      "name": "模拟山羊 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "286160": {
+      "name": "桌游模拟",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "286200": {
+      "name": "王朝铸造者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "286690": {
+      "name": "地铁：2033 重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "287290": {
+      "name": "生化危机启示录2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "287700": {
+      "name": "合金装备5：幻痛",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "288160": {
+      "name": "未上锁的房间",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "289070": {
+      "name": "文明6",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "292030": {
+      "name": "巫师3：狂猎 重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "294100": {
+      "name": "边缘世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "294420": {
+      "name": "七日杀 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "297130": {
+      "name": "泰坦之魂",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "298110": {
+      "name": "孤岛惊魂4",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "302530": {
+      "name": "神力科莎 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "302550": {
+      "name": "神力科莎 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "304240": {
+      "name": "生化危机 高清重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "304430": {
+      "name": "深入",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "304930": {
+      "name": "未转变者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "305620": {
+      "name": "漫漫长夜",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "307400": {
+      "name": "神界：原罪 编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "308600": {
+      "name": "基因变种",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "311340": {
+      "name": "合金装备5：原爆点",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "311730": {
+      "name": "死或生5：最后一战",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "312070": {
+      "name": "黑暗地平线：机械军团 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "312660": {
+      "name": "狙击精英4",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "313220": {
+      "name": "英雄连2 工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "316480": {
+      "name": "皮影木偶",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "317400": {
+      "name": "传送门故事：梅尔",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "319630": {
+      "name": "奇异人生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "319910": {
+      "name": "三位一体3：权力圣器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "322210": {
+      "name": "枪，血，黑手党",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "322310": {
+      "name": "孤岛惊魂4 编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "322420": {
+      "name": "传送门故事：梅尔 原声带",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "324140": {
+      "name": "克林巴",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "329050": {
+      "name": "鬼泣4 特别版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "330020": {
+      "name": "莫塔守山人",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "332850": {
+      "name": "火焰冲击 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "332950": {
+      "name": "黑暗欺骗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "335300": {
+      "name": "黑暗之魂2：原罪学者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "339340": {
+      "name": "生化危机0 高清重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "343050": {
+      "name": "饥荒联机版 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "346110": {
+      "name": "方舟：生存进化",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "350570": {
+      "name": "消逝的光芒 开发工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "350640": {
+      "name": "福尔摩斯：恶魔之女",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "356190": {
+      "name": "中土世界：战争之影",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "359550": {
+      "name": "彩虹六号：围攻X",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "359840": {
+      "name": "移形换位",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "360170": {
+      "name": "求生指南2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "361280": {
+      "name": "石油大亨",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "361420": {
+      "name": "异星探险家",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "362300": {
+      "name": "只求生存 测试服",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "363970": {
+      "name": "点击英雄",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "364750": {
+      "name": "黑客进化 源代码",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "365450": {
+      "name": "黑客网络",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "367450": {
+      "name": "多边形造桥",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "367520": {
+      "name": "空洞骑士",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "368000": {
+      "name": "100英尺机器人高尔夫",
+      "source": "heybox",
+      "updated_at": "2026-12-14T12:04:12.562Z",
+      "locked": false
+    },
+    "368070": {
+      "name": "狙击手：幽灵战士3",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "368230": {
+      "name": "王国",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "368360": {
+      "name": "60秒！",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "371140": {
+      "name": "羊皮盾卫士",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "374040": {
+      "name": "传送门骑士",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "374320": {
+      "name": "黑暗之魂3",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "374980": {
+      "name": "Zombie Grinder 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "375950": {
+      "name": "电子盆栽",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "376030": {
+      "name": "方舟：生存进化 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "377160": {
+      "name": "辐射4",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "377300": {
+      "name": "雷霆一号",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "377530": {
+      "name": "侠客风云传",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "379720": {
+      "name": "毁灭战士",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "379800": {
+      "name": "英雄连2 工具数据",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "380600": {
+      "name": "垂钓星球",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "380870": {
+      "name": "僵尸毁灭工程 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "380880": {
+      "name": "僵尸毁灭工程 模组工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "381690": {
+      "name": "君临天下 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "382030": {
+      "name": "雅吉斯：太空乱斗 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "382140": {
+      "name": "天空之山",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "383270": {
+      "name": "色调",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "383840": {
+      "name": "太空无人飞船建造师",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "384300": {
+      "name": "FPS优化器",
+      "source": "heybox",
+      "updated_at": "2026-12-14T02:30:08.205Z",
+      "locked": false
+    },
+    "387290": {
+      "name": "精灵与黑暗森林 终极版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "388410": {
+      "name": "暗黑血统2：终极版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "391220": {
+      "name": "古墓丽影：崛起",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "391750": {
+      "name": "腐蚀 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "392110": {
+      "name": "无尽空间2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "393420": {
+      "name": "伤害世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "396050": {
+      "name": "星际战甲 TennoGen 创作工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "397080": {
+      "name": "魔能2：法术平衡测试版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "400690": {
+      "name": "世嘉创世经典合集 创意工坊工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "400940": {
+      "name": "办公室大战",
+      "source": "heybox",
+      "updated_at": "2026-12-14T12:04:08.842Z",
+      "locked": false
+    },
+    "403640": {
+      "name": "耻辱2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "404350": {
+      "name": "文明6 开发工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "405100": {
+      "name": "伤害世界 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "405640": {
+      "name": "小马岛",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "406970": {
+      "name": "不确定：最后安静日",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "407530": {
+      "name": "方舟：适者生存",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "408900": {
+      "name": "不幸的宇航员",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "409710": {
+      "name": "生化奇兵 传承版",
+      "source": "heybox",
+      "updated_at": "2026-12-14T02:27:17.368Z",
+      "locked": false
+    },
+    "409720": {
+      "name": "生化奇兵2 传承版",
+      "source": "heybox",
+      "updated_at": "2026-12-14T02:27:19.988Z",
+      "locked": false
+    },
+    "410110": {
+      "name": "12比6好",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "413150": {
+      "name": "星露谷物语",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "414700": {
+      "name": "逃生2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "416680": {
+      "name": "恐怖僵尸之夜",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "418240": {
+      "name": "影子战术：将军之刃",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "418370": {
+      "name": "生化危机7",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "421800": {
+      "name": "SCS 创意工坊上传工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "423580": {
+      "name": "大厦管理者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "424840": {
+      "name": "小小梦魇",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "425210": {
+      "name": "莎德雯",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "428790": {
+      "name": "神界：原罪 加强版编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "429470": {
+      "name": "太空旅人：第一章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "431960": {
+      "name": "壁纸引擎",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "433340": {
+      "name": "史莱姆牧场",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "434650": {
+      "name": "失落城堡",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "435150": {
+      "name": "神界：原罪2 终极版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "439250": {
+      "name": "太空旅人：第三章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "439700": {
+      "name": "杀戮之王 测试服",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "441380": {
+      "name": "吃豆人冠军版2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "443030": {
+      "name": "流放者柯南 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "443810": {
+      "name": "这就是警察",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "445900": {
+      "name": "伤害世界 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "445980": {
+      "name": "传说法师",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "447040": {
+      "name": "看门狗2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "447700": {
+      "name": "水晶危机",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "451340": {
+      "name": "淘金热",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "452060": {
+      "name": "洞窟开拓者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "457730": {
+      "name": "蘑菇大战2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "460790": {
+      "name": "猎天使魔女",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "460960": {
+      "name": "恶果：王朝",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "461040": {
+      "name": "PICO PARK：经典版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "462780": {
+      "name": "暗黑血统：战神版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "463530": {
+      "name": "地下蚁国",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "464920": {
+      "name": "火星求生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "465520": {
+      "name": "代价",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "465760": {
+      "name": "拾荒花园",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "466560": {
+      "name": "北境之地",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "471550": {
+      "name": "九张羊皮纸",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "474960": {
+      "name": "量子破碎",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "475550": {
+      "name": "旁观者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "477160": {
+      "name": "人类一败涂地",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "485450": {
+      "name": "忍者隐身",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "485510": {
+      "name": "仁王 完全版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "486540": {
+      "name": "家园",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "489630": {
+      "name": "战锤40K：格雷迪厄斯 遗迹之战",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "489830": {
+      "name": "上古卷轴5：天际特别版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "493840": {
+      "name": "漫威对战卡普空：无限",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "495140": {
+      "name": "火影忍者：究极忍者风暴",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "495420": {
+      "name": "腐烂国度2：巨霸版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "496300": {
+      "name": "王国：新大陆",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "501300": {
+      "name": "艾迪芬奇的记忆",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "503560": {
+      "name": "911接线员",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "504230": {
+      "name": "蔚蓝",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "510420": {
+      "name": "六角",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "512900": {
+      "name": "地痞街区",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "524220": {
+      "name": "尼尔：机械纪元",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "524440": {
+      "name": "全境封锁 公开测试服",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "525380": {
+      "name": "恶魔峰",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "525510": {
+      "name": "枪，血，黑手党 2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "527230": {
+      "name": "为了吾王",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "533540": {
+      "name": "魔物少女",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "537800": {
+      "name": "轰炸机小队",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "539400": {
+      "name": "巫师之子",
+      "source": "heybox",
+      "updated_at": "2026-12-14T12:04:10.048Z",
+      "locked": false
+    },
+    "540840": {
+      "name": "劳拉GO",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "543870": {
+      "name": "火影忍者疾风传：究极忍者风暴2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "546560": {
+      "name": "半条命：爱莉克斯",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "552500": {
+      "name": "战锤：末世鼠疫2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "552990": {
+      "name": "战舰世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "553850": {
+      "name": "绝地潜兵2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "554620": {
+      "name": "奇异人生：暴风前夕",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "556450": {
+      "name": "森林 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "558870": {
+      "name": "顽皮俱乐部",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "563560": {
+      "name": "异形丛生：虫启天降",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "568880": {
+      "name": "狙击精英4 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "569480": {
+      "name": "王国与城堡",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "569610": {
+      "name": "遥远星空",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "570940": {
+      "name": "黑暗之魂：重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "575820": {
+      "name": "我讨厌向后跑",
+      "source": "heybox",
+      "updated_at": "2026-12-14T12:04:12.408Z",
+      "locked": false
+    },
+    "578080": {
+      "name": "绝地求生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "582010": {
+      "name": "怪物猎人：世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "582400": {
+      "name": "异形丛生：虫启天降 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "582500": {
+      "name": "我们曾到此",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "583090": {
+      "name": "海底",
+      "source": "heybox",
+      "updated_at": "2026-12-14T12:04:11.898Z",
+      "locked": false
+    },
+    "588430": {
+      "name": "辐射避难所",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "588650": {
+      "name": "死亡细胞",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "590380": {
+      "name": "陷阵之志",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "593000": {
+      "name": "异形丛生：虫启天降 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "593110": {
+      "name": "Steam 新闻",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "593600": {
+      "name": "方块方舟",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "596940": {
+      "name": "捉迷藏",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "597260": {
+      "name": "文明6 开发资源",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "599140": {
+      "name": "守墓人",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "601150": {
+      "name": "鬼泣5",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "601430": {
+      "name": "恶灵附身2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "606150": {
+      "name": "夜勤人",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "606280": {
+      "name": "暗黑血统3",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "607080": {
+      "name": "意航员2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "613220": {
+      "name": "Steam 360 全景影片播放器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "613900": {
+      "name": "奇妙现实博物馆",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "614582": {
+      "name": "城市：天际线-DLC-摇滚城市电台",
+      "source": "heybox",
+      "updated_at": "2026-12-14T12:04:08.319Z",
+      "locked": false
+    },
+    "617830": {
+      "name": "燥热VR",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "618140": {
+      "name": "巴罗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "620980": {
+      "name": "节奏光剑VR",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "622590": {
+      "name": "绝地求生 测试服",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "623990": {
+      "name": "彩虹六号：围攻 测试服",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "624270": {
+      "name": "潘斯克里克罪案",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "627270": {
+      "name": "不义联盟2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "627690": {
+      "name": "遗忘国度之闲置冠军",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "632300": {
+      "name": "乞丐模拟器：艰苦生活",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "632360": {
+      "name": "雨中冒险2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "632470": {
+      "name": "极乐迪斯科：最终剪辑版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "633360": {
+      "name": "修道院：受难的父亲",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "635850": {
+      "name": "感知：机器人的故事",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "637650": {
+      "name": "最终幻想15",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "638230": {
+      "name": "风之旅人",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "640590": {
+      "name": "乐高：旋风忍者大电影",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "641990": {
+      "name": "脱逃者2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "644560": {
+      "name": "魔镜",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "644830": {
+      "name": "迸发2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "644930": {
+      "name": "亿万僵尸",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "645630": {
+      "name": "汽车修理工模拟2018",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "646570": {
+      "name": "杀戮尖塔",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "647280": {
+      "name": "像素射手",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "648390": {
+      "name": "玛丽的房间",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "648800": {
+      "name": "木筏",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "656600": {
+      "name": "斩它 终极",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "663670": {
+      "name": "黑皇后杀手",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "664400": {
+      "name": "神界：原罪2 编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "665180": {
+      "name": "黑暗精灵",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "667300": {
+      "name": "惊奇球3D",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "668630": {
+      "name": "三色绘恋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "671800": {
+      "name": "尸海逃生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "673950": {
+      "name": "一起玩农场",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "674750": {
+      "name": "又一个僵尸塔防 高清版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "677160": {
+      "name": "我们也在这里",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "680360": {
+      "name": "废墟国度",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "682990": {
+      "name": "毒枭模拟器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "683320": {
+      "name": "色灰",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "685340": {
+      "name": "末日方舟",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "687490": {
+      "name": "问答金库：超级英雄",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "690640": {
+      "name": "三位一体4：梦魇王子",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "698780": {
+      "name": "心跳文学部",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "699920": {
+      "name": "3k专制",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "703310": {
+      "name": "隐藏与危险",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "704850": {
+      "name": "小偷模拟器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "706320": {
+      "name": "问答金库：迷你综合问答",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "709510": {
+      "name": "走向万神殿",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "710110": {
+      "name": "问答金库：迷你综合问答3",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "710920": {
+      "name": "暗黑血统：创世纪",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "712050": {
+      "name": "宅男的幻想",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "714010": {
+      "name": "目标实验室",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "727850": {
+      "name": "上古重生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "728470": {
+      "name": "异星探险家 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "728740": {
+      "name": "狙击精英V2：重置版",
+      "source": "heybox",
+      "updated_at": "2026-12-14T02:28:06.239Z",
+      "locked": false
+    },
+    "728880": {
+      "name": "胡闹厨房2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "730220": {
+      "name": "问答金库：电子游戏 豪华版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "739630": {
+      "name": "恐鬼症",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "740080": {
+      "name": "死亡日",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "744900": {
+      "name": "死亡边境2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "748430": {
+      "name": "立方体颜色",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "750920": {
+      "name": "古墓丽影：暗影",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "752590": {
+      "name": "瘟疫传说：无罪",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "753640": {
+      "name": "星际拓荒",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "755980": {
+      "name": "部署",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "756760": {
+      "name": "狙击精英V2：重制版 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "760060": {
+      "name": "突变元年：伊甸园之路",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "761620": {
+      "name": "旁观者2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "761890": {
+      "name": "阿尔比恩OL",
+      "source": "heybox",
+      "updated_at": "2026-12-14T01:19:02.077Z",
+      "locked": false
+    },
+    "764570": {
+      "name": "卧龙凤雏",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "766570": {
+      "name": "俄罗斯钓鱼4",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "769110": {
+      "name": "野蛮人之魂",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "774171": {
+      "name": "喵斯快跑",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "774361": {
+      "name": "神之亵渎",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "781440": {
+      "name": "额滴神啊，瞧瞧那个骑士！",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "782330": {
+      "name": "毁灭战士：永恒",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "785110": {
+      "name": "动漫女孩还是瓶子？",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "785740": {
+      "name": "这就是警察2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "787450": {
+      "name": "声之寄托",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "787480": {
+      "name": "逆转裁判123成步堂精选集",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "791950": {
+      "name": "登山模拟器2018",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "794260": {
+      "name": "物质世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "805360": {
+      "name": "问答金库：棒球",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "805880": {
+      "name": "问答金库：奥运会",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "806510": {
+      "name": "我试图相信的她的谎言",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "806610": {
+      "name": "问答金库：篮球",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "809880": {
+      "name": "维度分割",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "812810": {
+      "name": "错过的信息",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "813000": {
+      "name": "绝地求生 实验服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "813230": {
+      "name": "动物井",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "814380": {
+      "name": "只狼：影逝二度",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "821250": {
+      "name": "浮游世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "824240": {
+      "name": "不幸的宇航员 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "824360": {
+      "name": "方块方舟 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "828900": {
+      "name": "寂静的风",
+      "source": "heybox",
+      "updated_at": "2026-12-14T12:04:10.193Z",
+      "locked": false
+    },
+    "834740": {
+      "name": "环形帝国",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "837470": {
+      "name": "模拟大鹅",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "841140": {
+      "name": "方头僵尸2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "845070": {
+      "name": "超能队长的奇异冒险",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "845970": {
+      "name": "问答金库：电影",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "850320": {
+      "name": "狗狗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "851520": {
+      "name": "问答金库：电视节目",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "859280": {
+      "name": "拯救大魔王：重生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "859570": {
+      "name": "神密邻居",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "860340": {
+      "name": "问答金库：玩具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "863550": {
+      "name": "杀手2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "865360": {
+      "name": "我们一起在这里",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "866060": {
+      "name": "战锤：末世鼠疫2 模组工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "870780": {
+      "name": "控制：终极合辑",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "872200": {
+      "name": "侠盗公司",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "880940": {
+      "name": "揍击派对",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "881020": {
+      "name": "碧蓝幻想：Relink",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "883680": {
+      "name": "四王一战",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "883710": {
+      "name": "生化危机2 重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "891040": {
+      "name": "台球2D：Poolians",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "892970": {
+      "name": "英灵神殿",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "896660": {
+      "name": "英灵神殿 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "897630": {
+      "name": "死亡地牢",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "909080": {
+      "name": "逃离方块：悖论",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "914710": {
+      "name": "喵咪斗恶龙2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "926390": {
+      "name": "感染避难所",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "931690": {
+      "name": "沉默的旋律",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "935270": {
+      "name": "大英雄胡子",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "937310": {
+      "name": "无限塔防2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "938380": {
+      "name": "家园：重建王国",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "944490": {
+      "name": "咆哮机甲 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "945360": {
+      "name": "我们之间",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "952060": {
+      "name": "生化危机3 重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "952070": {
+      "name": "生化危机：抵抗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "958260": {
+      "name": "死或生沙滩排球：维纳斯假期",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "959080": {
+      "name": "未成战士：序幕",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "962130": {
+      "name": "禁闭求生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "964210": {
+      "name": "哈士奇先生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "967050": {
+      "name": "安抚",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "970960": {
+      "name": "义军",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "973760": {
+      "name": "巫师之昆特牌：王权的陨落",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "973810": {
+      "name": "狂野星球之旅",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "977400": {
+      "name": "细胞奇点：进化永无止境",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "979690": {
+      "name": "上行战场",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "982580": {
+      "name": "女巫与六便士",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "985810": {
+      "name": "永恒冒险",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "990630": {
+      "name": "最后的篝火",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "992300": {
+      "name": "嗜血印",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "992310": {
+      "name": "浣熊硬探：序章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "993090": {
+      "name": "无损缩放",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "993400": {
+      "name": "寻找夏天",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "993580": {
+      "name": "魔法之路",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "994280": {
+      "name": "古剑奇谭三",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "997070": {
+      "name": "漫威复仇者 终极版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1003480": {
+      "name": "森林冰火人：元素",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1008710": {
+      "name": "喷湿少女",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1010890": {
+      "name": "东方梦想曲",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1012260": {
+      "name": "全面战争：三国 模组开发工具包（测试版）",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1012880": {
+      "name": "60秒！重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1013320": {
+      "name": "火之石",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1016920": {
+      "name": "一起开火车！",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1017900": {
+      "name": "帝国时代：决定版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1022310": {
+      "name": "战锤：冥土世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1029550": {
+      "name": "扭矩漂移",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1030300": {
+      "name": "空洞骑士：丝之歌",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1035110": {
+      "name": "月升之陨",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1042420": {
+      "name": "僵尸末日 实验服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1043020": {
+      "name": "轮上尘埃",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1052070": {
+      "name": "燃烧的日光",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1053710": {
+      "name": "红灯笼",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1054430": {
+      "name": "终极拉扯",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1057090": {
+      "name": "精灵与萤火意志",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1059120": {
+      "name": "菇娘儿",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1061090": {
+      "name": "跳跃之王",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1061710": {
+      "name": "末日觉醒 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1061720": {
+      "name": "末日觉醒 编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1070580": {
+      "name": "漂移86",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1072390": {
+      "name": "鸟肠",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1076280": {
+      "name": "木偶对决",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1089810": {
+      "name": "下一层的封魔塔",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1091500": {
+      "name": "赛博朋克2077",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1101450": {
+      "name": "猫咪小姐",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1109410": {
+      "name": "视角",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1110390": {
+      "name": "未转变者 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1126290": {
+      "name": "迷失",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1127400": {
+      "name": "像素工厂",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1134700": {
+      "name": "荒野之地2：新大陆",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1135690": {
+      "name": "拆包装",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1139900": {
+      "name": "幽灵行者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1145350": {
+      "name": "哈迪斯2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1145360": {
+      "name": "哈迪斯",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1147560": {
+      "name": "小骨：英雄杀手",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1151640": {
+      "name": "地平线：零之曙光 完全版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1154810": {
+      "name": "实习生大闹公司",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1159660": {
+      "name": "萌时代",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1161360": {
+      "name": "四川省连连看",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1164100": {
+      "name": "某个迷宫",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1167790": {
+      "name": "绝望监牢",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1168660": {
+      "name": "巴罗2020",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1169040": {
+      "name": "奈斯启示录",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1169370": {
+      "name": "奈斯启示录 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1170880": {
+      "name": "格林的空洞",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1172450": {
+      "name": "无尽旅图",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1172470": {
+      "name": "Apex 英雄",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1178050": {
+      "name": "狐之旅路",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1179570": {
+      "name": "爵士闪电：城堡地牢",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1180380": {
+      "name": "潜行者OL",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1182900": {
+      "name": "瘟疫传说：安魂曲",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1183140": {
+      "name": "行星登陆者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1183940": {
+      "name": "拾荒者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1186400": {
+      "name": "西部甜心",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1196590": {
+      "name": "生化危机8：村庄",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1199380": {
+      "name": "王国与城堡 创意工坊工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1200580": {
+      "name": "单枪匹马",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1203620": {
+      "name": "雾锁王国",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1206610": {
+      "name": "橡胶强盗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1211600": {
+      "name": "隔离区：丧尸末日生存",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1215550": {
+      "name": "真实塔楼破坏",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1218890": {
+      "name": "奥利与波利：户外庄园",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1222670": {
+      "name": "模拟人生4",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1222680": {
+      "name": "极品飞车：热度",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1222700": {
+      "name": "逃出生天",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1225570": {
+      "name": "毛线小精灵2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1236300": {
+      "name": "生化危机：对抗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1239260": {
+      "name": "巴罗F",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1239300": {
+      "name": "坟墓高中",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1242980": {
+      "name": "关键奇异鸟",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1246020": {
+      "name": "NOeSIS01：诉说谎言的记忆之物语",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1252330": {
+      "name": "死亡循环",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1259980": {
+      "name": "极速骑行4",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1260130": {
+      "name": "香蕉地狱",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1262060": {
+      "name": "战斗公羊",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1262260": {
+      "name": "迷宫滑块",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1266840": {
+      "name": "最后的战役：劫后余生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1269500": {
+      "name": "克劳沃特：失落的殖民地",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1272160": {
+      "name": "布兰特爵士的生平和痛苦",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1281800": {
+      "name": "轮回的房间",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1281930": {
+      "name": "泰拉瑞亚 模组加载器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1283220": {
+      "name": "Devolver 乐园展会",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1283400": {
+      "name": "钢之崛起",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1289310": {
+      "name": "地狱把妹王",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1293830": {
+      "name": "极限竞速：地平线4",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1296830": {
+      "name": "暖雪",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1301720": {
+      "name": "密室逃生：生病的同事",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1304930": {
+      "name": "逃生：试炼",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1306970": {
+      "name": "洪流之灾",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1318690": {
+      "name": "异形工厂",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1325200": {
+      "name": "仁王2 完全版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1326470": {
+      "name": "森林之子",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1328840": {
+      "name": "误入迷途",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1332010": {
+      "name": "迷失",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1333350": {
+      "name": "天使军团",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1335200": {
+      "name": "动作对魔忍",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1335790": {
+      "name": "代号：探戈",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1336490": {
+      "name": "风暴之城",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1347430": {
+      "name": "甜心宝贝",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1350650": {
+      "name": "新生也疯狂：第1季",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1354950": {
+      "name": "淘金热 创意工坊工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1369320": {
+      "name": "虚拟小屋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1383500": {
+      "name": "客栈江湖",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1384260": {
+      "name": "甜心娇娃：星光",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1385380": {
+      "name": "横跨方尖碑",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1385510": {
+      "name": "喋血复仇 测试版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1393600": {
+      "name": "骑马与砍杀2：霸主 模组开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1394800": {
+      "name": "重生之隔壁老王",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1399720": {
+      "name": "反物质维度",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1422450": {
+      "name": "异锁",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1431720": {
+      "name": "永恒之门：基的觉醒",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1432050": {
+      "name": "小人物拯救世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1433340": {
+      "name": "开心小汉堡庄",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1436700": {
+      "name": "三位一体5：发条阴谋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1446780": {
+      "name": "怪物猎人：崛起",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1449560": {
+      "name": "地铁：离乡 完全版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1449690": {
+      "name": "行尸走肉：终极系列合集",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1456200": {
+      "name": "初始漂移：在线",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1456230": {
+      "name": "克苏鲁：死亡逃脱 原型版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1460040": {
+      "name": "爱之幻想",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1462040": {
+      "name": "最终幻想7 重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1469250": {
+      "name": "橡胶强盗：圣诞序章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1471280": {
+      "name": "房产达人 创意工坊导出工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1476970": {
+      "name": "IdleOn",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1478500": {
+      "name": "大步走",
+      "source": "heybox",
+      "updated_at": "2026-12-14T14:35:05.978Z",
+      "locked": false
+    },
+    "1482840": {
+      "name": "与我同行",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1483870": {
+      "name": "你画我猜",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1496350": {
+      "name": "仓鼠逻辑3D",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1502660": {
+      "name": "不被信任",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1504980": {
+      "name": "双人成行好友通行证",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1510580": {
+      "name": "玩具修补匠模拟器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1515210": {
+      "name": "内心的过去",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1515950": {
+      "name": "卡普空街机合集",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1526490": {
+      "name": "恐惧之间",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1529470": {
+      "name": "空灵庄园",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1533420": {
+      "name": "霓虹白客",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1568400": {
+      "name": "绵羊：短暂的冒险",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1568590": {
+      "name": "鹅鸭杀",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1571440": {
+      "name": "午餐夫人",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1579380": {
+      "name": "影子战术：爱子的选择",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1590840": {
+      "name": "恐怖的深度：蘑菇日",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1591570": {
+      "name": "Mondealy：第一天",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1593500": {
+      "name": "战神",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1599330": {
+      "name": "荒原疗者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1603180": {
+      "name": "采矿机器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1612810": {
+      "name": "明星厨师2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1617400": {
+      "name": "大巴扎",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1620690": {
+      "name": "橡胶强盗：夏日序章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1623730": {
+      "name": "幻兽帕鲁",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1627720": {
+      "name": "匹诺曹的谎言",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1629520": {
+      "name": "往左一点",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1630570": {
+      "name": "民族学姐妹：文化功能主义",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1637320": {
+      "name": "穹顶守护者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1647160": {
+      "name": "最深的剑",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1653970": {
+      "name": "拼图梦",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1659420": {
+      "name": "神秘海域：盗贼传奇合辑",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1659800": {
+      "name": "甜蜜小屋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1664060": {
+      "name": "放置怪物边境",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1669490": {
+      "name": "Jerma和Otto：迟到主播的诅咒",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1671600": {
+      "name": "骨头船长：序章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1690800": {
+      "name": "幸福工厂 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1691400": {
+      "name": "光之集市",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1694810": {
+      "name": "噩梦将至",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1708870": {
+      "name": "第七号列车",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1714040": {
+      "name": "小动物自走棋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1715730": {
+      "name": "吓人鬼",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1718570": {
+      "name": "神之天平",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1719100": {
+      "name": "阿尔比恩遗址",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1721470": {
+      "name": "波比的游戏时间",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1722570": {
+      "name": "Jerma 的大冒险",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1727650": {
+      "name": "死寂",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1729790": {
+      "name": "逃离学校",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1737100": {
+      "name": "纳迪亚之宝",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1741160": {
+      "name": "你抓不到我",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1741240": {
+      "name": "幽灵行者 原声带",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1742020": {
+      "name": "偶像对决",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1746030": {
+      "name": "山河旅探",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1755300": {
+      "name": "智能工厂大亨",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1781350": {
+      "name": "森林冰火人：童话",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1782120": {
+      "name": "零希沃特",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1782210": {
+      "name": "螃蟹游戏",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1785150": {
+      "name": "友尽对决",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1792010": {
+      "name": "永恒之子 序章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1793170": {
+      "name": "根",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1794680": {
+      "name": "吸血鬼：幸存者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1797170": {
+      "name": "雷霆一号 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1802330": {
+      "name": "引起恐惧",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1808500": {
+      "name": "弧光猎人",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1817070": {
+      "name": "漫威蜘蛛侠：重置版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1817230": {
+      "name": "完美音浪",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1826060": {
+      "name": "夜间循环",
+      "source": "heybox",
+      "updated_at": "2026-12-14T12:04:10.766Z",
+      "locked": false
+    },
+    "1832640": {
+      "name": "魔镜2：X计划",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1850570": {
+      "name": "死亡搁浅：导演剪辑版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1851610": {
+      "name": "双萌同行：齐心协力",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1860570": {
+      "name": "与你",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1863440": {
+      "name": "骑马与砍杀2：霸主 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1868140": {
+      "name": "潜水员戴夫",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1874900": {
+      "name": "武装突袭 重铸者 服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1888160": {
+      "name": "机战佣兵6 境界天火",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1888930": {
+      "name": "最后生还者1",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1891700": {
+      "name": "点击忍者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1904820": {
+      "name": "监狱生活",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1911390": {
+      "name": "骑士陨落：无畏之旅",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1916890": {
+      "name": "滑块世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1922110": {
+      "name": "为什么是我",
+      "source": "mymemory",
+      "updated_at": "2026-12-14T13:57:22.215Z",
+      "locked": false,
+      "confidence": 0.97
+    },
+    "1938090": {
+      "name": "使命召唤",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1940340": {
+      "name": "暗黑地牢2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1942280": {
+      "name": "土豆兄弟",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1943950": {
+      "name": "逃离后室",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1948160": {
+      "name": "欧洲卡车模拟2 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1948280": {
+      "name": "堆叠大陆",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1958600": {
+      "name": "巴罗F22",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1958750": {
+      "name": "六角工厂",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1962700": {
+      "name": "深海迷航2：异星水域",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1966720": {
+      "name": "致命公司",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1970580": {
+      "name": "背包英雄",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1973530": {
+      "name": "边狱巴士公司",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1977530": {
+      "name": "独臂烹饪",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1985690": {
+      "name": "目击者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1986840": {
+      "name": "POPGOES 街机",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1987080": {
+      "name": "后室",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2000040": {
+      "name": "太空威胁",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2009240": {
+      "name": "生死狙击2 测试服",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2016590": {
+      "name": "越来越黑暗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2021910": {
+      "name": "FPS 国际象棋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2050650": {
+      "name": "生化危机4 重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2062430": {
+      "name": "球比伦战记",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2068520": {
+      "name": "香蕉地狱：疯狂之山",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2069150": {
+      "name": "地铁：离乡 开发工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2071500": {
+      "name": "真知之岛",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2072560": {
+      "name": "龙珠：激震小队",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2074920": {
+      "name": "第一后裔",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2076040": {
+      "name": "最终决战 测试服",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2084050": {
+      "name": "悬案",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2098350": {
+      "name": "逃生回忆录：迷你故事",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2119740": {
+      "name": "联合劫案",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2124490": {
+      "name": "寂静岭2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2132480": {
+      "name": "东方凋梦录",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2134320": {
+      "name": "ENA：梦境BBQ",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2138710": {
+      "name": "师父",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2153350": {
+      "name": "兄弟：双子传说 重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2171690": {
+      "name": "握手手",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2215430": {
+      "name": "对马岛之魂：导演剪辑版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2218460": {
+      "name": "兔子小子",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2220360": {
+      "name": "纸百合：第一章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2223980": {
+      "name": "游牧车旅",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2226960": {
+      "name": "消融 第一章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2239150": {
+      "name": "王权陨落",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2245910": {
+      "name": "跳跃之王 关卡编辑器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2246340": {
+      "name": "怪物猎人：荒野",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2248950": {
+      "name": "西伯利亚铁路模拟器：序幕",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2254000": {
+      "name": "救援冲刺",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2254310": {
+      "name": "机甲之刃",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2254990": {
+      "name": "永冻纪元",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2273550": {
+      "name": "邮差鼠",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2278520": {
+      "name": "雾锁王国 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2289230": {
+      "name": "青蛙求生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2289970": {
+      "name": "沉溺：合作逃脱 序章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2296990": {
+      "name": "我们曾到此探险：友谊考验",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2302850": {
+      "name": "越来越黑暗 测试版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2305840": {
+      "name": "猫咪斗恶龙3",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2313250": {
+      "name": "隐藏在巴黎的猫",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2325290": {
+      "name": "光遇",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2357570": {
+      "name": "守望先锋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2371090": {
+      "name": "Steam 游戏笔记",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2373630": {
+      "name": "月环",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2379780": {
+      "name": "小丑牌",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2394010": {
+      "name": "幻兽帕鲁 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2407150": {
+      "name": "让我飘起来 试玩版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2407270": {
+      "name": "无限机兵",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2427700": {
+      "name": "背包乱斗：福西法的宝藏",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2429020": {
+      "name": "天国：拯救2 模组工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2448250": {
+      "name": "战锤：末世鼠疫2 模组工具资源",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2465200": {
+      "name": "森林之子 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2475550": {
+      "name": "免费游戏",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2475890": {
+      "name": "地狱扳机",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2484180": {
+      "name": "致命射手",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2486740": {
+      "name": "雪橇手",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2489330": {
+      "name": "鼠宝小镇",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2513440": {
+      "name": "e世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2515020": {
+      "name": "最终幻想16",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2524890": {
+      "name": "像素枪3D PC版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2531310": {
+      "name": "最后生还者2 重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2540100": {
+      "name": "犯罪现场清洁工：序章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2547140": {
+      "name": "地宫勇士",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2551020": {
+      "name": "独臂强盗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2561580": {
+      "name": "地平线：零之曙光 重制版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2590150": {
+      "name": "一鹅当先",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2594640": {
+      "name": "陶拉：起源",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2638890": {
+      "name": "鬼武者：剑之道",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2661300": {
+      "name": "禁闭求生2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2676230": {
+      "name": "侠盗猎车手5 多人模组（FiveM）",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2678950": {
+      "name": "林中废弃小屋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2685900": {
+      "name": "磁力智胜",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2694490": {
+      "name": "流放之路2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2707930": {
+      "name": "帕利亚",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2709570": {
+      "name": "一起开超市",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2735630": {
+      "name": "冰雪列车",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2737070": {
+      "name": "犯罪模拟器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2738040": {
+      "name": "硅石 专用服务器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2742830": {
+      "name": "怪物火车2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2744880": {
+      "name": "攀爬动物：在一起",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2753900": {
+      "name": "王之凝视",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2763740": {
+      "name": "旋转放置",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2784840": {
+      "name": "鸡蛋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2787320": {
+      "name": "狂野星球复仇记",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2792610": {
+      "name": "火柴人杀僵尸",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2822390": {
+      "name": "暴雪边境",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2823380": {
+      "name": "死亡之谷",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2825530": {
+      "name": "旁观者：列车长",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2868840": {
+      "name": "杀戮尖塔2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2879490": {
+      "name": "秀出你的楼梯：经典版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2895120": {
+      "name": "梦中鱼",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2909400": {
+      "name": "最终幻想7 重生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2918730": {
+      "name": "刺客的信念",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2923300": {
+      "name": "香蕉",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2928280": {
+      "name": "犯罪模拟器：游乐场",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2934770": {
+      "name": "博德之门3 工具包",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2943780": {
+      "name": "密室生存",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2947440": {
+      "name": "寂静岭 f",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2948190": {
+      "name": "风帆世界",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2952470": {
+      "name": "老鼠历险记",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2990600": {
+      "name": "炉边心语",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3011560": {
+      "name": "爱欲之都 开篇季：初启",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3027490": {
+      "name": "林中生活",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3061810": {
+      "name": "人中之龙8外传 夏威夷海盗",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3064370": {
+      "name": "至暗时刻：序幕",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3064700": {
+      "name": "暗黑地牢2 模组工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3072440": {
+      "name": "无限重生",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3073340": {
+      "name": "记忆术",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3097200": {
+      "name": "回忆",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3121110": {
+      "name": "伪装生物",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3134140": {
+      "name": "小迷宫",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3135560": {
+      "name": "深渊矿坑",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3135580": {
+      "name": "摧毁",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3135850": {
+      "name": "战机：像素",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3135890": {
+      "name": "战机：雷霆",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3144950": {
+      "name": "宠物之地",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3180310": {
+      "name": "比利的滚滚球",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3183840": {
+      "name": "滴答",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3184160": {
+      "name": "魔咒",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3192880": {
+      "name": "荨麻",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3196960": {
+      "name": "网格迷宫",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3197930": {
+      "name": "街头抢地盘",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3205560": {
+      "name": "扬肯 UP",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3206470": {
+      "name": "领域大师",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3206480": {
+      "name": "无尽生命",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3224420": {
+      "name": "银河奶牛放置",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3241660": {
+      "name": "REPO",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3277530": {
+      "name": "永世",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3298520": {
+      "name": "伊克塔放置",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3314580": {
+      "name": "垃圾日",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3329840": {
+      "name": "专注",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3343840": {
+      "name": "奔跑吧，恐龙",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3345670": {
+      "name": "无处不在",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3357650": {
+      "name": "识质存在",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3361210": {
+      "name": "鳄鱼侦探布罗格：尾诞节 新的圣诞",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3368050": {
+      "name": "摄影师先生：走入光中",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3393620": {
+      "name": "并肩同行",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3399980": {
+      "name": "掉进兔子洞 平面版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3410180": {
+      "name": "掠夺传奇",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3436790": {
+      "name": "教义",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3447170": {
+      "name": "诅咒之地",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3451980": {
+      "name": "残魂",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3472550": {
+      "name": "兔子先生的魔法秀",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3476790": {
+      "name": "温馨水族箱",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3478700": {
+      "name": "黏土之子",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3502050": {
+      "name": "水之梦 原声带",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3514330": {
+      "name": "闹鬼爪子 测试版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3515620": {
+      "name": "投掷兔兔",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3517110": {
+      "name": "Y之神",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3522760": {
+      "name": "加拿大冲突",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3526710": {
+      "name": "万物皆可蟹：动物进化",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3534240": {
+      "name": "不思议物语：寒路",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3550490": {
+      "name": "克服你的恐惧：看护者",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3552310": {
+      "name": "协同放置",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3580340": {
+      "name": "废土履迹",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3587490": {
+      "name": "恐惧揭秘：休假日",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3594170": {
+      "name": "恩多觉醒",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3601140": {
+      "name": "索尼克赛车 交叉世界 体验版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3625550": {
+      "name": "马尼科斯闹鬼酒店",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3644200": {
+      "name": "两个厨师一团糟",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3645040": {
+      "name": "糖果店模拟器：甜蜜开局",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3672970": {
+      "name": "闹鬼的诺拉公寓",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3678970": {
+      "name": "任务栏英雄",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3683750": {
+      "name": "第一人称数据探索器",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3694480": {
+      "name": "一款喂养黑洞的游戏",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3703350": {
+      "name": "卡洛斯鬼屋",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3714960": {
+      "name": "铸造堡垒",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3723610": {
+      "name": "共赴遗忘之地 第一章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3745040": {
+      "name": "hgmGame：公鸡",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3745510": {
+      "name": "米卡之战 S3",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3760230": {
+      "name": "福尔摩斯：隐藏物品与三消谜团",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3764200": {
+      "name": "生化危机9：安魂曲",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3771740": {
+      "name": "智商施工中",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3798600": {
+      "name": "艾米独自捉鬼",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3809440": {
+      "name": "滚奶酪大赛",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3813970": {
+      "name": "hgmGame：蜗牛",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3818810": {
+      "name": "星战前夜：晨曦",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3819450": {
+      "name": "hgmGame：老虎",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3821150": {
+      "name": "汉堡轮班：团队冲刺 序章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3823460": {
+      "name": "水獭游戏",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3826300": {
+      "name": "未知",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3834890": {
+      "name": "朋克女孩",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3855280": {
+      "name": "太空勇士",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3856190": {
+      "name": "泽雷奥顿灵异事件",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3862670": {
+      "name": "龟龟潜海记",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3874440": {
+      "name": "电线与胡须",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3880680": {
+      "name": "岛屿市场模拟器：序章",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3903190": {
+      "name": "只属于「她与花」的往日",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3913380": {
+      "name": "黏液炮手",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3921130": {
+      "name": "童年的西瓜",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3929540": {
+      "name": "放风筝",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3942640": {
+      "name": "父爱",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3972930": {
+      "name": "末日战姬",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3983390": {
+      "name": "烹饪时间",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3985950": {
+      "name": "轮回保险公司 RIP",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4024600": {
+      "name": "金字塔顶石",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4066790": {
+      "name": "后室豪华版2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4072670": {
+      "name": "爱 YC",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4122860": {
+      "name": "ZATO：我爱这个世界以及其中的一切",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4148570": {
+      "name": "死亡环绕：多边形建造",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4159450": {
+      "name": "兔兔烘焙坊 试玩版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4170730": {
+      "name": "黄金城City name (optional, probably does not need a translation)",
+      "source": "mymemory",
+      "updated_at": "2026-12-14T13:57:42.309Z",
+      "locked": false,
+      "confidence": 0.98
+    },
+    "4212470": {
+      "name": "幻兽帕鲁 模组上传工具",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4249130": {
+      "name": "恐龙危机",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4249140": {
+      "name": "恐龙危机2",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4249150": {
+      "name": "龙战士4",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4262460": {
+      "name": "亡命狂奔",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4333400": {
+      "name": "荒野大镖客：救赎2 多人模组（RedM）",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4401160": {
+      "name": "森林冰火人和朋友们",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4447550": {
+      "name": "画线同行",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4465480": {
+      "name": "反恐精英：全球攻势",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4656000": {
+      "name": "炸弹香蕉！",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4817780": {
+      "name": "女仆咖啡厅模拟器 - 雪琪的羁绊故事「请依靠我，经理」",
+      "source": "heybox",
+      "updated_at": "2026-12-14T12:04:05.936Z",
+      "locked": false
+    },
+    "4992280": {
+      "name": "闹鬼爪子 试玩版",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5005680": {
+      "name": "猫扑克",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5084260": {
+      "name": "森林冰火人1：森林神殿",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5085370": {
+      "name": "森林冰火人2：光明神殿",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5085500": {
+      "name": "森林冰火人3：冰晶神殿",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5085510": {
+      "name": "森林冰火人4：水晶神殿",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5228920": {
+      "name": "一砖一瓦：整理小镇",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5335510": {
+      "name": "月球清扫员",
+      "source": "steam-buff",
+      "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    }
+  }
+}
