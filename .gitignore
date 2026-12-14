@@ -1,3 +1,4 @@
 node_modules/
 output/
 *.zip
+/项目大纲.md
