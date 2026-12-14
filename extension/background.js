@@ -1,0 +1,345 @@
+import { read, state, write, record } from "./db.js";
+import { queueAppTypes } from "./app-types.js";
+import { validateGameLinks } from "./game-links.js";
+import { seriesName, validateGlossary } from "./glossary.js";
+import { libraryIndex } from "./search.js";
+import { fillAction, progress } from "./fill.js";
+import { previewNames, applyNames } from "./translation.js";
+import {
+  validatePref,
+  organizationData,
+  providerPermission,
+  check,
+  validId,
+  appTypes,
+  title,
+  ordered,
+  resolve,
+  exportFile,
+  exportLibrary,
+} from "./model.js";
+import {
+  cancel,
+  lookup,
+  needsLookup,
+  notify,
+  publishNameSettings,
+  preview,
+  previewPull,
+  applyPull,
+  push,
+  schedule,
+  sync,
+  testSource,
+  testProvider,
+} from "./network.js";
+import {
+  batch,
+  deleteGames,
+  selectSource,
+  saveLibrary,
+  importFile,
+  importLibrary,
+  snapshot,
+  reorderLibraries,
+} from "./actions.js";
+import {
+  exportSettings,
+  importSettings,
+  exportLibraries,
+  importLibraries,
+  undoRule,
+  restore,
+  listBackups,
+} from "./recovery.js";
+
+async function query({ items, page }) {
+  check(["store", "wishlist", "library"].includes(page), "页面类型无效");
+  if (!state.prefs[page]) return {};
+  const games = {};
+  for (const { id, original } of items) {
+    check(validId(id), "AppID 无效");
+    if (state.games[id]?.original !== original)
+      games[id] = { original: title(original), page };
+  }
+  if (Object.keys(games).length)
+    await write((s) => {
+      // Preserve metadata from the client and Steam Store.
+      for (const id of Object.keys(games))
+        games[id] = { ...s.games[id], ...games[id] };
+      return { games };
+    });
+  queueAppTypes(
+    items.map(({ id }) => id),
+    state.prefs.display === "custom" &&
+      state.prefs.nameTemplate.includes("{英文原名}"),
+  );
+  const libs = ordered(state.libs, state.settings.libraryOrder),
+    rows = {};
+  for (const { id, original } of items) {
+    const row = resolve(state, id, original, libs);
+    rows[id] = {
+      name: row.choice?.name,
+      englishName: state.games[id]?.englishName,
+      skipped: row.status === "skipped",
+      label: row.choice?.label,
+      mode: row.mode,
+      manualName: row.manualName,
+    };
+    if (needsLookup(row, libs))
+      lookup(id).then(
+        () => notify([id]),
+        (e) => {
+          console.warn("Steam-Zh", e.message);
+          notify([id]);
+        },
+      );
+  }
+  return rows;
+}
+
+async function configure(key, value) {
+  value = validatePref(key, value);
+  await write((s) => ({ settings: { default: { ...s.prefs, [key]: value } } }));
+  if (key === "offline") cancel(true);
+  const names = ["display", "nameTemplate", "replacements", "skip"].includes(
+    key,
+  );
+  if (names) await publishNameSettings();
+  if (names || key === "includeTools") {
+    chrome.runtime.sendMessage({ type: "changed" }).catch(() => {});
+    return;
+  }
+  notify();
+  if (key === "offline" || key === "schedule") await schedule();
+}
+
+async function handle(m, sender) {
+  await read();
+  switch (m.type) {
+    case "prefs":
+      return state.prefs;
+    case "catalog":
+    case "libraryIndex":
+      check(
+        sender.url?.startsWith("https://steamloopback.host/"),
+        "仅游戏库可用",
+      );
+      if (m.type === "libraryIndex") {
+        const { library, librarySearch, librarySort } = state.prefs;
+        return {
+          ...libraryIndex(state, m.ids),
+          enabled: library,
+          searchEnabled: library && librarySearch,
+          sortEnabled: library && librarySort,
+        };
+      }
+      if (!state.prefs.library) return;
+      check(Array.isArray(m.items), "无效的游戏列表");
+      await write((s) => {
+        if (!s.prefs.library) return {};
+        const games = {};
+        const ownedAppIds = [];
+        for (const { id, original, appType, groups } of m.items) {
+          check(validId(id), "无效的 AppID");
+          check(appTypes.has(appType), "无效的应用类型");
+          ownedAppIds.push(id);
+          const name = title(original);
+          const previous = s.games[id];
+          let memberships = previous?.groups;
+          if (groups !== undefined) {
+            check(Array.isArray(groups), "无效的分组列表");
+            memberships = groups.map((group) => ({
+              id: title(group.id),
+              name: title(group.name),
+            }));
+          }
+          if (
+            previous?.original !== name ||
+            previous.appType !== appType ||
+            JSON.stringify(previous.groups) !== JSON.stringify(memberships)
+          )
+            games[id] = {
+              englishName: previous?.englishName,
+              englishRetryAt: previous?.englishRetryAt,
+              original: name,
+              page: "library",
+              appType,
+              groups: memberships,
+            };
+        }
+        if (!ownedAppIds.length) return {};
+        // Steam's allApps covers all local libraries, including shared games.
+        const patch = { settings: { ownedAppIds } };
+        if (Object.keys(games).length) patch.games = games;
+        return patch;
+      });
+      chrome.runtime
+        .sendMessage({ type: "changed", catalog: true })
+        .catch(() => {});
+      return;
+    case "query":
+      return query(m);
+    case "edit":
+      return batch([m.id], m.action, m.name);
+    case "options":
+      return chrome.runtime.openOptionsPage();
+  }
+  check(
+    sender.url === chrome.runtime.getURL("options.html"),
+    "仅管理中心可执行此操作",
+  );
+  switch (m.type) {
+    case "snapshot": {
+      const data = snapshot();
+      queueAppTypes(data.rows.map(({ id }) => id));
+      return { ...data, job: progress() };
+    }
+    case "saveGlossary": {
+      const glossary = validateGlossary(m.entries);
+      await write(() => ({ settings: { glossary } }), "修改个人术语表");
+      chrome.runtime.sendMessage({ type: "changed" }).catch(() => {});
+      return;
+    }
+    case "unifyNames": {
+      const { items } = m;
+      check(Array.isArray(items) && items.length, "请选择译名");
+      await write(() => {
+        const { rows, glossary } = snapshot();
+        const byId = new Map(rows.map((row) => [row.id, row]));
+        const patch = { manual: {}, rules: {} };
+        for (const { id, original, before, name } of items) {
+          const row = byId.get(id);
+          check(
+            row &&
+              row.original === original &&
+              row.choice?.name === before &&
+              name &&
+              seriesName(row, glossary) === name,
+            "译名或术语已变化，请重新预览",
+          );
+          patch.manual[id] = {
+            name: title(name),
+            updated_at: new Date().toISOString(),
+            locked: false,
+            source: "manual",
+          };
+          patch.rules[id] = null;
+        }
+        return patch;
+      }, "统一系列译名");
+      notify(items.map((item) => item.id));
+      return;
+    }
+    case "saveGameLinks":
+      validateGameLinks(m.groups);
+      await write(() => ({ settings: { gameLinks: m.groups } }));
+      chrome.runtime.sendMessage({ type: "changed" }).catch(() => {});
+      return;
+    case "deleteGames":
+      return deleteGames(m.ids);
+    case "selectSource":
+      return selectSource(m.id, m.library);
+    case "reorder":
+      return reorderLibraries(m.ids);
+    case "fillAll":
+      return fillAction(m.action, m.ids);
+    case "previewNames":
+      return previewNames(m.id);
+    case "applyNames":
+      return applyNames(m.items);
+    case "testProvider":
+      return testProvider(m.id);
+    case "organize":
+      await write(() => ({
+        organization: { [m.id]: organizationData(m.id, m.value) },
+      }));
+      notify([m.id]);
+      return;
+    case "set":
+      return configure(m.key, m.value);
+    case "batch":
+      return batch(m.ids, m.action, m.name, true);
+    case "history":
+      check(validId(m.id), "AppID 无效");
+      return (await record("history", m.id)) ?? [];
+    case "undo":
+      return undoRule(m.id, m.key);
+    case "backups":
+      return listBackups();
+    case "restore":
+      return restore(m.id);
+    case "exportSettings":
+      return exportSettings();
+    case "importSettings":
+      return importSettings(m.file);
+    case "exportLibraries":
+      return exportLibraries();
+    case "importLibraries":
+      return importLibraries(m.file);
+    case "previewPull":
+      return previewPull(m.id);
+    case "applyPull":
+      return applyPull(m.id, m.key);
+    case "import":
+      return importFile(m.file, m.name);
+    case "importLibrary":
+      return importLibrary(m.file, m.name, m.id);
+    case "exportLibrary":
+      return exportLibrary(state, m.id);
+    case "export":
+      return exportFile(state, m.ids, m.delta);
+    case "save": {
+      const old = state.libs[m.lib.id];
+      const origin =
+        m.lib.enabled &&
+        providerPermission(
+          m.lib.platform ?? old?.platform,
+          m.lib.endpoint ??
+            old?.endpoint ??
+            state.credentials[m.lib.id]?.endpoint,
+        );
+      if (origin)
+        check(
+          await chrome.permissions.contains({
+            origins: [origin],
+          }),
+          "未授予该译名库访问权限",
+        );
+      return saveLibrary(m.lib);
+    }
+    case "localNames": {
+      const lib = state.libs[m.id];
+      check(lib?.platform === "local", "本地词典不存在");
+      return Object.fromEntries(
+        Object.entries(lib.entries).map(([id, e]) => [id, e.name]),
+      );
+    }
+    case "remove":
+      return saveLibrary(m.lib, true);
+    case "test":
+      return testSource(m.lib, m.parentId);
+    case "sync":
+      return sync(m.id);
+    case "preview":
+      return preview(m.id);
+    case "push":
+      return push(m);
+    default:
+      throw new Error("无效请求");
+  }
+}
+
+chrome.runtime.onMessage.addListener((m, sender, reply) => {
+  handle(m, sender).then(
+    (data) => reply({ data }),
+    (err) => reply({ error: err.message }),
+  );
+  return true;
+});
+chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
+chrome.runtime.onStartup.addListener(() => schedule(true));
+chrome.runtime.onInstalled.addListener(() => schedule(true));
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === "sync") schedule();
+});

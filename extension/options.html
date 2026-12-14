@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Steam 汉化小助手</title>
+    <link rel="stylesheet" href="options.css" />
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar" aria-label="Steam 汉化小助手">
+      <div class="brand" data-tip="Steam 汉化小助手">
+        <i data-icon="languages"></i><span>Steam 汉化小助手</span>
+      </div>
+      <nav aria-label="管理中心">
+        <button data-tab="games" data-tip="游戏译名" aria-label="游戏译名">
+          <i data-icon="gamepad-2"></i><span>游戏译名</span>
+        </button>
+        <button data-tab="libs" data-tip="译名库" aria-label="译名库">
+          <i data-icon="library-big"></i><span>译名库</span>
+        </button>
+        <button data-tab="prefs" data-tip="设置" aria-label="设置">
+          <i data-icon="settings-2"></i><span>设置</span>
+        </button>
+      </nav>
+      <label class="offline" data-tip="离线模式">
+        <i data-icon="wifi-off"></i><span>离线模式</span>
+        <input
+          id="offline"
+          type="checkbox"
+          role="switch"
+          data-pref="offline"
+          aria-label="离线模式"
+        />
+      </label>
+    </aside>
+    <main class="wrap">
+      <section id="games" hidden>
+        <div class="game-controls">
+          <div class="heading">
+            <h1>游戏译名</h1>
+            <button
+              data-action="import"
+              class="icon"
+              data-tip="导入"
+              aria-label="导入"
+            >
+              <i data-icon="upload"></i>
+            </button>
+            <button
+              data-action="export"
+              class="icon"
+              data-tip="导出"
+              aria-label="导出"
+            >
+              <i data-icon="download"></i>
+            </button>
+            <button data-action="new"><i data-icon="plus"></i>添加译名</button>
+            <button data-action="start" class="primary" id="fillAll" disabled>
+              <i data-icon="list-checks"></i>一键汉化
+            </button>
+          </div>
+          <div id="stats"></div>
+          <div id="job" hidden aria-live="polite"></div>
+          <div class="filters">
+            <label class="search"
+              ><i data-icon="search"></i
+              ><input
+                id="keyword"
+                type="search"
+                placeholder="游戏名称、拼音、别名或 AppID"
+                aria-label="搜索"
+            /></label>
+            <div id="gameFilters">
+              <div id="mainFilters"></div>
+              <button
+                type="button"
+                id="moreFilters"
+                popovertarget="extraFilters"
+                aria-expanded="false"
+                aria-controls="extraFilters"
+                data-tip="更多筛选"
+              >
+                <i data-icon="list-filter"></i><span>更多筛选</span>
+                <small hidden></small>
+              </button>
+              <div
+                id="extraFilters"
+                popover="auto"
+                role="group"
+                aria-label="更多筛选"
+              >
+                <div id="extraFilterFields"></div>
+                <div id="addedDates" hidden>
+                  <label>开始日期<input id="addedFrom" type="date" /></label>
+                  <label>结束日期<input id="addedTo" type="date" /></label>
+                  <small class="bad" role="alert" id="dateError" hidden
+                    >开始日期不能晚于结束日期</small
+                  >
+                </div>
+                <label class="ownership-toggle">
+                  忽略未拥有
+                  <input type="checkbox" role="switch" id="ignoreUnowned" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="tabs" id="tabs"></div>
+          <div id="bulk" hidden></div>
+        </div>
+        <div class="scroll" role="region" aria-label="游戏列表" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  <input
+                    id="all"
+                    type="checkbox"
+                    aria-label="选择全部筛选结果"
+                  />
+                </th>
+                <th>
+                  <div class="sort-fields">
+                    <button data-sort="original">游戏原名</button>
+                    <button data-sort="id">AppID</button>
+                    <button data-sort="addedAt">添加时间</button>
+                  </div>
+                </th>
+                <th><button data-sort="name">中文译名</button></th>
+                <th><button data-sort="source">译名来源</button></th>
+                <th><button data-sort="status">状态</button></th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div id="empty" hidden></div>
+        </div>
+      </section>
+      <section id="libs" hidden>
+        <div class="heading">
+          <h1>译名库</h1>
+          <button data-action="importLibraries">
+            <i data-icon="upload"></i>导入整库
+          </button>
+          <button data-action="exportLibraries">
+            <i data-icon="download"></i>导出整库
+          </button>
+          <button data-action="importLibrary">
+            <i data-icon="folder-input"></i>导入新库
+          </button>
+          <button class="primary" data-action="add">
+            <i data-icon="plus"></i>添加源
+          </button>
+        </div>
+        <div id="libraries"></div>
+      </section>
+      <section id="prefs" hidden>
+        <div class="heading"><h1>设置</h1></div>
+        <div id="settings"></div>
+      </section>
+    </main>
+    <input type="file" id="file" accept=".json,application/json" hidden />
+    <input
+      type="file"
+      id="librariesFile"
+      accept=".json,application/json"
+      hidden
+    />
+    <input
+      type="file"
+      id="libraryFile"
+      accept=".json,application/json"
+      hidden
+    />
+    <input
+      type="file"
+      id="preferences"
+      accept=".json,application/json"
+      hidden
+    />
+    <div id="gameMenu" popover="auto" role="menu" aria-label="游戏操作"></div>
+    <div
+      id="sourceOptions"
+      popover="auto"
+      role="listbox"
+      aria-label="选择译名来源"
+    ></div>
+    <div id="pickerOptions" popover="auto" role="listbox"></div>
+    <dialog><form id="form"></form></dialog>
+    <div id="tooltip" role="tooltip" popover="manual"></div>
+    <div role="status" id="notice" hidden></div>
+  </body>
+</html>
