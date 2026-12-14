@@ -1,11 +1,11 @@
 {
   "概览": {
-    "译名": 1012,
+    "译名": 1013,
     "已锁定": 0
   },
   "version": 1,
   "locale": "zh-Hans",
-  "updated_at": "2026-12-14T20:17:18.635Z",
+  "updated_at": "2026-12-14T20:52:56.796Z",
   "entries": {
     "10": {
       "name": "反恐精英",
@@ -5961,11 +5961,10 @@
       "locked": false
     },
     "4170730": {
-      "name": "黄金城City name (optional, probably does not need a translation)",
-      "source": "mymemory",
-      "updated_at": "2026-12-14T13:57:42.309Z",
-      "locked": false,
-      "confidence": 0.98
+      "name": "黄金城",
+      "source": "manual",
+      "updated_at": "2026-12-14T17:26:16.153Z",
+      "locked": false
     },
     "4212470": {
       "name": "幻兽帕鲁 模组上传工具",
@@ -6079,6 +6078,12 @@
       "name": "月球清扫员",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5589670": {
+      "name": "贴我头上",
+      "source": "manual",
+      "updated_at": "2026-12-14T12:09:02.273Z",
       "locked": false
     }
   }
