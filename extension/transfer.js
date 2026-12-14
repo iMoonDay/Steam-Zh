@@ -95,7 +95,12 @@ function librariesFile(section, created) {
       entries: manual,
     },
   ];
-  for (const lib of libraryList(libs, section.settings.libraryOrder)) {
+  for (const {
+    autoPushSince,
+    autoPushSha,
+    autoPushError,
+    ...lib
+  } of libraryList(libs, section.settings.libraryOrder)) {
     if (!online(lib)) {
       libraries.push(lib);
       continue;
@@ -220,7 +225,7 @@ export function readSection(part, file) {
   const [manual, ...items] = file.libraries;
   check(manual.id === "manual", "手动词典缺失");
   const data = { ...file.archive, manual: manual.entries, libs: {} };
-  for (const item of items) {
+  for (const { autoPushSince, autoPushSha, autoPushError, ...item } of items) {
     check(
       !Object.hasOwn(data.libs, item.id) && item.id !== "__proto__",
       "重复或无效的库标识",

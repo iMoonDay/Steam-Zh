@@ -1,4 +1,12 @@
-import { check, parseFile, repositoryURL, now, validId } from "./model.js";
+import {
+  check,
+  parseFile,
+  repositoryURL,
+  now,
+  validId,
+  ordered,
+  resolve,
+} from "./model.js";
 
 export function credential(lib, previous, saved) {
   repositoryURL(lib);
@@ -95,6 +103,29 @@ export function pendingRows(state, lib, remote) {
   return rows;
 }
 
+export function automaticRows(state, lib) {
+  if (
+    !lib.autoPushSince ||
+    lib.platform !== "github" ||
+    !lib.enabled ||
+    lib.access !== "auth_write" ||
+    state.prefs.offline
+  )
+    return [];
+  const sources = ordered(state.libs, state.settings.libraryOrder);
+  return pendingRows(state, lib, lib.entries).filter((row) => {
+    if (!(Date.parse(row.version) >= Date.parse(lib.autoPushSince)))
+      return false;
+    const choice = resolve(
+      state,
+      row.id,
+      state.games[row.id]?.original,
+      sources,
+    ).choice;
+    return choice && choice.library !== lib.id && choice.name === row.name;
+  });
+}
+
 export function mergeSelected(state, lib, file, selected) {
   check(Array.isArray(selected) && selected.length, "请先勾选译名");
   const rows = new Map(
@@ -125,7 +156,14 @@ export function mergeSelected(state, lib, file, selected) {
     entries[id] = entry;
     pushed[id] = version;
   }
-  return { file: { ...file, entries, updated_at: now() }, pushed };
+  const updated = { ...file, entries, updated_at: now() };
+  if (updated.概览) {
+    updated.概览 = {
+      译名: Object.keys(entries).length,
+      已锁定: Object.values(entries).filter((e) => e.locked).length,
+    };
+  }
+  return { file: updated, pushed };
 }
 
 export async function putFile(lib, token, signal, file, sha, count) {

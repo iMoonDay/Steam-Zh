@@ -502,6 +502,11 @@ export async function restore(id) {
     settings = !!patch.settings;
     for (const key of Object.keys(patch.libs ?? {})) {
       checkIdle(key);
+      if (patch.libs[key]) {
+        delete patch.libs[key].autoPushSince;
+        delete patch.libs[key].autoPushSha;
+        delete patch.libs[key].autoPushError;
+      }
       check(
         !s.credentials[key] &&
           !s.libs[key]?.mirrors?.some((m) => s.credentials[m.sourceId]),

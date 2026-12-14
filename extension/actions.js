@@ -27,6 +27,7 @@ import {
 import {
   lookup,
   notify,
+  scheduleAutoPush,
   sync,
   syncing,
   checkIdle,
@@ -254,6 +255,20 @@ export async function saveLibrary(input, remove = false) {
         old.branch !== branch ||
         old.path !== path ||
         !!token !== !!credentials[id];
+      const automatic = input.autoPush === true;
+      check(
+        !automatic || (platform === "github" && access === "auth_write"),
+        "自动推送需要 GitHub 授权读写",
+      );
+      if (automatic && enabled) {
+        const keep = !changed && old?.autoPushSince && !old.autoPushError;
+        lib.autoPushSince = keep ? old.autoPushSince : now();
+        lib.autoPushSha = keep ? old.autoPushSha : null;
+      } else {
+        delete lib.autoPushSince;
+        delete lib.autoPushSha;
+      }
+      delete lib.autoPushError;
       if (changed)
         Object.assign(lib, {
           sourceId: crypto.randomUUID(),
@@ -270,12 +285,13 @@ export async function saveLibrary(input, remove = false) {
         });
       refresh =
         (changed ||
+          (lib.autoPushSince && !lib.autoPushSha) ||
           mirrorChanged ||
           !old.enabled ||
           (token !== credentials[id] && !!token)) &&
         enabled &&
         !prefs.offline &&
-        prefs.schedule !== "manual";
+        (prefs.schedule !== "manual" || !!lib.autoPushSince);
     }
     return patch;
   });
@@ -283,6 +299,7 @@ export async function saveLibrary(input, remove = false) {
     cancel(false);
     await resetSource(id);
   }
+  if (!isOnline) await scheduleAutoPush();
   notify();
   if (refresh) {
     try {

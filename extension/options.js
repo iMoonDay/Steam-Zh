@@ -392,6 +392,7 @@ async function editLib(
       field("文件路径", "path") +
       `<label>访问模式${picker('name="access"', accessLabels, lib.access)}</label>
       <label hidden>Token<input type="password" name="token" autocomplete="new-password" disabled></label>
+      <label class="record wide" hidden><input type="checkbox" name="autoPush" disabled ${lib.autoPushSince ? "checked" : ""}><span>自动推送到 GitHub（每 5 分钟）<small>公开仓库的译名对所有人可见。</small></span></label>
       <div id="mirrorEditor"></div>`;
   } else if (local) {
     const names = lib.id ? await call("localNames", { id: lib.id }) : {};
@@ -445,7 +446,10 @@ async function editLib(
       enabled: lib.id === "manual" || (!!v.enabled && !v.clearKey),
       clearKey: !!v.clearKey,
     };
-    if (remote) data.mirrors = readMirrors();
+    if (remote) {
+      data.mirrors = readMirrors();
+      data.autoPush = !!v.autoPush && data.enabled;
+    }
     if (local) {
       try {
         data.names = JSON.parse(v.names);
@@ -514,8 +518,23 @@ async function editLib(
     state.prefs.offline,
     async (m) => call("test", { lib: m, parentId: lib.id }),
   );
-  const { access, platform, repository, token } = form.elements;
+  const { access, platform, repository, token, autoPush, branch, path } =
+    form.elements;
+  function pushChoice() {
+    const eligible =
+      access.value === "auth_write" && platform.value === "github";
+    autoPush.parentElement.hidden = autoPush.disabled = !eligible;
+    if (
+      !eligible ||
+      repository.value !== lib.repository ||
+      branch.value !== lib.branch ||
+      path.value !== lib.path
+    )
+      autoPush.checked = false;
+  }
+  branch.oninput = path.oninput = pushChoice;
   function auth() {
+    pushChoice();
     const active = access.value !== "public_read";
     const reuse =
       lib.access?.startsWith("auth_") &&

@@ -522,6 +522,7 @@ export function library(l, offline) {
     <p>${escape(info)}</p>${local ? "" : `<small>${accessLabels[l.access || "public_read"]} · ${l.syncing ? "同步中" : date}</small> <small class="bad">${escape(l.error)}</small>`}
     ${l.mirrors?.length ? `<p class="mirror-status">${l.mirrors.length} 个镜像${l.synced ? " · 最近读取 " + escape(sourceLabel(l, l.activeSource)) : ""}</p>` : ""}
     ${l.sourceErrors?.length && !l.error ? `<small class="bad">${escape(l.sourceErrors.join(" / "))}</small>` : ""}
+    ${l.autoPushSince ? (l.autoPushError ? `<small class="bad">自动推送已暂停 · ${escape(l.autoPushError)}</small>` : `<small>自动推送 · ${offline ? "离线暂停" : l.autoPushSha ? "每 5 分钟" : "等待主仓库同步"}</small>`) : ""}
     </div><div class="actions">${l.access === "auth_write" ? button("preview", "upload", "预览推送", l.id, false, offline || !l.enabled || l.syncing) : ""}
     ${transfer}${local ? "" : button("sync", "refresh-cw", "同步", l.id, true, offline || !l.enabled || l.syncing)}
     ${button("config", "pencil", "编辑源", l.id, true)}${button("delete", "trash-2", "删除来源", l.id, true)}</div>

@@ -6,6 +6,7 @@ import {
   credential,
   readPrivate,
   pendingRows,
+  automaticRows,
   mergeSelected,
   putFile,
 } from "./repository.js";
@@ -217,6 +218,7 @@ export async function applyPull(id, key) {
         [id]: {
           ...preview.lib,
           ...preview.snapshot,
+          ...initialPushVersion(preview.lib, preview.snapshot),
           synced: now(),
           error: null,
         },
@@ -254,6 +256,7 @@ export function sync(id) {
             error: null,
             synced: now(),
             ...result,
+            ...initialPushVersion(lib, result),
           };
       return { libs: { [id]: next } };
     });
@@ -263,8 +266,64 @@ export function sync(id) {
   });
 }
 
+// Scheduled pulls must not silently approve remote edits for a pending push.
+function initialPushVersion(lib, result) {
+  if (
+    lib.autoPushSince &&
+    !lib.autoPushSha &&
+    result.activeSource === lib.sourceId &&
+    result.sha
+  )
+    return { autoPushSha: result.sha };
+  return {};
+}
+
+const pushAlarm = "github-auto-push";
+export async function scheduleAutoPush() {
+  const enabled =
+    !state.prefs.offline &&
+    Object.values(state.libs).some((l) => l.enabled && l.autoPushSince);
+  if (!enabled) return chrome.alarms.clear(pushAlarm);
+  if (!(await chrome.alarms.get(pushAlarm)))
+    await chrome.alarms.create(pushAlarm, { periodInMinutes: 5 });
+}
+
+export async function runAutoPush() {
+  await read();
+  for (const id of Object.keys(state.libs)) {
+    let lib = state.libs[id];
+    if (
+      !lib?.enabled ||
+      lib.platform !== "github" ||
+      lib.access !== "auth_write" ||
+      !lib.autoPushSince ||
+      lib.autoPushError ||
+      state.prefs.offline ||
+      pushing.has(id) ||
+      syncing(lib)
+    )
+      continue;
+    try {
+      if (!lib.autoPushSha) {
+        await sync(id);
+        lib = state.libs[id];
+        if (!lib?.autoPushSha) continue;
+      }
+      if (!automaticRows(state, lib).length) continue;
+      await push({ id, sha: lib.autoPushSha, revision: lib.revision }, true);
+    } catch (error) {
+      await write((s) => {
+        if (!lib || s.prefs.offline || s.libs[id] !== lib) return {};
+        return { libs: { [id]: { ...lib, autoPushError: error.message } } };
+      });
+      notify();
+    }
+  }
+}
+
 export async function schedule(startup = false) {
   const { prefs, libs, settings } = await read();
+  await scheduleAutoPush();
   const period = { daily: 1440, weekly: 10080 }[prefs.schedule];
   if (!period || prefs.offline) await chrome.alarms.clear("sync");
   if (prefs.offline) return;
@@ -324,7 +383,7 @@ export async function preview(id) {
   };
 }
 
-export async function push({ id, sha, revision, selected }) {
+export async function push({ id, sha, revision, selected }, automatic = false) {
   checkIdle(id);
   const lib = writable(id);
   check(revision === lib.revision, "仓库配置已变更，请重新预览。");
@@ -339,6 +398,14 @@ export async function push({ id, sha, revision, selected }) {
       !signal.aborted && writable(id).revision === revision,
       "推送已取消，请重新预览",
     );
+    if (automatic) {
+      check(
+        lib.autoPushSince && lib.autoPushSha === sha,
+        "自动推送已关闭或配置已变化",
+      );
+      selected = automaticRows(state, lib);
+      if (!selected.length) return 0;
+    }
     const { file, pushed } = mergeSelected(state, lib, latest.body, selected);
     const nextSha = await putFile(
       lib,
@@ -359,6 +426,9 @@ export async function push({ id, sha, revision, selected }) {
             ...lib,
             pushed,
             sha: nextSha,
+            ...(lib.autoPushSince
+              ? { autoPushSha: nextSha, autoPushError: null }
+              : {}),
             activeSource: lib.sourceId,
             versions: {
               ...lib.versions,

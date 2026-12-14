@@ -29,6 +29,7 @@ import {
   previewPull,
   applyPull,
   push,
+  runAutoPush,
   schedule,
   sync,
   testSource,
@@ -347,4 +348,6 @@ chrome.runtime.onStartup.addListener(() => schedule(true));
 chrome.runtime.onInstalled.addListener(() => schedule(true));
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === "sync") schedule();
+  if (alarm.name === "github-auto-push")
+    runAutoPush().catch((error) => console.error("Steam-Zh", error.message));
 });
