@@ -1,11 +1,11 @@
 {
   "概览": {
-    "译名": 1013,
+    "译名": 1030,
     "已锁定": 0
   },
   "version": 1,
   "locale": "zh-Hans",
-  "updated_at": "2026-12-14T20:52:56.796Z",
+  "updated_at": "2026-12-16T19:31:13.789Z",
   "entries": {
     "10": {
       "name": "反恐精英",
@@ -2443,6 +2443,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "593280": {
+      "name": "喵咪斗恶龙",
+      "source": "heybox",
+      "updated_at": "2026-12-15T16:56:28.774Z",
+      "locked": false
+    },
     "593600": {
       "name": "方块方舟",
       "source": "steam-buff",
@@ -2621,6 +2627,12 @@
       "name": "魔镜",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "644610": {
+      "name": "鼓手英雄 PC",
+      "source": "8a4d9e30-af42-410f-9d3e-870d9ede2e96",
+      "updated_at": "2026-12-14T21:06:42.758Z",
       "locked": false
     },
     "644830": {
@@ -3301,6 +3313,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "963060": {
+      "name": "同步音律喵赛克：永远的朋友",
+      "source": "manual",
+      "updated_at": "2026-12-16T19:25:43.954Z",
+      "locked": false
+    },
     "964210": {
       "name": "哈士奇先生",
       "source": "steam-buff",
@@ -3535,6 +3553,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1062520": {
+      "name": "金垦小镇",
+      "source": "heybox",
+      "updated_at": "2026-12-15T16:56:28.923Z",
+      "locked": false
+    },
     "1070580": {
       "name": "漂移86",
       "source": "steam-buff",
@@ -3605,6 +3629,12 @@
       "name": "拆包装",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1138490": {
+      "name": "骰子地下城 原声音乐",
+      "source": "manual",
+      "updated_at": "2026-12-16T19:26:00.900Z",
       "locked": false
     },
     "1139900": {
@@ -3841,6 +3871,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1243770": {
+      "name": "坚守：国家战争 忠诚者升级包",
+      "source": "manual",
+      "updated_at": "2026-12-16T19:26:07.719Z",
+      "locked": false
+    },
     "1246020": {
       "name": "NOeSIS01：诉说谎言的记忆之物语",
       "source": "steam-buff",
@@ -4025,6 +4061,12 @@
       "name": "淘金热 创意工坊工具",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1368580": {
+      "name": "与我共玩2：另一端",
+      "source": "manual",
+      "updated_at": "2026-12-14T21:10:32.102Z",
       "locked": false
     },
     "1369320": {
@@ -4946,6 +4988,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2264140": {
+      "name": "双人大逃脱",
+      "source": "heybox",
+      "updated_at": "2026-12-15T16:56:32.703Z",
+      "locked": false
+    },
     "2273550": {
       "name": "邮差鼠",
       "source": "steam-buff",
@@ -4956,6 +5004,12 @@
       "name": "雾锁王国 专用服务器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2278920": {
+      "name": "子网掩码：密室逃脱冒险",
+      "source": "manual",
+      "updated_at": "2026-12-16T19:27:36.424Z",
       "locked": false
     },
     "2289230": {
@@ -5162,6 +5216,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2646460": {
+      "name": "灵魂面甲",
+      "source": "heybox",
+      "updated_at": "2026-12-15T16:56:28.453Z",
+      "locked": false
+    },
     "2661300": {
       "name": "禁闭求生2",
       "source": "steam-buff",
@@ -5246,6 +5306,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2783370": {
+      "name": "百变提托",
+      "source": "manual",
+      "updated_at": "2026-12-16T17:22:19.489Z",
+      "locked": false
+    },
     "2784840": {
       "name": "鸡蛋",
       "source": "steam-buff",
@@ -5282,10 +5348,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2861080": {
+      "name": "闹鬼爪子",
+      "source": "heybox",
+      "updated_at": "2026-12-15T16:56:34.575Z",
+      "locked": false
+    },
     "2868840": {
       "name": "杀戮尖塔2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2870790": {
+      "name": "浣熊模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-15T16:56:28.829Z",
       "locked": false
     },
     "2879490": {
@@ -5412,6 +5490,12 @@
       "name": "伪装生物",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3124540": {
+      "name": "遥遥西土",
+      "source": "heybox",
+      "updated_at": "2026-12-15T16:56:28.720Z",
       "locked": false
     },
     "3134140": {
@@ -5550,6 +5634,12 @@
       "name": "无处不在",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3347910": {
+      "name": "老鼠游戏",
+      "source": "heybox",
+      "updated_at": "2026-12-15T16:56:34.678Z",
       "locked": false
     },
     "3357650": {
@@ -6008,6 +6098,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4412320": {
+      "name": "蠢蠢施工队",
+      "source": "heybox",
+      "updated_at": "2026-12-15T16:56:28.576Z",
+      "locked": false
+    },
     "4447550": {
       "name": "画线同行",
       "source": "steam-buff",
@@ -6027,9 +6123,9 @@
       "locked": false
     },
     "4817780": {
-      "name": "女仆咖啡厅模拟器 - 雪琪的羁绊故事「请依靠我，经理」",
-      "source": "heybox",
-      "updated_at": "2026-12-14T12:04:05.936Z",
+      "name": "女仆咖啡厅模拟器：雪琪的羁绊故事「请依靠我，经理」",
+      "source": "manual",
+      "updated_at": "2026-12-16T15:45:57.468Z",
       "locked": false
     },
     "4992280": {
@@ -6084,6 +6180,12 @@
       "name": "贴我头上",
       "source": "manual",
       "updated_at": "2026-12-14T12:09:02.273Z",
+      "locked": false
+    },
+    "5868310": {
+      "name": "桌游模拟器专用服务器",
+      "source": "8a4d9e30-af42-410f-9d3e-870d9ede2e96",
+      "updated_at": "2026-12-16T15:49:50.807Z",
       "locked": false
     }
   }
