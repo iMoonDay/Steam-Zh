@@ -81,20 +81,28 @@ export async function readPrivate(lib, token, signal) {
   return { body, sha: file.sha };
 }
 
+export function isPendingChange(id, change, lib, remote, getChoice) {
+  if (
+    !change?.name ||
+    change.source === "steam" ||
+    remote[id]?.name === change.name ||
+    lib.pushed?.[id] === change.updated_at
+  )
+    return false;
+  const choice = getChoice(id);
+  return choice?.name === change.name && choice.library !== lib.id;
+}
+
 export function pendingRows(state, lib, remote) {
   const rows = [];
+  const sources = ordered(state.libs, state.settings.libraryOrder);
+  const getChoice = (id) =>
+    resolve(state, id, state.games[id]?.original, sources).choice;
   for (const [id, v] of Object.entries(state.changes)) {
-    if (
-      !v?.name ||
-      v.source === "steam" ||
-      state.rules[id]?.mode === "original"
-    )
-      continue;
-    const before = remote[id]?.name;
-    if (before === v.name || lib.pushed?.[id] === v.updated_at) continue;
+    if (!isPendingChange(id, v, lib, remote, getChoice)) continue;
     rows.push({
       id,
-      before: before ?? "",
+      before: remote[id]?.name ?? "",
       name: v.name,
       version: v.updated_at,
       source: v.source || "manual",
@@ -112,18 +120,10 @@ export function automaticRows(state, lib) {
     state.prefs.offline
   )
     return [];
-  const sources = ordered(state.libs, state.settings.libraryOrder);
-  return pendingRows(state, lib, lib.entries).filter((row) => {
-    if (!(Date.parse(row.version) >= Date.parse(lib.autoPushSince)))
-      return false;
-    const choice = resolve(
-      state,
-      row.id,
-      state.games[row.id]?.original,
-      sources,
-    ).choice;
-    return choice && choice.library !== lib.id && choice.name === row.name;
-  });
+  const since = Date.parse(lib.autoPushSince);
+  return pendingRows(state, lib, lib.entries).filter(
+    (row) => Date.parse(row.version) >= since,
+  );
 }
 
 export function mergeSelected(state, lib, file, selected) {

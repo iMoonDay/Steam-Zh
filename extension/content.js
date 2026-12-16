@@ -1,5 +1,20 @@
 (() => {
   const { page, identify, elements, changedElements } = globalThis.steamTitles;
+  // Steam keeps the app overview in the launcher, even for desktop popups.
+  function libraryOriginal(id, text) {
+    if (!text.endsWith("]")) return text;
+    let original = text;
+    function readBranch({ detail }) {
+      const [name, branch] = JSON.parse(detail);
+      if (text === `${name} [${branch}]`) original = name;
+    }
+    document.addEventListener("steam-zh:branch", readBranch);
+    document.dispatchEvent(
+      new CustomEvent("steam-zh:read-branch", { detail: Number(id) }),
+    );
+    document.removeEventListener("steam-zh:branch", readBranch);
+    return original;
+  }
   const mounted = new WeakSet();
   function mount(window) {
     const document = window.document;
@@ -23,9 +38,10 @@
     const host = document.createElement("div");
     const shadow = host.attachShadow({ mode: "closed" });
     shadow.innerHTML = `<style>
-:host{all:initial}*{box-sizing:border-box}
-section{position:fixed;z-index:2147483647;background:#202930;border:1px solid #44535d;color:#f0f5f4;border-radius:6px;padding:5px;box-shadow:0 6px 24px #0006;font:14px/1.5 "Microsoft YaHei",sans-serif;width:min(208px,95vw);max-height:95vh;overflow:auto}
-section:has(form:not([hidden])){width:min(350px,95vw)}
+:host{all:initial;position:fixed;inset:0;z-index:2147483647;pointer-events:none}*{box-sizing:border-box}
+section{position:fixed;z-index:2;pointer-events:auto;background:#202930;border:1px solid #44535d;color:#f0f5f4;border-radius:6px;padding:5px;box-shadow:0 6px 24px #0006;font:14px/1.5 "Microsoft YaHei",sans-serif;width:min(208px,95vw);max-height:95vh;overflow:auto}
+#backdrop{position:fixed;inset:0;z-index:1;pointer-events:auto;background:transparent;touch-action:none}
+#namesPopup{width:min(330px,95vw)}
 header{padding:5px 9px 8px;border-bottom:1px solid #ffffff24;margin-bottom:4px;overflow-wrap:anywhere}
 small{display:block;color:#9cb4c3;font-size:12px}
 button,input{font:inherit;color:inherit;border:0;border-radius:3px;padding:6px 10px}
@@ -36,17 +52,25 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 [role=menu] button:disabled{opacity:.45;cursor:default}
 button:enabled:hover,button:focus-visible{background:#405463}
 button[type=submit]{background:#14745c}
-form{padding:5px;text-align:right}
+form:not([hidden]){display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px;padding:5px}
+#clearInEditor:not([hidden]){display:grid;grid-column:1;place-items:center;width:30px;height:30px;padding:4px}
+#clearInEditor svg{width:17px;height:17px}
+#close{grid-column:2}
+form button[type=submit]{grid-column:3}
+form input{grid-column:1/-1;margin:0 0 5px}
+#namesTools{display:flex;align-items:center;gap:3px;padding:2px 4px}
+#namesStatus{margin-right:auto;margin-left:11px;min-width:0;overflow:hidden;color:#9cb4c3;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+#namesTools button{display:grid;place-items:center;width:30px;height:30px;padding:4px}
+#namesTools svg{width:17px;height:17px}
+#names{display:grid;gap:4px;padding:5px}#names button{display:flex;align-items:center;gap:8px;width:100%;text-align:left}#names button small{margin-left:auto;text-align:right}#names [role=status]{padding:5px 8px;color:#9cb4c3}
 input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
 [role=alert]{color:#ffb1a7;overflow-wrap:anywhere;padding:0 8px}
-</style><section hidden aria-label="游戏译名">
+</style><div id="backdrop" hidden aria-hidden="true"></div>
+<section id="gameMenu" hidden aria-label="游戏译名">
 <header><span></span><small></small></header>
 <div role="menu" aria-label="译名操作" aria-orientation="horizontal">
 <button role="menuitem" id="edit" title="编辑" aria-label="编辑">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
-</button>
-<button role="menuitem" id="clearManualName" title="清除手动译名" aria-label="清除手动译名">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/></svg>
 </button>
 <button role="menuitem" id="fill" title="汉化" aria-label="汉化">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
@@ -57,23 +81,50 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
 </div>
 <form hidden>
 <input maxlength="512" required aria-label="手动译名">
-<button type="button" id="clearInEditor">清除手动译名</button>
+<button type="button" id="clearInEditor" title="重置" aria-label="重置" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v6h6"/><path d="M3.05 11a9 9 0 1 0 .5-4.5L3 8"/></svg>
+</button>
 <button type="button" id="close">取消</button>
-<button type="submit">保存到手动指定</button></form><div role="alert"></div></section>`;
-    const box = shadow.querySelector("section"),
+<button type="submit">保存</button></form><div role="alert"></div></section>
+<section id="namesPopup" hidden role="dialog" aria-label="有效译名">
+<div id="namesTools">
+<span id="namesStatus" role="status">译名选择</span>
+<button type="button" id="refreshNames" title="重新查询" aria-label="重新查询">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.64 5.64A9 9 0 0 1 20 12"/><path d="M4 12a9 9 0 0 0 14.36 6.36"/></svg>
+</button>
+<button type="button" id="closeNames" title="关闭" aria-label="关闭">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg>
+</button>
+</div>
+<div id="names" aria-label="有效译名列表" role="list"></div>
+</section>`;
+    const box = shadow.getElementById("gameMenu"),
+      backdrop = shadow.getElementById("backdrop"),
       form = shadow.querySelector("form"),
       input = shadow.querySelector("input");
     const editButton = shadow.getElementById("edit");
-    const clearButton = shadow.getElementById("clearManualName");
     const clearInEditor = shadow.getElementById("clearInEditor");
     const fillButton = shadow.getElementById("fill");
+    const names = shadow.getElementById("names");
+    const namesStatus = shadow.getElementById("namesStatus");
+    const namesPopup = shadow.getElementById("namesPopup");
+    const refreshNamesButton = shadow.getElementById("refreshNames");
     const menu = shadow.querySelector('[role="menu"]');
     const error = shadow.querySelector('[role="alert"]');
-    let target, anchor;
+    let target,
+      anchor,
+      latestNameResult,
+      namesResultKey = "";
     const close = () => {
       box.hidden = true;
+      backdrop.hidden = true;
       form.hidden = true;
       menu.hidden = false;
+      namesPopup.hidden = true;
+      names.replaceChildren();
+      namesStatus.textContent = "译名选择";
+      latestNameResult = undefined;
+      namesResultKey = "";
       error.textContent = "";
       target = null;
     };
@@ -83,12 +134,9 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       target = { record, id: record.id, saving: false };
       shadow.querySelector("span").textContent = record.original;
       shadow.querySelector("small").textContent = "AppID " + record.id;
-      clearButton.hidden = clearInEditor.hidden = !record.data?.manualName;
-      fillButton.disabled =
-        prefs.offline ||
-        !!record.data?.name ||
-        record.data?.mode === "original";
+      fillButton.disabled = prefs.offline || record.data?.mode === "locked";
       anchor = { x: event.clientX, y: event.clientY };
+      backdrop.hidden = false;
       box.hidden = false;
       position();
       editButton.focus({ preventScroll: true });
@@ -105,18 +153,95 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
           Math.min(anchor.y, window.innerHeight - box.offsetHeight - 6),
         ) + "px";
     }
+    function positionNamesPopup() {
+      const rect = box.getBoundingClientRect();
+      const width = namesPopup.offsetWidth;
+      const height = namesPopup.offsetHeight;
+      const gap = 8;
+      const right = rect.right + gap;
+      const left = rect.left - width - gap;
+      let x, y;
+      if (right + width <= window.innerWidth - 6) {
+        x = right;
+        y = rect.top;
+      } else if (left >= 6) {
+        x = left;
+        y = rect.top;
+      } else {
+        x = Math.max(
+          6,
+          Math.min(rect.right - width, window.innerWidth - width - 6),
+        );
+        const below = rect.bottom + gap;
+        const above = rect.top - height - gap;
+        y =
+          below + height <= window.innerHeight - 6
+            ? below
+            : above >= 6
+              ? above
+              : Math.max(
+                  6,
+                  Math.min(rect.top, window.innerHeight - height - 6),
+                );
+      }
+      namesPopup.style.left = x + "px";
+      namesPopup.style.top =
+        Math.max(6, Math.min(y, window.innerHeight - height - 6)) + "px";
+    }
     async function call(type, fields = {}) {
       const reply = await chrome.runtime.sendMessage({ type, ...fields });
       if (reply.error) throw new Error(reply.error);
       return reply.data;
     }
+    backdrop.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    });
+    backdrop.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const { clientX, clientY, shiftKey } = e;
+      close();
+      const underlying = document
+        .elementsFromPoint(clientX, clientY)
+        .find((element) => element !== host && !host.contains(element));
+      if (!underlying) return;
+      underlying.dispatchEvent(
+        new window.MouseEvent("contextmenu", {
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+          view: window,
+          clientX,
+          clientY,
+          button: 2,
+          buttons: 0,
+          shiftKey,
+        }),
+      );
+    });
+    backdrop.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      },
+      { passive: false },
+    );
     editButton.onclick = () => {
       const { record } = target;
       error.textContent = "";
+      namesPopup.hidden = true;
+      names.replaceChildren();
+      namesStatus.textContent = "译名选择";
+      latestNameResult = undefined;
+      namesResultKey = "";
       menu.hidden = true;
       form.hidden = false;
       input.value =
         record.data?.manualName || record.data?.name || record.original;
+      updateResetButton();
       position();
       input.focus({ preventScroll: true });
       input.select();
@@ -126,6 +251,20 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       call("options");
     };
     shadow.getElementById("close").onclick = close;
+    shadow.getElementById("closeNames").onclick = () => {
+      namesPopup.hidden = true;
+      names.replaceChildren();
+      namesStatus.textContent = "译名选择";
+      latestNameResult = undefined;
+      namesResultKey = "";
+      fillButton.focus({ preventScroll: true });
+    };
+    refreshNamesButton.onclick = () => lookupNames(target, true);
+    function updateResetButton() {
+      clearInEditor.hidden =
+        input.value.trim() === target?.record.original.trim();
+    }
+    input.addEventListener("input", updateResetButton);
     async function save(action) {
       const session = target;
       if (!session || session.saving) return;
@@ -162,10 +301,111 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
     }
     form.onsubmit = (e) => {
       e.preventDefault();
-      save("manual");
+      save(
+        input.value.trim() === target?.record.original.trim()
+          ? "clearManualName"
+          : "manual",
+      );
     };
-    fillButton.onclick = () => save("fill");
-    clearButton.onclick = clearInEditor.onclick = () => save("clearManualName");
+    clearInEditor.onclick = () => {
+      if (!target) return;
+      input.value = target.record.original;
+      updateResetButton();
+      input.focus({ preventScroll: true });
+    };
+    async function lookupNames(session = target, refresh = false) {
+      if (!session || session.saving) return;
+      session.saving = true;
+      refreshNamesButton.disabled = true;
+      namesPopup.hidden = false;
+      namesStatus.textContent = "正在查询所有译名来源…";
+      positionNamesPopup();
+      refreshNamesButton.focus({ preventScroll: true });
+      try {
+        const result = await call(refresh ? "previewNames" : "availableNames", {
+          id: session.id,
+        });
+        if (target !== session || box.hidden || namesPopup.hidden) return;
+        namesStatus.textContent = "译名选择";
+        latestNameResult = result;
+        const resultKey = JSON.stringify(
+          result.candidates.map(({ library, label, name }) => ({
+            library,
+            label,
+            name,
+          })),
+        );
+        if (resultKey === namesResultKey) {
+          positionNamesPopup();
+          return;
+        }
+        namesResultKey = resultKey;
+        names.replaceChildren();
+        refreshNamesButton.focus({ preventScroll: true });
+        positionNamesPopup();
+        if (!result.candidates.length) {
+          const empty = document.createElement("span");
+          empty.setAttribute("role", "status");
+          empty.textContent = "无结果";
+          names.append(empty);
+          positionNamesPopup();
+          return;
+        }
+        for (const candidate of result.candidates) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = candidate.name;
+          const source = document.createElement("small");
+          source.textContent = candidate.label;
+          button.append(source);
+          button.onclick = async () => {
+            if (session !== target) return;
+            button.disabled = true;
+            session.saving = true;
+            refreshNamesButton.disabled = true;
+            try {
+              await call("applyNames", {
+                items: [
+                  {
+                    id: session.id,
+                    entries: latestNameResult.entries,
+                    library: candidate.library,
+                    name: candidate.name,
+                  },
+                ],
+              });
+              recent.delete(session.id);
+              for (const record of records.values())
+                if (record.id === session.id) record.version = -1;
+              scan();
+              close();
+            } catch (error) {
+              const status =
+                names.querySelector('[role="status"]') ||
+                document.createElement("span");
+              status.setAttribute("role", "status");
+              status.textContent = error.message;
+              names.append(status);
+              positionNamesPopup();
+              button.disabled = false;
+            } finally {
+              session.saving = false;
+              refreshNamesButton.disabled = false;
+            }
+          };
+          names.append(button);
+        }
+        positionNamesPopup();
+      } catch (error) {
+        if (target !== session || box.hidden || namesPopup.hidden) return;
+        namesStatus.textContent = "查询失败";
+        positionNamesPopup();
+      } finally {
+        session.saving = false;
+        refreshNamesButton.disabled = false;
+      }
+    }
+    fillButton.onclick = () => lookupNames();
 
     function current(r) {
       return (
@@ -183,17 +423,18 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
     function paint(r) {
       if (!current(r)) return;
       reveal(r);
-      const value =
+      const name =
         temporary || !r.data || r.data.mode === "original" || r.data.skipped
           ? r.original
           : formatName(r.data.name, r.original, r.data.englishName);
+      const value = name + r.suffix;
       if (value !== r.written) r.text.data = r.written = value;
     }
     function release(r) {
       reveal(r);
       if (r === target?.record && form.hidden) close();
       if (r.text.data === r.written && r.text.parentNode === r.el)
-        r.text.data = r.original;
+        r.text.data = r.original + r.suffix;
       records.delete(r.el);
     }
     function scan(changes) {
@@ -233,12 +474,15 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
             (n) => n.nodeType === 3 && n.data.trim(),
           );
           if (!id || !text || text.data.length > 512) continue;
+          const original =
+            scope === "library" ? libraryOriginal(id, text.data) : text.data;
           r = {
             id,
             scope,
             text,
             el,
-            original: text.data,
+            original,
+            suffix: text.data.slice(original.length),
             written: text.data,
             ticket: 0,
           };
@@ -345,14 +589,34 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
     listen(
       "pointerdown",
       (e) => {
+        if (target && (e.button === 1 || e.button === 2)) {
+          close();
+          return;
+        }
         if (target && e.target !== host) close();
+      },
+      true,
+    );
+    listen(
+      "mousedown",
+      (e) => {
+        if (target && (e.button === 1 || e.button === 2)) close();
       },
       true,
     );
     shadow.addEventListener("keydown", (e) => {
       e.stopPropagation();
       if (e.isComposing) return;
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") {
+        if (!namesPopup.hidden) {
+          namesPopup.hidden = true;
+          names.replaceChildren();
+          namesStatus.textContent = "译名选择";
+          latestNameResult = undefined;
+          namesResultKey = "";
+          fillButton.focus({ preventScroll: true });
+        } else close();
+      }
       if (
         menu.hidden ||
         !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)
@@ -377,6 +641,34 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       )
         toggle(true);
     });
+    listen(
+      "keydown",
+      (e) => {
+        if (e.key !== "Tab" || !target) return;
+        const panel = !namesPopup.hidden
+          ? namesPopup
+          : !form.hidden
+            ? form
+            : menu;
+        const controls = [
+          ...panel.querySelectorAll(
+            "button:enabled:not([hidden]),input:enabled:not([hidden])",
+          ),
+        ];
+        if (!controls.length) return;
+        const index = controls.indexOf(shadow.activeElement);
+        const next =
+          index < 0
+            ? e.shiftKey
+              ? controls.length - 1
+              : 0
+            : (index + (e.shiftKey ? -1 : 1) + controls.length) %
+              controls.length;
+        e.preventDefault();
+        controls[next].focus({ preventScroll: true });
+      },
+      true,
+    );
     listen("keyup", (e) => {
       if (e.code === "AltRight") toggle(false);
     });
@@ -386,7 +678,10 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
     });
     listen("popstate", enqueue);
     listen("resize", () => {
-      if (target) position();
+      if (target) {
+        position();
+        if (!namesPopup.hidden) positionNamesPopup();
+      }
       enqueue();
     });
     listen(

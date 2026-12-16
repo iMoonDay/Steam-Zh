@@ -94,6 +94,30 @@ export async function testCatalogFilters(ui, api) {
         nodes.map((node) => node.getBoundingClientRect().toJSON()),
       );
   await more.click();
+  const search = ui.locator('#pickerOptions input[type="search"]');
+  await group.click();
+  assert.ok(await search.isHidden());
+  await ui.keyboard.press("Escape");
+  await type.click();
+  await search.fill("影音不存在");
+  await ui.getByText("未找到匹配的选项").waitFor();
+  await expectIds(1, 2, 3, 4, 5);
+  await search.fill("ruanjian");
+  await ui.keyboard.press("ArrowDown");
+  await ui.keyboard.press("Space");
+  await expectIds(3);
+  assert.equal(await search.inputValue(), "ruanjian");
+  await ui.keyboard.press("ArrowUp");
+  assert.ok(await search.evaluate((el) => el === document.activeElement));
+  await search.fill("原生音轨");
+  await ui.locator('#pickerOptions [value="type:8192"] input').click();
+  await expectIds(2, 3);
+  await ui.keyboard.press("Escape");
+  await type.click();
+  assert.equal(await search.inputValue(), "");
+  await search.fill("游戏");
+  await ui.keyboard.press("Enter");
+  await expectIds(1);
   await pick(type, "unknown");
   await expectIds(5);
   assert.equal(

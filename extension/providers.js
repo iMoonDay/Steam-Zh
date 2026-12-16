@@ -87,6 +87,25 @@ async function request(
   return html ? response.text() : response.json();
 }
 
+export async function fetchAiModels({ endpoint, key }, signal) {
+  const url = new URL(aiEndpoint(endpoint));
+  url.pathname = url.pathname.replace(/\/chat\/completions$/, "/models");
+  const headers =
+    url.origin === "https://api.anthropic.com"
+      ? { "x-api-key": key, "anthropic-version": "2023-06-01" }
+      : { Authorization: "Bearer " + key };
+  const result = await request(url.href, signal, { method: "GET", headers });
+  check(Array.isArray(result?.data), "接口未返回兼容的模型列表");
+  const models = new Set();
+  for (const item of result.data) {
+    const id = item?.id;
+    if (typeof id === "string" && /^[^\s\p{Cc}]{1,200}$/u.test(id))
+      models.add(id);
+  }
+  check(models.size, "未获取到可用的模型 ID");
+  return [...models].sort();
+}
+
 export function aiName(data, id) {
   const answer = data?.choices?.[0]?.message?.content;
   check(typeof answer === "string" && answer.trim(), "AI 未返回译名");

@@ -1,5 +1,4 @@
 import {
-  databaseVersion,
   record,
   fullSnapshot,
   replaceSnapshot,
@@ -36,6 +35,8 @@ import {
 const object = (value) =>
   value !== null && typeof value === "object" && !Array.isArray(value);
 const invalid = "备份数据不完整或格式错误";
+// v17 only adds local logs. The portable file schema remains v16.
+const databaseVersion = 16;
 
 function inspect(snapshot) {
   check(snapshot?.databaseVersion === databaseVersion, "备份数据库版本不匹配");
@@ -227,6 +228,7 @@ async function backupRequest({
       check(!fillBusy(), "请先暂停汉化任务，等待当前批次结束");
       prepareRestore();
     },
+    undo ? "撤销上次导入" : "恢复所选数据",
   );
   notify();
   try {

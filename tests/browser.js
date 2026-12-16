@@ -137,7 +137,7 @@ try {
   console.log("Library, ten titles, shortcut, node reuse and restore OK");
   const launcher = await context.newPage();
   await launcher.goto("https://steamloopback.host/index.html");
-  async function openDesktop() {
+  async function openDesktop(html = fixture) {
     const opened = launcher.waitForEvent("popup");
     await launcher.evaluate((html) => {
       const desktop = window.open("about:blank");
@@ -153,7 +153,7 @@ try {
         GetPopups: () =>
           [{ m_strName: "SP Desktop_uid0", m_popup: desktop }].values(),
       };
-    }, fixture);
+    }, html);
     return opened;
   }
   const desktop = await openDesktop();
@@ -178,6 +178,35 @@ try {
   await api("set", { key: "library", value: true });
   await expectName(reopened, starter[220]);
   await reopened.close();
+  const titleLogs = () => api("queryLogs", { appId: "220" });
+  const beforeBeta = await titleLogs();
+  await launcher.evaluate(() => {
+    window.appStore = {
+      m_mapApps: new Map([
+        [220, { display_name: "Half-Life 2", active_beta: "public-beta" }],
+      ]),
+    };
+  });
+  const beta = await openDesktop(
+    fixture.replace("Half-Life 2", "Half-Life 2 [public-beta]"),
+  );
+  await expectName(beta, starter[220] + " [public-beta]");
+  await beta.keyboard.down("AltRight");
+  await expectName(beta, "Half-Life 2 [public-beta]");
+  await beta.keyboard.up("AltRight");
+  await expectName(beta, starter[220] + " [public-beta]");
+  await launcher.evaluate(() => {
+    appStore.m_mapApps.get(220).active_beta = "legacy-1.2";
+  });
+  const betaTitle = beta.locator(".UKRxXJKPRQ4- span").first();
+  await betaTitle.evaluate((el) => (el.textContent = "Half-Life 2 [legacy-1.2]"));
+  await expectName(beta, starter[220] + " [legacy-1.2]");
+  assert.deepEqual(await titleLogs(), beforeBeta);
+  await api("set", { key: "library", value: false });
+  await expectName(beta, "Half-Life 2 [legacy-1.2]");
+  await beta.close();
+  await api("set", { key: "library", value: true });
+  console.log("Steam beta labels survive translation without renaming the game");
   await testLibrarySearch(launcher, ui, api);
   await launcher.close();
   await ui.reload();
@@ -383,7 +412,15 @@ try {
     const path = new URL(route.request().url()).pathname;
     if (path === "/")
       return route.fulfill({ contentType: "text/html", body: "<body></body>" });
-    assert.ok(["/db.js", "/model.js"].includes(path));
+    assert.ok(
+      [
+        "/db.js",
+        "/model.js",
+        "/log-diff.js",
+        "/operation-log.js",
+        "/log-store.js",
+      ].includes(path),
+    );
     await route.fulfill({
       contentType: "text/javascript",
       body: await readFile("extension" + path),
@@ -458,7 +495,15 @@ try {
     const name = new URL(route.request().url()).pathname;
     if (name === "/")
       return route.fulfill({ contentType: "text/html", body: "<body></body>" });
-    assert.ok(["/db.js", "/model.js"].includes(name));
+    assert.ok(
+      [
+        "/db.js",
+        "/model.js",
+        "/log-diff.js",
+        "/operation-log.js",
+        "/log-store.js",
+      ].includes(name),
+    );
     await route.fulfill({
       contentType: "text/javascript",
       body: await readFile("extension" + name),

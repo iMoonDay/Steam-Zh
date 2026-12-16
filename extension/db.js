@@ -1,5 +1,6 @@
 import {
   defaults,
+  equal,
   upgradePrefs,
   starter,
   now,
@@ -10,7 +11,10 @@ import {
   resolve as resolveTitle,
 } from "./model.js";
 
-export const databaseVersion = 16;
+import { operationLogs } from "./operation-log.js";
+import { createLogStore, findLogs, readLogTimes } from "./log-store.js";
+
+export const databaseVersion = 17;
 export const stores = [
   "games",
   "rules",
@@ -31,7 +35,10 @@ const hotStores = stores.filter((k) => k !== "history" && k !== "backups");
 const opened = new Promise((resolve, reject) => {
   const req = indexedDB.open("steam-zh", databaseVersion);
   req.onupgradeneeded = ({ oldVersion }) => {
-    req.result.createObjectStore("importUndo");
+    if (!req.result.objectStoreNames.contains("importUndo"))
+      req.result.createObjectStore("importUndo");
+    createLogStore(req.result);
+    if (oldVersion === 16) return;
     if (req.result.objectStoreNames.contains("disabledSources"))
       req.result.deleteObjectStore("disabledSources");
     for (const k of stores) {
@@ -204,38 +211,53 @@ export async function fullSnapshot(names = stores) {
 // Serialize read-modify-write operations. Only expose committed values to readers.
 let tail = ready;
 // Build against the latest committed state, without generating history for a restore.
-export function replaceSnapshot(namesToRead, build, beforeReplace) {
+export function replaceSnapshot(namesToRead, build, beforeReplace, action) {
   const task = tail.then(async () => {
     const db = await ready;
     const current = await readStores(db, namesToRead);
     const { data, undo } = await build(current);
     const names = Object.keys(data);
     const next = runtimeState({ ...state, ...data });
+    const summary = { time: undo.time, parts: Object.keys(undo.sections) };
+    const previous = await record("importUndo", "summary");
+    const logs = operationLogs(
+      {
+        ...runtimeState({ ...state, ...current }),
+        history: current.history,
+        backups: current.backups,
+      },
+      { ...next, backups: data.backups },
+      data,
+      { action, replace: true, undo: { before: previous, after: summary } },
+    );
     beforeReplace();
     await new Promise((resolve, reject) => {
-      const tx = db.transaction([...names, "importUndo"], "readwrite", {
-        durability: "strict",
-      });
+      const tx = db.transaction(
+        [...names, "importUndo", "operationLogs"],
+        "readwrite",
+        {
+          durability: "strict",
+        },
+      );
       tx.oncomplete = resolve;
       tx.onabort = () => reject(tx.error || new Error("完整恢复失败"));
       try {
         tx.objectStore("importUndo").put(undo, "last");
-        tx.objectStore("importUndo").put(
-          { time: undo.time, parts: Object.keys(undo.sections) },
-          "summary",
-        );
+        tx.objectStore("importUndo").put(summary, "summary");
         for (const key of names) {
           const store = tx.objectStore(key);
           store.clear();
           for (const [id, value] of Object.entries(data[key]))
             store.add(value, id);
         }
+        saveLogs(tx, logs);
       } catch (error) {
         tx.abort();
         reject(error);
       }
     });
     Object.assign(state, next);
+    notifyLogs(logs);
   });
   tail = task.catch(() => {});
   return task;
@@ -258,6 +280,58 @@ export async function record(store, key) {
   return get(db.transaction(store).objectStore(store), key);
 }
 
+export async function queryLogs(filters) {
+  return findLogs(await ready, filters);
+}
+
+// Load the index only when the management list is requested.
+let logTimes;
+export function latestLogTimes() {
+  return (logTimes ??= ready.then(readLogTimes));
+}
+
+function saveLogs(tx, logs) {
+  const store = tx.objectStore("operationLogs");
+  for (let i = logs.length - 1; i >= 0; i--) store.add(logs[i]);
+}
+
+function notifyLogs(logs) {
+  if (!logs.length) return;
+  if (logTimes)
+    logTimes.then((times) => {
+      for (const { appId, time } of logs)
+        if (appId && time > (times.get(appId) ?? 0)) times.set(appId, time);
+    });
+  globalThis.chrome?.runtime
+    ?.sendMessage({ type: "logsChanged", games: logs.some((row) => row.appId) })
+    .catch(() => {});
+}
+
+// Keep large caches shared. The resolver only reads them by key.
+function pendingState(patch) {
+  const data = { ...state };
+  for (const k of [
+    "games",
+    "rules",
+    "organization",
+    "manual",
+    ...providerIds.map(storeFor),
+  ]) {
+    if (patch[k]) data[k] = Object.assign(Object.create(state[k]), patch[k]);
+  }
+  if (patch.settings) {
+    data.settings = { ...state.settings, ...patch.settings };
+    for (const [key, value] of Object.entries(patch.settings))
+      if (value === null) delete data.settings[key];
+  }
+  if (patch.libs) {
+    data.libs = { ...state.libs, ...patch.libs };
+    for (const [id, value] of Object.entries(patch.libs))
+      if (!value) delete data.libs[id];
+  }
+  return runtimeState(data);
+}
+
 // Membership in the management list is the union of these three stores.
 function trackRegistration(patch) {
   const sources = ["games", "rules", "organization"];
@@ -275,7 +349,10 @@ function trackRegistration(patch) {
   }
 }
 
-export function write(build, backupLabel) {
+export function write(
+  build,
+  { backupLabel, action = backupLabel ?? "保存数据", automatic = false } = {},
+) {
   const task = tail.then(async () => {
     const db = await ready;
     const patch = await build(state);
@@ -292,31 +369,12 @@ export function write(build, backupLabel) {
       ...Object.keys(patch.rules ?? {}),
       ...Object.keys(patch.manual ?? {}),
     ]);
+    const next = pendingState(patch);
     if (edited.size) {
-      const manual = Object.keys(patch.manual ?? {}).length
-        ? { ...state.manual, ...patch.manual }
-        : state.manual;
-      const next = {
-        ...state,
-        rules: { ...state.rules, ...patch.rules },
-        libs: {
-          ...state.libs,
-          ...patch.libs,
-          manual: { ...state.libs.manual, entries: manual },
-        },
-      };
-      for (const [key, lib] of Object.entries(patch.libs ?? {}))
-        if (lib === null) delete next.libs[key];
       patch.changes ??= {};
       for (const id of edited) {
         if (Object.hasOwn(patch.changes, id)) continue;
-        const choice = resolveTitle(
-          next,
-          id,
-          state.games[id]?.original,
-          undefined,
-          patch,
-        ).choice;
+        const choice = resolveTitle(next, id, next.games[id]?.original).choice;
         if (
           choice?.locked ||
           choice?.library === "manual" ||
@@ -351,7 +409,9 @@ export function write(build, backupLabel) {
       const rule = Object.hasOwn(patch.rules ?? {}, id)
         ? patch.rules[id]
         : previous;
-      const manualChanged = Object.hasOwn(patch.manual ?? {}, id);
+      const manualChanged =
+        Object.hasOwn(patch.manual ?? {}, id) &&
+        !equal(state.manual[id] ?? null, patch.manual[id]);
       const ruleChanged = !(
         previous?.mode === rule?.mode &&
         previous?.name === rule?.name &&
@@ -378,8 +438,12 @@ export function write(build, backupLabel) {
     }
     const keys = Object.keys(patch);
     if (!keys.length) return;
+    const logs = operationLogs({ ...state, history }, next, patch, {
+      action,
+      automatic,
+    });
     await new Promise((resolve, reject) => {
-      const tx = db.transaction(keys, "readwrite");
+      const tx = db.transaction([...keys, "operationLogs"], "readwrite");
       tx.oncomplete = resolve;
       tx.onabort = () => reject(tx.error || new Error("保存失败"));
       try {
@@ -390,6 +454,7 @@ export function write(build, backupLabel) {
             else store.put(value, id);
           }
         }
+        saveLogs(tx, logs);
       } catch (e) {
         tx.abort();
         reject(e);
@@ -403,6 +468,7 @@ export function write(build, backupLabel) {
       }
     }
     state.prefs = { ...defaults, ...upgradePrefs(state.settings.default) };
+    notifyLogs(logs);
   });
   tail = task.catch(() => {});
   return task;

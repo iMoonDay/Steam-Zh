@@ -1,7 +1,12 @@
-import { sourceOptionsHTML } from "./view.js";
+import { setPickerValue, sourceOptionsHTML } from "./view.js";
+import { normalize, searchKeys } from "./search.js";
+
+const visibleOption = '[role="option"]:not([hidden])';
 
 function bindPicker(panel, choose) {
-  let anchor;
+  const list = panel.querySelector('[role="listbox"]') || panel;
+  const search = panel.querySelector(".search");
+  let anchor, anchorRect;
   function close() {
     if (panel.matches(":popover-open")) panel.hidePopover();
   }
@@ -10,9 +15,18 @@ function bindPicker(panel, choose) {
   });
   function position() {
     const rect = anchor.getBoundingClientRect();
+    anchorRect = rect;
     const below = innerHeight - rect.bottom - 14;
     const above = rect.top - 14;
     panel.style.maxHeight = Math.min(440, Math.max(below, above)) + "px";
+    if (
+      search?.hidden &&
+      anchor.closest("#gameFilters") &&
+      list.scrollHeight > list.clientHeight
+    ) {
+      search.hidden = false;
+      panel.style.minWidth = panel.offsetWidth + "px";
+    }
     const top =
       below >= panel.offsetHeight
         ? rect.bottom + 6
@@ -27,14 +41,18 @@ function bindPicker(panel, choose) {
     anchor.setAttribute("aria-expanded", "true");
     panel.showPopover({ source: anchor });
     position();
-    panel.scrollTop = 0;
+    list.scrollTop = 0;
+    if (search && !search.hidden) {
+      search.querySelector("input").focus({ preventScroll: true });
+      return;
+    }
     (
-      panel.querySelector('[aria-selected="true"]') || panel.firstElementChild
+      list.querySelector('[aria-selected="true"]') || list.firstElementChild
     ).focus({ preventScroll: true });
     const selected = document.activeElement.getBoundingClientRect();
-    const bottom = panel.getBoundingClientRect().bottom;
+    const bottom = list.getBoundingClientRect().bottom;
     if (selected.bottom > bottom)
-      panel.scrollTop += selected.bottom - bottom + 4;
+      list.scrollTop += selected.bottom - bottom + 4;
   }
   panel.addEventListener("click", (e) => {
     const option = e.target.closest('[role="option"]');
@@ -52,6 +70,7 @@ function bindPicker(panel, choose) {
       choose(anchor, option);
   });
   panel.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
     const option = e.target.closest('[role="option"]');
     if (option?.matches(".filter-option") && [" ", "Enter"].includes(e.key)) {
       e.preventDefault();
@@ -65,16 +84,26 @@ function bindPicker(panel, choose) {
       if (e.key === "Escape") e.preventDefault();
       return;
     }
-    const next = {
-      ArrowUp: option?.previousElementSibling || panel.lastElementChild,
-      ArrowDown: option?.nextElementSibling || panel.firstElementChild,
-      Home: panel.firstElementChild,
-      End: panel.lastElementChild,
-    }[e.key];
-    if (next) {
+    if (!option && e.key === "Enter") {
       e.preventDefault();
-      next.focus();
+      list.querySelector(visibleOption)?.click();
+      return;
     }
+    if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+    if (!option && ["Home", "End"].includes(e.key)) return;
+    const options = Array.from(list.querySelectorAll(visibleOption));
+    const index = options.indexOf(option);
+    const input =
+      search && !search.hidden ? search.querySelector("input") : null;
+    const next = {
+      ArrowUp:
+        index > 0 ? options[index - 1] : (option && input) || options.at(-1),
+      ArrowDown: options[index + 1] || options[0],
+      Home: options[0],
+      End: options.at(-1),
+    }[e.key];
+    e.preventDefault();
+    next?.focus();
   });
   window.addEventListener("resize", close);
   window.addEventListener("blur", close);
@@ -84,7 +113,11 @@ function bindPicker(panel, choose) {
       if (!anchor || !panel.matches(":popover-open")) return;
       if (e.target === panel.parentElement && e.target.id === "extraFilters")
         position();
-      else if (e.target === document || e.target.contains(anchor)) close();
+      // The scroll that brought the button into view can arrive after open().
+      else if (e.target === document || e.target.contains(anchor)) {
+        const rect = anchor.getBoundingClientRect();
+        if (rect.x !== anchorRect.x || rect.y !== anchorRect.y) close();
+      }
     },
     true,
   );
@@ -126,6 +159,9 @@ export function sourcePicker(rows, panel, findRow, choose) {
 }
 
 export function fieldPickers(panel, form) {
+  const list = panel.querySelector('[role="listbox"]');
+  const search = panel.querySelector('input[type="search"]');
+  const empty = panel.querySelector('[role="status"]');
   let filterId;
   const picker = bindPicker(panel, (button, option, toggle) => {
     if (button.closest("#gameFilters")) {
@@ -139,9 +175,7 @@ export function fieldPickers(panel, form) {
       button.dispatchEvent(new Event("input", { bubbles: true }));
       return;
     }
-    button.value = option.value;
-    button.dataset.tip = option.querySelector("span").textContent;
-    button.querySelector("span").textContent = button.dataset.tip;
+    setPickerValue(button, option);
     button.dispatchEvent(new Event("input", { bubbles: true }));
     button.dispatchEvent(new Event("change", { bubbles: true }));
   });
@@ -150,16 +184,31 @@ export function fieldPickers(panel, form) {
     for (const field of form.querySelectorAll(".picker[name]"))
       e.formData.set(field.name, field.value);
   });
+  function filterOptions() {
+    const keyword = normalize(search.value);
+    for (const option of list.children)
+      option.hidden =
+        !!keyword &&
+        !searchKeys([option.querySelector("span").textContent]).includes(
+          keyword,
+        );
+    empty.hidden = !!list.querySelector(visibleOption);
+  }
+  search.addEventListener("input", (e) => {
+    e.stopPropagation();
+    filterOptions();
+    list.scrollTop = 0;
+    picker.sync();
+  });
   function populate(button) {
-    panel.setAttribute(
+    list.setAttribute(
       "aria-multiselectable",
       String(
         !!button.nextElementSibling.content.querySelector(".filter-option"),
       ),
     );
-    panel.style.minWidth = button.offsetWidth + "px";
-    panel.replaceChildren(button.nextElementSibling.content.cloneNode(true));
-    for (const option of panel.children)
+    list.replaceChildren(button.nextElementSibling.content.cloneNode(true));
+    for (const option of list.children)
       option.setAttribute(
         "aria-selected",
         String(
@@ -167,6 +216,7 @@ export function fieldPickers(panel, form) {
             option.value === button.value,
         ),
       );
+    if (search.value) filterOptions();
   }
   function open(button) {
     // Steam's Chromium 126 needs DOM nesting to keep the parent popover open.
@@ -178,6 +228,11 @@ export function fieldPickers(panel, form) {
       button.getAttribute("aria-label") ||
         button.labels[0].firstChild.textContent,
     );
+    list.ariaLabel = panel.ariaLabel;
+    panel.style.minWidth = button.offsetWidth + "px";
+    search.closest(".search").hidden = true;
+    search.value = "";
+    empty.hidden = true;
     populate(button);
     picker.open(button);
   }
@@ -207,14 +262,17 @@ export function fieldPickers(panel, form) {
       .closest('[role="option"]')
       ?.getAttribute("value");
     const button = document.getElementById(filterId);
-    const scroll = panel.scrollTop;
+    const scroll = list.scrollTop;
     populate(button);
     picker.sync(button);
-    panel.scrollTop = scroll;
+    list.scrollTop = scroll;
+    if (document.activeElement === search) return;
     (
-      Array.from(panel.children).find(
-        (el) => el.getAttribute("value") === current,
-      ) || panel.firstElementChild
+      Array.from(list.children).find(
+        (el) => !el.hidden && el.getAttribute("value") === current,
+      ) ||
+      list.querySelector(visibleOption) ||
+      search
     ).focus({ preventScroll: true });
   };
 }

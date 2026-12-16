@@ -79,6 +79,8 @@ test("JSON first, then HTML only when needed", async (t) => {
 });
 test("cache precedence, source toggle and export retain provenance", () => {
   const s = {
+    settings: {},
+    games: {},
     prefs: { ...defaults },
     libs: {
       heybox: { ...heyboxLibrary },

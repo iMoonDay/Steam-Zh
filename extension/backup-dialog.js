@@ -1,5 +1,5 @@
 import { labels } from "./backup-parts.js";
-import { $, escape as esc } from "./view.js";
+import { $, escape as esc, picker } from "./view.js";
 
 export async function request(action, options) {
   const worker = (await navigator.serviceWorker.getRegistration())?.active;
@@ -200,7 +200,7 @@ export async function restoreBackup(file, modal, confirmRemoval, restored) {
         .map(
           (part) => `<div class="part-row">
         <label class="record"><input type="checkbox" name="${part}" data-part>${labels[part]}</label>
-        <select aria-label="${labels[part]}导入方式" name="mode-${part}"><option value="merge">合并</option><option value="replace">覆盖</option></select>
+        ${picker(`aria-label="${labels[part]}导入方式" name="mode-${part}"`, { merge:"合并", replace:"覆盖" }, "merge")}
       </div>`,
         )
         .join("")}

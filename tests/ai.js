@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { defaultAiPrompt } from "../extension/model.js";
+import { pick } from "./picker.js";
 export async function testAI(ui, worker, api) {
   await api("set", { key: "offline", value: true });
   const ai = await api("save", { lib: { platform: "ai", enabled: false } });
@@ -16,6 +17,14 @@ export async function testAI(ui, worker, api) {
       opt.origins[0] === "https://ai.example.test/*";
     globalThis.fetch = async (url, options) => {
       if (
+        url === "https://ai.example.test/v1/models" &&
+        options.method === "GET" &&
+        options.headers.Authorization === "Bearer fake-test"
+      )
+        return Response.json({
+          data: [{ id: "demo-model" }, { id: "other-model" }],
+        });
+      if (
         url !== "https://ai.example.test/v1/chat/completions" ||
         options.headers.Authorization !== "Bearer fake-test"
       )
@@ -31,11 +40,29 @@ export async function testAI(ui, worker, api) {
       });
     };
   });
-  await ui.evaluate(() => {
-    chrome.permissions.request = async (opt) =>
-      opt.origins[0] === "https://ai.example.test/*";
-  });
+  const mockPermission = () =>
+    ui.evaluate(() => {
+      chrome.permissions.request = async (opt) =>
+        opt.origins[0] === "https://ai.example.test/*";
+    });
+  await mockPermission();
   await toggle.click();
+  const preset = ui.locator("#aiPreset");
+  const endpoint = ui.locator("input[name=endpoint]");
+  const key = ui.locator("input[name=key]");
+  const model = ui.locator("input[name=model]");
+  const fetchModels = ui.locator("#getModels");
+  const choices = ui.locator("#modelChoices button");
+  assert.ok(await fetchModels.isDisabled());
+  await assert.rejects(api("listAiModels", ai), /离线/);
+  await pick(preset, "https://api.deepseek.com/v1");
+  assert.equal(await endpoint.inputValue(), "https://api.deepseek.com/v1");
+  await key.fill("only-for-deepseek");
+  await model.fill("old-model");
+  await pick(preset, "https://api.openai.com/v1");
+  assert.equal(await endpoint.inputValue(), "https://api.openai.com/v1");
+  assert.equal(await key.inputValue(), "");
+  assert.equal(await model.inputValue(), "");
   const prompt = ui.locator("#aiPrompt");
   assert.equal(await prompt.inputValue(), defaultAiPrompt);
   await ui.locator("input[name=endpoint]").fill("https://ai.example.test/v1");
@@ -59,6 +86,37 @@ export async function testAI(ui, worker, api) {
     api("query", { page: "library", items: [{ id, original: "Title Test" }] });
   await query();
   await api("set", { key: "offline", value: false });
+  await assert.rejects(
+    api("listAiModels", { ...ai, endpoint: "https://another.test/v1" }),
+    /API Key/,
+  );
+  await ui.reload();
+  await mockPermission();
+  await ui.locator("[data-tab=libs]").click();
+  await ui.locator("[data-action=add]").click();
+  await pick(ui.locator("[name=platform]"), "ai");
+  await endpoint.fill("https://ai.example.test/v1/");
+  await key.fill("fake-test");
+  await fetchModels.click();
+  await choices.first().waitFor();
+  await ui.screenshot({ path: "output/playwright/ai-models-mobile.png" });
+  await ui.setViewportSize({ width: 1200, height: 900 });
+  await ui.screenshot({ path: "output/playwright/ai-models.png" });
+  await choices.first().click();
+  assert.equal(await model.inputValue(), "demo-model");
+  await ui.locator("dialog .cancel").click();
+  await ui.locator(`[data-action=config][data-id="${ai.id}"]`).click();
+  assert.equal(await key.inputValue(), "");
+  await fetchModels.click();
+  await choices.first().waitFor();
+  assert.equal(await choices.count(), 2);
+  await model.fill("OTHER");
+  assert.equal(await choices.count(), 1);
+  await choices.first().click();
+  assert.equal(await model.inputValue(), "other-model");
+  await key.fill("replacement");
+  assert.equal(await choices.count(), 0);
+  await ui.locator("dialog .cancel").click();
   assert.equal(await api("testProvider", ai), "测试译名");
   assert.equal((await api("batch", { ids: [id], action: "fill" })).ok, 1);
   await api("set", { key: "offline", value: true });

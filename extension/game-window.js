@@ -21,7 +21,7 @@ export function gameWindow(body, selected) {
     last = 0;
   const buffer = 24;
   function offsets() {
-    const estimate = matchMedia("(max-width:910px)").matches ? 136 : 86;
+    const estimate = matchMedia("(max-width:910px)").matches ? 136 : 103;
     positions = [0];
     for (const row of rows)
       positions.push(positions.at(-1) + (heights.get(row) ?? estimate));

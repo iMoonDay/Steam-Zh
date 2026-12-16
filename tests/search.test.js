@@ -1,7 +1,30 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { defaults, organizationData } from "../extension/model.js";
-import { libraryIndex, searchKeys, normalize } from "../extension/search.js";
+import {
+  libraryIndex,
+  nameMatcher,
+  searchKeys,
+  normalize,
+} from "../extension/search.js";
+test("symbol queries and quoted fragments match the original text", () => {
+  assert.equal(nameMatcher(""), null);
+  for (const symbol of ["-", "_", "·", " ", "®", "™", "--"]) {
+    const match = nameMatcher(symbol);
+    assert.ok(match("A" + symbol + "B"));
+    assert.ok(!match("AB"));
+    assert.ok(!match(undefined));
+  }
+  for (const query of ['"half-life"', "“half-life”"]) {
+    const match = nameMatcher(query);
+    assert.ok(match("Half-Life 2"));
+    assert.ok(!match("Half Life 2"));
+    assert.ok(!match("HalfLife 2"));
+  }
+  assert.ok(nameMatcher("half-life")("Half Life 2"));
+  assert.ok(nameMatcher("btm2")("半条命™ 2"));
+  assert.ok(!nameMatcher('"btm2"')("半条命™ 2"));
+});
 test("Chinese, pinyin, initials, Latin and numeric suffixes", () => {
   const keys = searchKeys(["半条命™2", "Portal 2", "传送门"]);
   for (const v of ["半条命2", "Ban Tiao Ming 2", "BTM2", "portal2", "csm"])

@@ -6,8 +6,8 @@ import {
   hasHan,
   isLookupSource,
 } from "./model.js";
-import { searchKeys, normalize } from "./search.js";
-import { addedPeriods, isRecent } from "./list-order.js";
+import { nameMatcher, normalize } from "./search.js";
+import { datePeriods, isRecent, listedName } from "./list-order.js";
 export const $ = (s) => document.querySelector(s);
 const logTime = new Intl.DateTimeFormat("zh-CN", { timeStyle: "medium" });
 const resultLabels = {
@@ -94,8 +94,13 @@ export function picker(attrs, choices, value, counts, matched) {
     )
     .join("");
   return `<button type="button" class="picker" ${attrs} value="${escape(key)}"
-    aria-haspopup="listbox" aria-controls="pickerOptions" aria-expanded="false"
+    aria-haspopup="listbox" aria-controls="pickerItems" aria-expanded="false"
     data-tip="${escape(label)}">${pickerText(summary ? choices[""].replace(/^全部/, "") + " · " + value.size + " 项" : label, summary ? matched : counts?.get(key))}${icon("chevron-right")}</button><template>${options}</template>`;
+}
+export function setPickerValue(button, option) {
+  button.value = option.value;
+  button.dataset.tip = option.querySelector("span").textContent;
+  button.querySelector("span").textContent = button.dataset.tip;
 }
 export const statusNames = {
   pending: "待查询",
@@ -117,16 +122,17 @@ function groupOf({ mode, status }) {
   if (mode === "original") return "original";
   return ["pending", "missing", "error"].includes(status) ? "missing" : status;
 }
-function sourcePicker({ id, choice, candidates, mode, preferred }) {
+function sourcePicker({ id, choice, mode, preferred }) {
   const label = mode === "original" ? "游戏原名" : choice?.label || "自动选择";
   if (mode === "locked") return escape(label);
-  const selected = candidates.some((c) => c.library === preferred);
-  const text =
-    mode === "source" && !selected && choice ? "自动 · " + label : label;
+  const automatic = choice && choice.library !== preferred;
+  const text = automatic
+    ? label + (preferred ? " · 指定来源不可用，已自动选择" : " · 自动选择")
+    : label;
   return `<button type="button" class="source-picker" data-tip="${escape(text)}"
     data-source-game="${id}" aria-label="译名来源 ${id} · ${escape(text)}"
     aria-haspopup="listbox" aria-controls="sourceOptions" aria-expanded="false">
-    <span>${escape(text)}</span>${icon("chevron-right")}
+    <span>${escape(label)}</span>${automatic ? '<b class="auto-source" aria-hidden="true">A</b>' : ""}${icon("chevron-right")}
   </button>`;
 }
 export function sourceItems({ candidates, mode, preferred, choice, original }) {
@@ -168,7 +174,7 @@ export function sourceOptionsHTML(row) {
     )
     .join("");
 }
-const addedDate = new Intl.DateTimeFormat("zh-CN", {
+const listDate = new Intl.DateTimeFormat("zh-CN", {
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
@@ -176,12 +182,17 @@ const addedDate = new Intl.DateTimeFormat("zh-CN", {
   minute: "2-digit",
   hour12: false,
 });
+function gameTime(key, label, time) {
+  return `<time class="${key}" datetime="${new Date(time).toISOString()}">${label} ${listDate.format(time)}</time>`;
+}
 export function rowHTML(row, selected) {
-  const { id, original, choice, status, error } = row;
+  const { id, original, status, queryDetails } = row;
   return `<tr><td><input type="checkbox" data-row="${id}" aria-label="选择 ${id}" ${selected ? "checked" : ""}></td>
-    <td>${escape(original) || "原名未记录"}<small>${id} · ${appTypes.get(row.appType) ?? "未知类型"}</small><time class="added" datetime="${new Date(row.addedAt).toISOString()}">${addedDate.format(row.addedAt)}</time></td>
-    <td>${escape(choice?.name) || "·"}</td><td>${sourcePicker(row)}</td>
-    <td>${status ? `<span class="tag ${status}"${status === "error" ? ` data-tip="${escape(error)}"` : ""}>${statusNames[status]}</span>` : "·"}</td>
+    <td><div>${escape(original) || "原名未记录"}</div>
+    <div class="game-meta"><small>${id} · ${appTypes.get(row.appType) ?? "未知类型"}</small>
+    ${gameTime("added", "添加", row.addedAt)}${gameTime("modified", "修改", row.modifiedAt)}</div></td>
+    <td>${escape(listedName(row)) || "·"}</td><td>${sourcePicker(row)}</td>
+    <td>${status ? `<span class="tag ${status}"${queryDetails ? ` data-tip="${escape(queryDetails)}"` : ""}>${statusNames[status]}</span>` : "·"}</td>
     <td><div class="actions">${button("edit", "pencil", "编辑", id, true)}
     ${row.mode === "locked" ? button("unlock", "lock-keyhole-open", "解锁译名", id, true) : row.mode === "auto" ? "" : button("auto", "rotate-ccw", "恢复自动汉化", id, true)}
     ${button("deleteGames", "trash-2", "删除本地记录", id, true)}</div></td></tr>`;
@@ -191,10 +202,13 @@ const specials = {
   same: "译名与原名一致",
   format: "仅格式不同",
   noHan: "译名不含汉字",
+  hasEnglish: "译名包含英文",
   noOriginal: "原名未记录",
+  multipleNames: "多来源且有多种译名",
   unavailable: "指定来源不可用",
   manual: "手动译名未生效",
   orphan: "锁定译名无匹配候选",
+  pushable: "可推送",
 };
 function specialMatches(row) {
   const original = row.original.trim();
@@ -205,12 +219,19 @@ function specialMatches(row) {
     else if (normalize(name) === normalize(original)) keys.push("format");
   }
   if (name && !hasHan(name)) keys.push("noHan");
+  if (name && /[a-zA-Z]/.test(name)) keys.push("hasEnglish");
   if (!original) keys.push("noOriginal");
+  if (
+    row.candidates.length > 1 &&
+    row.candidates.some((c) => c.name !== row.candidates[0].name)
+  )
+    keys.push("multipleNames");
   if (row.mode === "source" && row.choice?.library !== row.preferred)
     keys.push("unavailable");
   if (row.manualName && row.manualName !== name) keys.push("manual");
   if (row.mode === "locked" && !row.candidates.some((c) => c.name === name))
     keys.push("orphan");
+  if (row.pushable) keys.push("pushable");
   return keys;
 }
 function gameFilter(id, label, choices, keys, single = false) {
@@ -234,18 +255,46 @@ function gameFilter(id, label, choices, keys, single = false) {
       ),
   };
 }
+const periods = {
+  "": "不限",
+  today: "今天",
+  yesterday: "昨天",
+  recent: "近 24 小时",
+  week: "近 7 天",
+  month: "近 30 天",
+  custom: "自定义日期",
+};
+function timeFilter(key, label, time) {
+  const from = $("#" + key + "From").value;
+  const to = $("#" + key + "To").value;
+  const matches = datePeriods(time, from, to);
+  const filter = gameFilter(
+    key + "Period",
+    label,
+    periods,
+    (row) => matches(row[key + "At"]),
+    true,
+  );
+  const range = $("#" + key + "Dates");
+  range.hidden = !filter.selected.has("custom");
+  range.querySelector(".bad").hidden = !from || !to || from <= to;
+  return filter;
+}
 const collectionKey = (group) => "group:" + encodeURIComponent(group.id);
 export function listGames({ rows, libs }, group, time) {
-  const keyword = normalize($("#keyword").value);
+  const matchesKeyword = nameMatcher($("#keyword").value);
+  const matchesOriginal = nameMatcher($("#searchOriginal").value);
+  const appId = $("#searchAppId").value.trim();
+  const matchesName = nameMatcher($("#searchName").value);
   const ignoreUnowned = $("#ignoreUnowned").checked;
-  const from = $("#addedFrom").value,
-    to = $("#addedTo").value;
-  const periods = addedPeriods(time, from, to);
-  $("#addedDates").hidden = $("#addedPeriod")?.value !== "custom";
-  $("#dateError").hidden = !from || !to || from <= to;
-  const statuses = { "": "全部状态", ...statusNames };
+  const statuses = {
+    "": "全部状态",
+    ...statusNames,
+    untranslated: groups.missing,
+  };
   const sources = {
     "": "全部来源",
+    auto: "自动选择",
     multiple: "多来源",
     original: "游戏原名",
     ...Object.fromEntries(libs.map((l) => [l.id, l.name])),
@@ -254,13 +303,16 @@ export function listGames({ rows, libs }, group, time) {
   for (const row of rows)
     for (const c of row.groups ?? []) collections.set(collectionKey(c), c.name);
   const mainFilters = [
-    gameFilter("status", "状态", statuses, (r) => [r.status]),
+    gameFilter("status", "状态", statuses, (r) =>
+      groupOf(r) === "missing" ? [r.status, "untranslated"] : [r.status],
+    ),
     gameFilter("source", "来源", sources, (r) => {
       const keys = [
         r.mode === "original"
           ? "original"
           : r.choice?.library || r.choice?.source,
       ];
+      if (r.mode === "auto") keys.push("auto");
       if (r.candidates.length > 1) keys.push("multiple");
       return keys;
     }),
@@ -303,39 +355,27 @@ export function listGames({ rows, libs }, group, time) {
       ],
     ),
   ];
-  extraFilters.push(
-    gameFilter(
-      "addedPeriod",
-      "添加时间",
-      {
-        "": "添加时间不限",
-        today: "今天",
-        yesterday: "昨天",
-        recent: "近 24 小时",
-        week: "近 7 天",
-        month: "近 30 天",
-        custom: "自定义日期",
-      },
-      (r) => periods(r.addedAt),
-      true,
-    ),
-  );
-  const filters = [...mainFilters, ...extraFilters];
+  const added = timeFilter("added", "添加时间", time);
+  const modified = timeFilter("modified", "修改时间", time);
+  const filters = [...mainFilters, ...extraFilters, added, modified];
   const tabs = new Map(Object.keys(groups).map((key) => [key, 0]));
   const increment = (map, key) => {
     if (map.has(key)) map.set(key, map.get(key) + 1);
   };
   const matches = rows.filter((r) => {
     if (ignoreUnowned && r.owned === false) return false;
+    if (appId && !r.id.includes(appId)) return false;
+    if (matchesOriginal && !matchesOriginal(r.original)) return false;
+    if (matchesName && !matchesName(r.choice?.name)) return false;
     if (
-      keyword &&
-      !searchKeys([
+      matchesKeyword &&
+      ![
         r.id,
         r.original,
         r.choice?.name,
         ...(r.organization?.aliases ?? []),
         ...r.candidates.flatMap((c) => [c.name, ...(c.aliases ?? [])]),
-      ]).includes(keyword)
+      ].some(matchesKeyword)
     )
       return false;
 
@@ -374,8 +414,14 @@ export function listGames({ rows, libs }, group, time) {
     items.map((filter) => filter.render(matches.length)).join("");
   $("#mainFilters").innerHTML = render(mainFilters);
   $("#extraFilterFields").innerHTML = render(extraFilters);
+  $("#addedPicker").innerHTML = added.render(matches.length);
+  $("#modifiedPicker").innerHTML = modified.render(matches.length);
+  const searches = [matchesOriginal, appId, matchesName].filter(Boolean).length;
+  $("#clearAdvanced").disabled = !searches;
   const active =
-    extraFilters.filter((filter) => filter.selected.size).length +
+    searches +
+    [...extraFilters, added, modified].filter((filter) => filter.selected.size)
+      .length +
     Number(ignoreUnowned);
   const more = $("#moreFilters");
   more.querySelector("small").hidden = !active;

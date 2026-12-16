@@ -46,6 +46,22 @@ export const validId = (id) =>
   Number(id) <= 4294967295;
 export const hasHan = (text) => /[\u4e00-\u9fff]/.test(text);
 export const now = () => new Date().toISOString();
+export function equal(a, b) {
+  if (a === b) return true;
+  if (
+    !a ||
+    !b ||
+    typeof a !== "object" ||
+    typeof b !== "object" ||
+    Array.isArray(a) !== Array.isArray(b)
+  )
+    return false;
+  const keys = Object.keys(a);
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((k) => Object.hasOwn(b, k) && equal(a[k], b[k]))
+  );
+}
 export const heyboxLibrary = {
   id: "heybox",
   platform: "heybox",
@@ -161,24 +177,26 @@ export function aiPrompt(value) {
   check(prompt.length <= 4000, "提示词最多 4000 字");
   return prompt;
 }
-export function aiConfig(input, previous) {
-  if (input.clearKey) {
-    check(!input.enabled, "清除密钥时需停用 AI 译名");
-    return null;
-  }
+export function aiAccess(input, previous) {
   const endpoint = aiEndpoint(input.endpoint);
-  const model = input.model?.trim();
-  check(model && model.length <= 200, "请填写模型名称");
   const key =
     input.key?.trim() || (previous?.endpoint === endpoint && previous.key);
   check(
     typeof key === "string" && /^[!-~]+$/.test(key),
     "请为当前接口填写 API Key",
   );
+  return { endpoint, key };
+}
+export function aiConfig(input, previous) {
+  if (input.clearKey) {
+    check(!input.enabled, "清除密钥时需停用 AI 译名");
+    return null;
+  }
+  const model = input.model?.trim();
+  check(model && model.length <= 200, "请填写模型名称");
   return {
-    endpoint,
+    ...aiAccess(input, previous),
     model,
-    key,
     prompt: aiPrompt(input.prompt ?? previous?.prompt),
   };
 }
@@ -444,6 +462,7 @@ export function resolve(
   original = "",
   libraries = ordered(state.libs, state.settings?.libraryOrder),
   pending,
+  time = Date.now(),
 ) {
   const { prefs, rules } = state;
   const rule = rules[id];
@@ -460,7 +479,7 @@ export function resolve(
       : l.entries[id];
     if (l.id === "manual") manualName = entry?.name;
     if (online(l)) {
-      checked ||= entry?.until > Date.now();
+      checked ||= entry?.until > time;
       if (entry?.error)
         error += (error ? " / " : "") + l.name + " · " + entry.error;
     }

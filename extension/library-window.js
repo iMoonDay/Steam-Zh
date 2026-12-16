@@ -15,6 +15,16 @@
     });
     return;
   }
+  // The desktop can render before the first full catalog scan.
+  document.addEventListener("steam-zh:read-branch", ({ detail: id }) => {
+    const app = window.appStore?.m_mapApps?.get(id);
+    if (!app?.active_beta || !app.display_name) return;
+    document.dispatchEvent(
+      new CustomEvent("steam-zh:branch", {
+        detail: JSON.stringify([app.display_name, app.active_beta]),
+      }),
+    );
+  });
   let lastCatalog = "";
   function collectionMembership() {
     const store = window.collectionStore;

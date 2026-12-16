@@ -1,6 +1,6 @@
 import { read, state, write } from "./db.js";
 import { queueAppTypes, cancelAppTypes } from "./app-types.js";
-import { queryProvider } from "./providers.js";
+import { fetchAiModels, queryProvider } from "./providers.js";
 import { readSnapshot } from "./mirrors.js";
 import {
   credential,
@@ -11,6 +11,7 @@ import {
   putFile,
 } from "./repository.js";
 import {
+  aiAccess,
   check,
   remoteLibrary,
   ordered,
@@ -60,8 +61,17 @@ export function sourceStatus(key) {
   return sourcePause(key)?.message ?? "";
 }
 export function resetSource(key) {
-  return write(() => ({ jobs: { ["blocked:" + key]: null } }));
+  return write(() => ({ jobs: { ["blocked:" + key]: null } }), { action: "解除来源暂停" });
 }
+export async function listAiModels({ id, endpoint, key }) {
+  check(!state.prefs.offline, "离线模式下无法获取模型");
+  if (id) check(state.libs[id]?.platform === "ai", "AI 来源不存在");
+  const access = aiAccess({ endpoint, key }, id && state.credentials[id]);
+  const { signal } = onlineChannel;
+  await checkAccess({ platform: "ai", endpoint: access.endpoint });
+  return fetchAiModels(access, signal);
+}
+
 export async function testProvider(key) {
   const lib = state.libs[key];
   check(online(lib) && lib.enabled && !state.prefs.offline, "当前无法测试");
@@ -224,12 +234,12 @@ export async function applyPull(id, key) {
         },
       },
     };
-  });
+  }, { action: "应用同步预览" });
   previews.delete(id);
   notify();
   return Object.keys(preview.snapshot.entries).length;
 }
-export function sync(id) {
+export function sync(id, automatic = false) {
   const lib = state.libs[id];
   check(lib?.enabled && remoteLibrary(lib), "译名库不可同步");
   check(!pushing.has(id), "正在推送译名，请在推送完成后同步。");
@@ -259,7 +269,7 @@ export function sync(id) {
             ...initialPushVersion(lib, result),
           };
       return { libs: { [id]: next } };
-    });
+    }, { action: automatic ? "自动同步译名库" : "同步译名库", automatic });
     if (error) throw new Error(error);
     notify();
     return Object.keys(result.entries).length;
@@ -305,7 +315,7 @@ export async function runAutoPush() {
       continue;
     try {
       if (!lib.autoPushSha) {
-        await sync(id);
+        await sync(id, true);
         lib = state.libs[id];
         if (!lib?.autoPushSha) continue;
       }
@@ -315,7 +325,7 @@ export async function runAutoPush() {
       await write((s) => {
         if (!lib || s.prefs.offline || s.libs[id] !== lib) return {};
         return { libs: { [id]: { ...lib, autoPushError: error.message } } };
-      });
+      }, { action: "自动推送失败", automatic: true });
       notify();
     }
   }
@@ -332,14 +342,14 @@ export async function schedule(startup = false) {
   if (period) {
     const last = due || !settings.lastRun ? Date.now() : settings.lastRun;
     if (last !== settings.lastRun)
-      await write(() => ({ settings: { lastRun: last } }));
+      await write(() => ({ settings: { lastRun: last } }), { action: "更新同步时间", automatic: true });
     await chrome.alarms.create("sync", { when: last + period * 60000 });
   }
   if ((startup && prefs.schedule === "startup") || due) {
     if (state.prefs.offline) return;
     const jobs = Object.values(libs)
       .filter((l) => l.enabled && remoteLibrary(l))
-      .map((l) => sync(l.id));
+      .map((l) => sync(l.id, true));
     for (const r of await Promise.allSettled(jobs))
       if (r.status === "rejected") console.warn(r.reason);
   }
@@ -442,7 +452,7 @@ export async function push({ id, sha, revision, selected }, automatic = false) {
           },
         },
       };
-    });
+    }, { action: automatic ? "自动推送译名" : "推送译名", automatic });
     notify();
     return selected.length;
   } finally {
@@ -460,7 +470,7 @@ async function checkAccess(lib) {
       pause: true,
     });
 }
-async function fetchCandidate(id, lib, signal, preview) {
+async function fetchCandidate(id, lib, signal, preview, automatic) {
   const key = lib.id,
     store = storeFor(lib.platform),
     index = cacheKey(lib, id),
@@ -493,7 +503,7 @@ async function fetchCandidate(id, lib, signal, preview) {
         return {
           jobs: { ["blocked:" + key]: { until, message: error.message } },
         };
-      });
+      }, { action: "暂停查询来源", automatic: true });
     entry = { ...state[store][index], error: error.message, until };
   }
   if (preview) return entry;
@@ -520,7 +530,7 @@ async function fetchCandidate(id, lib, signal, preview) {
       patch.changes = { [id]: best ?? null };
     }
     return patch;
-  });
+  }, { action: automatic ? "后台查询译名" : "查询译名", automatic });
   return entry;
 }
 
@@ -586,7 +596,7 @@ export async function lookup(id, mode = "auto", report, preview) {
             const row = resolve(state, id, state.games[id]?.original);
             if (!eligible(row) || (mode === "fill" && row.choice)) return null;
           }
-          return fetchCandidate(id, lib, signal, preview);
+          return fetchCandidate(id, lib, signal, preview, mode === "auto" || !!report);
         }),
       );
       if (!entry) break;

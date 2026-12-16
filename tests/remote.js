@@ -63,6 +63,7 @@ export async function testRemote(ui, worker, api) {
   });
   await api("set", { key: "offline", value: false });
   await api("edit", { id: "220", action: "manual", name: "半条命 2" });
+  await api("edit", { id: "999", action: "manual", name: "未选译名" });
   const lib = {
     platform: "gitee",
     name: "码云测试",
@@ -76,6 +77,9 @@ export async function testRemote(ui, worker, api) {
   };
   const remote = await api("save", { lib });
   await api("sync", remote);
+  const pushable = async (id) =>
+    (await api("snapshot")).rows.find((r) => r.id === id).pushable;
+  assert.equal(await pushable("220"), false);
   await assert.rejects(api("preview", remote), /授权读写/);
   await assert.rejects(api("push", remote), /授权读写/);
   await assert.rejects(
@@ -86,6 +90,7 @@ export async function testRemote(ui, worker, api) {
     lib: { ...lib, ...remote, access: "auth_write", token: "" },
   });
   const before = await api("preview", remote);
+  assert.equal(await pushable("220"), true);
   const payload = {
     ...remote,
     sha: before.sha,
@@ -101,12 +106,25 @@ export async function testRemote(ui, worker, api) {
   assert.equal(await worker.evaluate(() => writes), 0);
   await worker.evaluate(() => (globalThis.rejectPut = false));
   await api("push", payload);
+  assert.equal(await pushable("220"), false);
+  assert.equal(await pushable("999"), true);
   assert.equal(
     (await api("preview", remote)).rows.some((r) => r.id === "220"),
     false,
   );
   await ui.reload();
   await ui.locator("#rows tr").first().waitFor();
+  await ui.locator("#moreFilters").click();
+  await pick(ui.locator("#special"), "pushable");
+  await ui.locator("#moreFilters").click();
+  await ui.locator("#keyword").fill("999");
+  assert.ok(await ui.locator('[data-row="999"]').isVisible());
+  await ui.locator("#keyword").fill("220");
+  assert.equal(await ui.locator('[data-row="220"]').count(), 0);
+  await ui.locator("#moreFilters").click();
+  await pick(ui.locator("#special"), "");
+  await ui.locator("#moreFilters").click();
+  await ui.locator("#keyword").fill("");
   await ui.locator("[data-tab=libs]").click();
   await ui.locator("[data-action=add]").click();
   await ui.locator("input[name=name]").fill("个人译名");
@@ -118,18 +136,32 @@ export async function testRemote(ui, worker, api) {
   await ui.locator("dialog .primary").click();
   const row = ui.locator("#libraries .line").filter({ hasText: "个人译名" });
   await row.locator("[data-action=preview]").click();
+  assert.equal(await pushable("220"), true);
   const submit = ui.locator("dialog .primary");
+  assert.equal(await submit.isDisabled(), true);
+  const all = ui.locator("dialog").getByRole("checkbox", { name: /^全选/ });
+  const boxes = ui.locator("dialog [name=change]");
+  const total = await boxes.count();
+  assert.ok(total >= 2);
+  await all.check();
+  assert.equal(await ui.locator("dialog [name=change]:checked").count(), total);
+  assert.equal(await submit.textContent(), `确认推送（${total}）`);
+  await all.uncheck();
+  assert.equal(await ui.locator("dialog [name=change]:checked").count(), 0);
   assert.equal(await submit.isDisabled(), true);
   await ui
     .getByLabel("选择 220", { exact: true })
     .filter({ visible: true })
     .last()
     .check();
+  assert.ok(await all.evaluate((box) => box.indeterminate));
+  assert.equal(await submit.textContent(), "确认推送（1）");
   await ui.screenshot({ path: "output/playwright/push.png" });
   await ui.setViewportSize({ width: 390, height: 844 });
   await ui.screenshot({ path: "output/playwright/push-mobile.png" });
   await submit.click();
   await ui.getByText("已推送 1 条译名").waitFor();
+  assert.equal(await pushable("220"), false);
   const result = await worker.evaluate(() => ({ repos, writes }));
   assert.equal(result.writes, 2);
   for (const file of Object.values(result.repos)) {

@@ -46,7 +46,8 @@ export function tooltips(tip) {
     if (e.pointerType === "touch" || e.buttons) return;
     if (e.target === tip) return clearTimeout(timer);
     const next = e.target.closest("[data-tip]");
-    if (!next?.dataset.tip || next.matches('[aria-expanded="true"]')) return;
+    if (!next?.dataset.tip) return;
+    if (next.matches('[aria-expanded="true"]')) return hide();
     if (next === anchor && tip.matches(":popover-open"))
       return clearTimeout(timer);
     hide();

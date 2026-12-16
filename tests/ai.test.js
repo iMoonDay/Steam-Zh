@@ -5,7 +5,12 @@ import {
   aiEndpoint,
   providerPermission,
 } from "../extension/model.js";
-import { aiName, queryProvider } from "../extension/providers.js";
+import {
+  aiName,
+  fetchAiModels,
+  queryProvider,
+} from "../extension/providers.js";
+import { aiPresets } from "../extension/ai-editor.js";
 
 const endpoint = "https://example.test/v1/chat/completions";
 const saved = { endpoint, model: "model-1", key: "mock-key" };
@@ -34,6 +39,50 @@ test("AI endpoint normalization, permission scope and credential binding", () =>
   );
   assert.equal(aiConfig({ clearKey: true }, saved), null);
 });
+test("AI presets list models under the same API prefix without sending game data", async (t) => {
+  const signal = new AbortController().signal;
+  let target;
+  t.mock.method(globalThis, "fetch", async (url, opts) => {
+    assert.equal(url, target + "/models");
+    assert.equal(opts.method, "GET");
+    assert.equal(opts.body, undefined);
+    assert.equal(opts.credentials, "omit");
+    assert.equal(opts.redirect, "error");
+    if (target === "https://api.anthropic.com/v1")
+      assert.equal(opts.headers["x-api-key"], saved.key);
+    else assert.equal(opts.headers.Authorization, "Bearer " + saved.key);
+    return Response.json({
+      data: [
+        { id: "z" },
+        { id: "a/b" },
+        { id: "z" },
+        {},
+        { id: "" },
+        { id: 4 },
+      ],
+    });
+  });
+  for (target of Object.values(aiPresets).flatMap(Object.values)) {
+    const endpoint = aiEndpoint(target);
+    assert.deepEqual(
+      await fetchAiModels({ endpoint, key: saved.key }, signal),
+      ["a/b", "z"],
+    );
+  }
+});
+
+test("AI model discovery reports invalid and empty responses", async (t) => {
+  const signal = new AbortController().signal;
+  let response;
+  t.mock.method(globalThis, "fetch", async () => response);
+  response = Response.json({});
+  await assert.rejects(fetchAiModels(saved, signal), /模型列表/);
+  response = Response.json({ data: [] });
+  await assert.rejects(fetchAiModels(saved, signal), /模型 ID/);
+  response = new Response(null, { status: 401 });
+  await assert.rejects(fetchAiModels(saved, signal), /401/);
+});
+
 test("AI rejects wrong IDs, malformed output and non-Chinese labels", () => {
   assert.equal(
     aiName(answer('{"appid":220,"name":"半条命2"}'), "220"),

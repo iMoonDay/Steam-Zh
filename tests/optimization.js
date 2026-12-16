@@ -63,6 +63,23 @@ try {
   assert.equal(failed.length, 4);
   assert.equal(job.done, 4);
   assert.equal(job.failed, 4);
+  const { rows: failedLogs } = await api("queryLogs", {
+    appId: failed[0],
+    origin: "后台自动操作",
+  });
+  assert.ok(
+    failedLogs.some(
+      (r) =>
+        r.category === "在线服务" &&
+        r.fields.some((f) => f.after.includes("429")),
+    ),
+  );
+  assert.ok(
+    failedLogs.some(
+      (r) =>
+        r.object === "查询结果" && r.fields.some((f) => f.after === "失败"),
+    ),
+  );
   assert.equal(rows.filter((r) => r.status === "pending").length, 16);
   await worker.evaluate(() => {
     globalThis.available = true;

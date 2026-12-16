@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Steam 汉化小助手</title>
     <link rel="stylesheet" href="options.css" />
+    <link rel="stylesheet" href="log-view.css" />
     <script type="module" src="options.js"></script>
   </head>
   <body>
@@ -18,6 +19,9 @@
         </button>
         <button data-tab="libs" data-tip="译名库" aria-label="译名库">
           <i data-icon="library-big"></i><span>译名库</span>
+        </button>
+        <button data-tab="logs" data-tip="操作日志" aria-label="操作日志">
+          <i data-icon="history"></i><span>操作日志</span>
         </button>
         <button data-tab="prefs" data-tip="设置" aria-label="设置">
           <i data-icon="settings-2"></i><span>设置</span>
@@ -63,7 +67,9 @@
           <div id="stats"></div>
           <div id="job" hidden aria-live="polite"></div>
           <div class="filters">
-            <label class="search"
+            <label
+              class="search"
+              data-tip="可单独搜索符号。用双引号保留空格和符号，例如 “Half-Life”"
               ><i data-icon="search"></i
               ><input
                 id="keyword"
@@ -91,17 +97,40 @@
                 aria-label="更多筛选"
               >
                 <div id="extraFilterFields"></div>
-                <div id="addedDates" hidden>
-                  <label>开始日期<input id="addedFrom" type="date" /></label>
-                  <label>结束日期<input id="addedTo" type="date" /></label>
-                  <small class="bad" role="alert" id="dateError" hidden
-                    >开始日期不能晚于结束日期</small
-                  >
+                <div class="time-filter">
+                  <label for="addedPeriod">添加时间</label>
+                  <div id="addedPicker"></div>
+                  <div id="addedDates" class="date-range" role="group" aria-label="添加日期范围" hidden>
+                    <label>从<input id="addedFrom" type="date" aria-label="添加开始日期" /></label>
+                    <label>至<input id="addedTo" type="date" aria-label="添加结束日期" /></label>
+                    <small class="bad" role="alert" id="dateError" hidden>开始日期不能晚于结束日期</small>
+                  </div>
+                </div>
+                <div class="time-filter">
+                  <label for="modifiedPeriod">修改时间</label>
+                  <div id="modifiedPicker"></div>
+                  <div id="modifiedDates" class="date-range" role="group" aria-label="修改日期范围" hidden>
+                    <label>从<input id="modifiedFrom" type="date" aria-label="修改开始日期" /></label>
+                    <label>至<input id="modifiedTo" type="date" aria-label="修改结束日期" /></label>
+                    <small class="bad" role="alert" id="modifiedDateError" hidden>开始日期不能晚于结束日期</small>
+                  </div>
                 </div>
                 <label class="ownership-toggle">
                   忽略未拥有
                   <input type="checkbox" role="switch" id="ignoreUnowned" />
                 </label>
+                <div id="advancedSearch" role="group" aria-labelledby="advancedTitle">
+                  <div class="advanced-heading">
+                    <strong id="advancedTitle"><i data-icon="search"></i>高级搜索</strong>
+                    <button type="button" id="clearAdvanced" aria-label="清空高级搜索">清空</button>
+                  </div>
+                  <label for="searchOriginal" data-tip="可单独搜索符号。用双引号保留空格和符号，例如 “Half-Life”">游戏原名</label>
+                  <input id="searchOriginal" type="search" placeholder="原名或拼音" />
+                  <label for="searchAppId">AppID</label>
+                  <input id="searchAppId" type="search" inputmode="numeric" placeholder="完整或部分 AppID" />
+                  <label for="searchName" data-tip="可单独搜索符号。用双引号保留空格和符号，例如 “半条命 2”">中文译名</label>
+                  <input id="searchName" type="search" placeholder="当前译名或拼音" />
+                </div>
               </div>
             </div>
           </div>
@@ -124,6 +153,7 @@
                     <button data-sort="original">游戏原名</button>
                     <button data-sort="id">AppID</button>
                     <button data-sort="addedAt">添加时间</button>
+                    <button data-sort="modifiedAt">修改时间</button>
                   </div>
                 </th>
                 <th><button data-sort="name">中文译名</button></th>
@@ -155,6 +185,7 @@
         </div>
         <div id="libraries"></div>
       </section>
+      <section id="logs" hidden></section>
       <section id="prefs" hidden>
         <div class="heading"><h1>设置</h1></div>
         <div id="settings"></div>
@@ -174,7 +205,19 @@
       role="listbox"
       aria-label="选择译名来源"
     ></div>
-    <div id="pickerOptions" popover="auto" role="listbox"></div>
+    <div id="pickerOptions" popover="auto" role="group">
+      <label class="search" hidden>
+        <i data-icon="search"></i>
+        <input
+          type="search"
+          placeholder="搜索选项"
+          aria-label="搜索选项"
+          aria-controls="pickerItems"
+        />
+      </label>
+      <div id="pickerItems" role="listbox"></div>
+      <p role="status" hidden>未找到匹配的选项</p>
+    </div>
     <dialog><form id="form"></form></dialog>
     <div id="tooltip" role="tooltip" popover="manual"></div>
     <div role="status" id="notice" hidden></div>

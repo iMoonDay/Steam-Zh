@@ -49,6 +49,7 @@ try {
         });
       }
       const key = u.hostname.split(".")[0];
+      if (u.pathname === "/game/572") return Response.json({ result: [] });
       if (u.pathname === "/game/571")
         return key === "one"
           ? new Response(null, { status: 500 })
@@ -193,11 +194,17 @@ try {
   assert.equal((await api("batch", { action: "refresh", ids: ["570"] })).ok, 1);
   await api("set", { key: "offline", value: true });
   await api("query", {
-    items: [{ id: "571", original: "Tooltip test" }],
+    items: [
+      { id: "571", original: "Tooltip test" },
+      { id: "572", original: "Empty result" },
+      { id: "573", original: "Pending" },
+      { id: "574", original: "Keep original" },
+    ],
     page: "library",
   });
+  await api("selectSource", { id: "574", library: "original" });
   await api("set", { key: "offline", value: false });
-  await api("batch", { action: "refresh", ids: ["571"] });
+  await api("batch", { action: "refresh", ids: ["571", "572"] });
   await api("set", { key: "offline", value: true });
   await ui.reload();
   await ui.locator('#rows tr:has([data-row="571"]) .tag.error').hover();
@@ -212,13 +219,30 @@ try {
   assert.match(details, /本地修改 · 未收录/);
   assert.match(details, /自选小黑盒 · 已停用/);
   assert.doesNotMatch(details, /fake-/);
+  await ui.locator('#rows tr:has([data-row="572"]) .tag.missing').hover();
+  const emptyTip = ui.getByRole("tooltip").filter({ hasText: "one · 无结果" });
+  assert.match(await emptyTip.textContent(), /two · 无结果/);
+  assert.match(await emptyTip.textContent(), /本地修改 · 未收录/);
+  const visibleIds = () =>
+    ui
+      .locator("#rows [data-row]")
+      .evaluateAll((rows) => rows.map((r) => r.dataset.row));
+  await pick(ui.locator("#source"), "auto");
+  assert.deepEqual(await visibleIds(), ["570", "571", "572", "573"]);
+  await pick(ui.locator("#status"), "untranslated");
+  assert.deepEqual(await visibleIds(), ["571", "572", "573"]);
+  assert.equal(await ui.locator("#status small").innerText(), "3");
+  await pick(ui.locator("#status"), "missing");
+  assert.deepEqual(await visibleIds(), ["572"]);
+  await pick(ui.locator("#status"), "");
+  await pick(ui.locator("#source"), "");
   await api("edit", { id: "571", action: "manual", name: "手动译名" });
   await api("edit", { id: "571", action: "lock" });
   const locked = ui.locator('#rows tr:has([data-row="571"]) .tag.locked');
   await locked.hover();
   assert.equal(await locked.getAttribute("data-tip"), null);
   assert.equal(await ui.getByRole("tooltip").isVisible(), false);
-  await api("deleteGames", { ids: ["571"] });
+  await api("deleteGames", { ids: ["571", "572", "573", "574"] });
   const row = async () =>
     (await api("snapshot")).rows.find((r) => r.id === "570");
   assert.deepEqual(
@@ -230,6 +254,10 @@ try {
   const cell = ui.locator('#rows tr:has([data-row="570"]) td:nth-child(3)');
   const panel = ui.locator("#sourceOptions");
   const options = panel.getByRole("option");
+  const autoMark = picker.locator(".auto-source");
+  await autoMark.waitFor();
+  assert.equal(await picker.getAttribute("data-tip"), "one · 自动选择");
+  assert.doesNotMatch(await picker.innerText(), /自动选择/);
   await testTooltip(ui, picker);
   await picker.click();
   await panel.waitFor();
@@ -238,6 +266,7 @@ try {
   assert.equal(await panel.locator("[data-source-toggle]").count(), 0);
   await panel.locator(`[data-library="${duplicate.id}"]`).click();
   await picker.filter({ hasText: "重复来源" }).waitFor();
+  assert.equal(await autoMark.count(), 0);
   assert.equal((await row()).choice.library, duplicate.id);
   await picker.click();
   await panel.locator(`[data-library="${two.id}"] small`).click();
@@ -286,6 +315,7 @@ try {
   await ui.keyboard.press("Enter");
   await cell.filter({ hasText: "第一来源" }).waitFor();
   assert.equal((await row()).mode, "auto");
+  assert.ok(await autoMark.isVisible());
   await ui.locator('[data-id="570"][data-action=edit]').click();
   assert.equal(await ui.locator("dialog .candidate").count(), 0);
   await ui.locator("dialog .cancel").click();

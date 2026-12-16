@@ -1,0 +1,344 @@
+.wrap:has(#logs:not([hidden])) {
+  padding-bottom: 0;
+}
+#logs,
+#gameLogs {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding-bottom: var(--lg);
+  container-type: inline-size;
+}
+dialog:has(#gameLogs) {
+  width: min(1040px, 96%);
+}
+#gameLogs {
+  height: min(78dvh, 880px);
+  padding: 0;
+}
+#gameLogs .heading {
+  margin-top: 0;
+}
+#gameLogs h2 {
+  flex: 1;
+  min-width: 120px;
+  overflow-wrap: anywhere;
+}
+#gameLogs h2 small {
+  font-weight: 400;
+}
+.log-controls {
+  overflow: auto;
+  flex: none;
+  max-height: 55%;
+}
+.log-controls .heading {
+  margin-bottom: var(--lg);
+}
+.log-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.log-filters .search {
+  display: flex;
+  flex: 1 1 245px;
+  margin: 0;
+  gap: 8px;
+}
+.log-filters .picker {
+  min-width: 0;
+  gap: 8px;
+}
+.log-filters .picker[value]:not([value=""]) {
+  color: var(--accent);
+  background: var(--selected);
+  border-color: transparent;
+}
+.log-dates {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  gap: 6px;
+}
+.log-dates input[type="date"] {
+  padding: 6px;
+  color: var(--text);
+  min-width: 0;
+}
+.log-status {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 36px;
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.log-saved {
+  color: var(--accent);
+}
+.log-export-dialog .export-scope {
+  color: var(--muted);
+  font-size: 13px;
+  margin-block: 10px 16px;
+}
+.log-export-dialog .export-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 12px;
+}
+.log-export-dialog .export-dates label {
+  margin-top: 0;
+}
+.log-export-dialog [role="status"] {
+  font-size: 13px;
+  min-height: 1.6em;
+  overflow-wrap: anywhere;
+}
+.log-export-dialog .picker {
+  width: 100%;
+}
+.log-list {
+  overflow: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
+  scrollbar-gutter: stable;
+}
+.log-rows article {
+  overflow-wrap: anywhere;
+  --edge: var(--border);
+}
+.log-rows .expanded {
+  --edge: #a6d5c5;
+}
+.log-head {
+  padding: 0 2px 8px;
+}
+.expanded .log-head {
+  padding-bottom: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.log-summary {
+  width: 100%;
+  padding: 12px 16px;
+  height: 54px;
+  border-color: var(--edge);
+  border-radius: var(--popup-radius);
+  white-space: nowrap;
+  gap: 12px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.log-summary:focus-visible {
+  outline-offset: -2px;
+}
+.log-summary > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--muted);
+  transition: transform var(--ease);
+}
+.expanded .log-summary {
+  background: var(--hover);
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 54px;
+  border-radius: var(--popup-radius) var(--popup-radius) 0 0;
+  color: var(--accent);
+}
+.expanded .log-summary svg {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+.log-summary strong,
+.log-subject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 40%;
+}
+.log-summary strong {
+  flex: 0 1 auto;
+}
+.log-subject {
+  flex: 1;
+}
+.expanded .log-summary strong,
+.expanded .log-subject {
+  white-space: normal;
+  max-width: 100%;
+}
+.expanded .log-subject {
+  flex: 1 1 165px;
+}
+.log-summary span,
+.log-summary time {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+}
+.log-summary time {
+  font-variant-numeric: tabular-nums;
+}
+.log-summary .log-origin {
+  margin-left: auto;
+}
+.log-summary .log-count,
+.log-target em {
+  border-radius: 6px;
+  padding: 2px 8px;
+  background: var(--selected);
+  color: var(--accent);
+  font-size: 12px;
+  font-style: normal;
+}
+.log-object,
+.log-loading {
+  margin: 0 2px;
+  padding: 14px 18px;
+  border-inline: 1px solid var(--edge);
+  background: var(--surface);
+}
+.log-object + .log-object {
+  border-top: 1px solid var(--line);
+}
+.expanded > :last-child:not(.log-head) {
+  border-bottom: 1px solid var(--edge);
+  border-radius: 0 0 var(--popup-radius) var(--popup-radius);
+}
+.expanded + article .log-head {
+  padding-top: 8px;
+}
+.log-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.log-target span,
+.log-loading {
+  color: var(--muted);
+}
+.log-changes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px;
+}
+.log-change {
+  min-width: 0;
+  background: var(--canvas);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.log-change small {
+  color: var(--muted);
+  margin-right: 8px;
+}
+.log-before,
+.log-after {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+.log-before span,
+.log-after span {
+  font-size: 12px;
+  flex: none;
+}
+.log-before {
+  color: #964338;
+}
+.log-after {
+  color: var(--accent);
+}
+@container (max-width: 900px) {
+  .log-filters .search {
+    flex-basis: 100%;
+  }
+  .log-filters .picker {
+    flex: 1 1 100px;
+  }
+  .log-summary {
+    padding: 10px;
+    gap: 8px;
+  }
+  article:not(.expanded) .log-summary .log-origin {
+    display: none;
+  }
+  .log-summary .log-count {
+    margin-left: auto;
+  }
+}
+@container (max-width: 660px) {
+  .log-dates {
+    flex: 1 1 100%;
+  }
+  .log-dates input {
+    flex: 1;
+    width: 100px;
+  }
+  .log-filters .picker {
+    flex: 1 1 26%;
+  }
+  .log-object {
+    padding: 12px;
+  }
+  article:not(.expanded) .log-summary time {
+    display: none;
+  }
+  .expanded .log-summary .log-origin {
+    margin-left: 0;
+  }
+  .log-changes {
+    grid-template-columns: 1fr;
+  }
+}
+@container (max-width: 490px) {
+  #logs h1 {
+    flex-basis: 100%;
+  }
+  #gameLogs h2 {
+    flex-basis: 100%;
+  }
+  .log-controls .heading {
+    margin: 10px 0;
+  }
+  .log-filters .picker {
+    padding: 6px;
+    gap: 2px;
+    font-size: 12px;
+  }
+  .log-filters {
+    gap: 5px;
+  }
+  .log-refresh,
+  .log-export,
+  .log-reset {
+    padding: 6px;
+  }
+  .log-refresh svg,
+  .log-export svg,
+  .log-reset svg {
+    display: none;
+  }
+  .log-summary strong {
+    max-width: 53%;
+  }
+  .log-summary {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .log-summary .log-count {
+    padding: 2px 5px;
+  }
+}

@@ -19,7 +19,7 @@ export async function testSpecialFilters(ui, api) {
     975002: "portal2",
     975003: "传送门",
     975005: "旧译名",
-    975007: "仅译名",
+    975007: "仅译名 DLC",
   }))
     await api("edit", { id, action: "manual", name });
   await api("edit", { id: "975005", action: "lock" });
@@ -34,6 +34,14 @@ export async function testSpecialFilters(ui, api) {
   });
   await api("selectSource", { id: "975006", library: lib.id });
   await api("remove", { lib });
+  await api("save", {
+    lib: {
+      name: "对照来源",
+      platform: "local",
+      enabled: true,
+      names: { 975001: "Portal", 975002: "传送门 2" },
+    },
+  });
   await ui.reload();
   await ui.locator("#status").waitFor();
   assert.equal(await ui.locator("#source").isVisible(), true);
@@ -72,10 +80,13 @@ export async function testSpecialFilters(ui, api) {
     same: [1, 3],
     format: [2],
     noHan: [1, 2],
+    hasEnglish: [1, 2, 7],
     noOriginal: [7],
+    multipleNames: [2],
     manual: [5],
     orphan: [5],
     unavailable: [6],
+    pushable: [],
   };
   for (const [key, expected] of Object.entries(cases)) {
     await pick(field, key);

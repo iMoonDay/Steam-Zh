@@ -21,6 +21,9 @@ export function selectionActions(state) {
   ];
 }
 
+// A background log alone does not change the available menu actions.
+const menuState = ({ modifiedAt, ...row }) => JSON.stringify(row);
+
 export function gameMenu(rows, menu, selected, getState, execute) {
   let row, anchor, x, y, batch, selection, viewport;
   const list = rows.closest(".scroll");
@@ -37,9 +40,16 @@ export function gameMenu(rows, menu, selected, getState, execute) {
   sub.id = "gameSubmenu";
   sub.setAttribute("role", "menu");
   sub.hidden = true;
-  let trigger, hideTimer;
+  let trigger, formatTrigger, hideTimer;
+  function collapseFormats() {
+    if (!formatTrigger) return;
+    formatTrigger.setAttribute("aria-expanded", "false");
+    formatTrigger.nextElementSibling.hidden = true;
+    formatTrigger = null;
+  }
   function collapse() {
     clearTimeout(hideTimer);
+    collapseFormats();
     trigger?.setAttribute("aria-expanded", "false");
     trigger = null;
     sub.hidden = true;
@@ -90,6 +100,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
       ) +
       item("organize", "list-filter", "别名与排序") +
       item("history", "book-open", "修改历史") +
+      item("logs", "history", "查看日志") +
       (getState().gameLinks.some((group) => group.links.length)
         ? item("links", "globe", "相关链接")
         : "") +
@@ -108,17 +119,29 @@ export function gameMenu(rows, menu, selected, getState, execute) {
       group[6]
     );
   }
+  function linkItem([label, url, formats], index) {
+    const id = "linkFormats-" + index;
+    const parent = formats
+      ? `aria-haspopup="menu" aria-expanded="false" aria-controls="${id}"`
+      : "";
+    const arrow = formats
+      ? `<span class="link-arrow">${icon("chevron-right")}</span>`
+      : "";
+    const button = `<button type="button" role="menuitem" tabindex="-1" data-command="openLink" data-url="${esc(url)}" data-tip="${esc(url)}" ${parent}>${esc(label)}${arrow}</button>`;
+    if (!formats) return button;
+    return (
+      button +
+      `<div class="link-options" role="menu" id="${id}" aria-label="${esc(label)}" hidden>${formats.map(linkItem).join("")}</div>`
+    );
+  }
   function submenuItems(page) {
     if (page === "links")
       return gameLinks(row, getState().gameLinks)
         .map(
-          ([group, symbol, links]) =>
+          ([group, symbol, links], groupIndex) =>
             `<small>${icon(symbol)}${esc(group)}</small>` +
             links
-              .map(
-                ([label, url]) =>
-                  `<button type="button" role="menuitem" tabindex="-1" data-command="openLink" data-url="${esc(url)}" data-tip="${esc(url)}">${esc(label)}</button>`,
-              )
+              .map((link, i) => linkItem(link, groupIndex + "-" + i))
               .join(""),
         )
         .join("");
@@ -155,8 +178,31 @@ export function gameMenu(rows, menu, selected, getState, execute) {
       })
       .join("");
   }
+  function expandFormats(button, focus) {
+    const options = button.nextElementSibling;
+    if (formatTrigger !== button) {
+      collapseFormats();
+      formatTrigger = button;
+      button.setAttribute("aria-expanded", "true");
+      options.hidden = false;
+      options.scrollTop = 0;
+      const arrow = button.querySelector(".link-arrow").getBoundingClientRect();
+      const left = arrow.right + options.offsetWidth > innerWidth - 8;
+      button.classList.toggle("opens-left", left);
+      options.style.left =
+        (left ? arrow.left - options.offsetWidth : arrow.right) + "px";
+      options.style.top =
+        Math.max(
+          8,
+          Math.min(arrow.top - 5, innerHeight - options.offsetHeight - 8),
+        ) + "px";
+    }
+    if (focus) options.querySelector("button").focus();
+  }
   function expand(button, focus = false) {
     clearTimeout(hideTimer);
+    if (sub.contains(button)) return expandFormats(button, focus);
+    collapseFormats();
     if (button !== trigger) {
       collapse();
       trigger = button;
@@ -220,24 +266,30 @@ export function gameMenu(rows, menu, selected, getState, execute) {
   function targetsSubmenu(button, target) {
     return (
       button?.matches("[aria-haspopup]:enabled") &&
-      (button.dataset.command !== "fill" || target.closest(".fill-arrow"))
+      (!button.matches('[data-command="fill"], [data-command="openLink"]') ||
+        target.closest(".fill-arrow, .link-arrow"))
     );
   }
   menu.addEventListener("pointerover", (e) => {
     if (e.pointerType === "touch") return;
     clearTimeout(hideTimer);
-    if (sub.contains(e.target)) return;
+    if (e.target.closest(".link-options")) return;
     const button = e.target.closest("button");
     if (targetsSubmenu(button, e.target)) expand(button);
-    else if (trigger) hideTimer = setTimeout(collapse, 200);
+    else if (sub.contains(e.target)) {
+      if (button === formatTrigger) collapseFormats();
+      else if (formatTrigger) hideTimer = setTimeout(collapseFormats, 200);
+    } else if (trigger) hideTimer = setTimeout(collapse, 200);
   });
   menu.addEventListener("pointerleave", () => {
+    clearTimeout(hideTimer);
     if (trigger && !sub.contains(document.activeElement))
       hideTimer = setTimeout(collapse, 200);
   });
   menu.addEventListener("scroll", () => {
     if (trigger) collapse();
   });
+  sub.addEventListener("scroll", collapseFormats);
   menu.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
@@ -248,12 +300,15 @@ export function gameMenu(rows, menu, selected, getState, execute) {
     execute(key === "autoFill" ? "fill" : key, id, b);
   });
   menu.addEventListener("keydown", (e) => {
-    const level = sub.contains(e.target) ? sub : menu;
+    const level = e.target.closest('[role="menu"]');
     const buttons = [...level.querySelectorAll(":scope > button:enabled")];
     const index = buttons.indexOf(document.activeElement);
     if (e.key === "Escape" || e.key === "Tab") {
       close();
       anchor.focus({ preventScroll: true });
+    } else if (e.key === "ArrowLeft" && formatTrigger) {
+      formatTrigger.focus();
+      collapseFormats();
     } else if (e.key === "ArrowLeft" && trigger) {
       trigger.focus({ preventScroll: true });
       collapse();
@@ -261,6 +316,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
       expand(e.target, true);
     else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
       if (level === menu) collapse();
+      else if (level === sub) collapseFormats();
       const next =
         e.key === "Home"
           ? 0
@@ -287,7 +343,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
       !anchor ||
       selection.size !== selected.size ||
       [...selection].some((id) => !selected.has(id)) ||
-      JSON.stringify(current) !== JSON.stringify(row)
+      menuState(current) !== menuState(row)
     )
       close();
   };

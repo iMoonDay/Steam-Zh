@@ -15,17 +15,18 @@ import {
   validId,
 } from "./model.js";
 
-function editable(s, id) {
+function editable(s, id, allowOriginal = false) {
   check(validId(id) && hasRecord(s, id), "游戏记录已更新，请重新选择。");
   check(
-    !["locked", "original"].includes(s.rules[id]?.mode),
+    s.rules[id]?.mode !== "locked" &&
+      (allowOriginal || s.rules[id]?.mode !== "original"),
     "游戏已锁定或已选择游戏原名",
   );
 }
 
 // Resolve against the pending cache without changing the active translation.
-function previewRow(s, id, entries, patch) {
-  editable(s, id);
+function previewRow(s, id, entries, patch, allowOriginal = false) {
+  editable(s, id, allowOriginal);
   for (const { library, revision, entry } of entries) {
     const lib = s.libs[library];
     check(
@@ -38,13 +39,25 @@ function previewRow(s, id, entries, patch) {
   return resolve(s, id, s.games[id]?.original, undefined, patch);
 }
 
-export async function previewNames(id, report) {
-  editable(state, id);
+export async function previewNames(id, report, allowOriginal = false) {
+  editable(state, id, allowOriginal);
   check(canQuery(state), "暂无可用的在线译名库");
   const entries = [];
   await lookup(id, "refresh", report, entries);
-  const { candidates, error } = previewRow(state, id, entries, {});
+  const { candidates, error } = previewRow(
+    state,
+    id,
+    entries,
+    {},
+    allowOriginal,
+  );
   return { id, entries, candidates, error };
+}
+
+export function availableNames(id, allowOriginal = false) {
+  editable(state, id, allowOriginal);
+  const row = resolve(state, id, state.games[id]?.original);
+  return { id, entries: [], candidates: row.candidates, error: row.error };
 }
 
 export async function compareName(id, report) {
@@ -64,17 +77,18 @@ export async function compareName(id, report) {
       };
     } else if (row.choice?.library !== "manual") patch.changes = { [id]: null };
     return patch;
-  });
+  }, { action: "完整汉化", automatic: true });
   if (!best && error) throw new Error(error);
   return best;
 }
 
-export async function applyNames(items) {
+export async function applyNames(items, allowOriginal = false) {
   check(Array.isArray(items) && items.length, "请选择或填写译名");
   await write((s) => {
     const patch = { rules: {}, manual: {} };
     for (const { id, entries, library, name } of items) {
-      const row = previewRow(s, id, entries, patch);
+      editable(s, id, allowOriginal);
+      const row = previewRow(s, id, entries, patch, allowOriginal);
       const updated_at = now();
       if (library) {
         check(
@@ -96,6 +110,6 @@ export async function applyNames(items) {
       };
     }
     return patch;
-  }, "手动汉化");
+  }, { backupLabel: "手动汉化" });
   notify(items.map((item) => item.id));
 }

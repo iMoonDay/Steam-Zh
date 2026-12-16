@@ -14,6 +14,7 @@ import {
   sourceLabel,
 } from "./view.js";
 import { mirrorEditor } from "./mirror-editor.js";
+import { aiFields, bindAiEditor } from "./ai-editor.js";
 import {
   exportBackup,
   restoreBackup,
@@ -27,18 +28,13 @@ import { gameSelection } from "./game-selection.js";
 import { gameWindow } from "./game-window.js";
 import { sortGames, nextExpiry } from "./list-order.js";
 import { gameMenu, selectionActions } from "./game-menu.js";
+import { logView } from "./log-view.js";
 import { manualFill } from "./manual-fill.js";
 import { editLinks } from "./link-editor.js";
 import { unifySeries, editGlossary } from "./glossary-editor.js";
 import { editTemplate, editReplacements } from "./name-editor.js";
 import { sourcePicker, fieldPickers } from "./source-picker.js";
-import {
-  providers,
-  online,
-  canQuery,
-  providerPermission,
-  defaultAiPrompt,
-} from "./model.js";
+import { providers, online, canQuery, providerPermission } from "./model.js";
 
 tooltips($("#tooltip"));
 const selected = new Set();
@@ -128,9 +124,10 @@ function renderGames() {
   const time = Date.now();
   visible = sortGames(listGames(state, group, time), order, statusNames);
   clearTimeout(expiryTimer);
-  const period = $("#addedPeriod").value;
-  const expiry = nextExpiry(state.rows, time, period);
-  if (selected.size && (group === "recent" || period)) {
+  const added = $("#addedPeriod").value;
+  const modified = $("#modifiedPeriod").value;
+  const expiry = nextExpiry(state.rows, time, added, modified);
+  if (selected.size && (group === "recent" || added || modified)) {
     const remaining = new Set(visible.map((row) => row.id));
     for (const id of selected) if (!remaining.has(id)) selected.delete(id);
   }
@@ -248,6 +245,7 @@ function renderJob(job) {
   dismiss.dataset.tip = active ? "结束任务" : "关闭";
   dismiss.setAttribute("aria-label", dismiss.dataset.tip);
 }
+let logsPage;
 function tab(key) {
   for (const node of document.querySelectorAll("main section"))
     node.hidden = node.id !== key;
@@ -256,6 +254,13 @@ function tab(key) {
     b.classList.toggle("active", active);
     if (active) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
+  }
+  if (key === "logs") {
+    logsPage ??= logView($("#logs"), call);
+    logsPage.refresh();
+  } else if (logsPage) {
+    logsPage.dispose();
+    logsPage = null;
   }
 }
 async function reload() {
@@ -399,16 +404,7 @@ async function editLib(
     fields = `<label class="wide">词典内容（AppID 与译名）<textarea name="names" rows="12" required spellcheck="false" placeholder='{"220": "半条命2"}'>${lib.id ? esc(JSON.stringify(names, null, 2)) : ""}</textarea></label>`;
   } else {
     if (type === "ai") {
-      fields +=
-        field(
-          "接口地址（OpenAI 兼容）",
-          "endpoint",
-          "https://api.openai.com/v1",
-          'type="url" autocomplete="off"',
-        ) + field("模型 ID", "model", "gpt-4o-mini", 'maxlength="200"');
-      fields += `<div class="prompt-heading"><label for="aiPrompt">翻译提示词</label>
-        <button type="button" id="resetPrompt" data-tip="恢复默认提示词">${icon("rotate-ccw")}恢复默认</button></div>
-        <textarea id="aiPrompt" name="prompt" rows="4" maxlength="4000" placeholder="${esc(defaultAiPrompt)}">${esc(lib.prompt || defaultAiPrompt)}</textarea>`;
+      fields += aiFields(lib, field, secret);
     } else if (type === "json") {
       fields +=
         field(
@@ -430,7 +426,7 @@ async function editLib(
         "type=number min=0 max=100",
       );
     if (type === "igdb") fields += secret("clientId", "Twitch Client ID");
-    if (info.secret || info.optionalSecret)
+    if (type !== "ai" && (info.secret || info.optionalSecret))
       fields += secret("key", info.secret ?? info.optionalSecret);
     fields += field("缓存天数", "cacheDays", "", "type=number min=1 max=365");
     if (lib.configured)
@@ -487,20 +483,9 @@ async function editLib(
       );
     };
   if (info) {
-    const { endpoint, key, clearKey, enabled, model } = form.elements;
-    if (type === "ai") {
-      $("#resetPrompt").onclick = () => {
-        $("#aiPrompt").value = defaultAiPrompt;
-        $("#aiPrompt").focus();
-      };
-      const required = () => {
-        endpoint.required = model.required =
-          enabled.checked && !clearKey?.checked;
-      };
-      enabled.onchange = required;
-      if (clearKey) clearKey.onchange = required;
-      required();
-    }
+    const { endpoint, key } = form.elements;
+    if (type === "ai")
+      bindAiEditor(form, lib, state.prefs.offline, permission, call);
     if (endpoint && key)
       endpoint.oninput = () => {
         key.value = "";
@@ -584,6 +569,7 @@ async function previewPush(lib) {
   modal(
     "推送译名",
     `<p>${lib.platform === "github" ? "GitHub" : "Gitee"} · ${esc(lib.repository)}<br><small>${esc(lib.branch)} / ${esc(lib.path)} · ${esc(data.sha.slice(0, 8))}</small></p>
+    <label class="record"><input type="checkbox" name="selectAll">全选（${data.rows.length}）</label>
     <div class="diff-list">${changes}</div>`,
     "确认推送",
     async () => {
@@ -600,10 +586,18 @@ async function previewPush(lib) {
     },
   );
   const submit = form.querySelector(".primary");
+  const all = form.querySelector("[name=selectAll]");
+  const boxes = form.querySelectorAll("[name=change]");
   const update = () => {
     const count = form.querySelectorAll("[name=change]:checked").length;
+    all.checked = count === boxes.length;
+    all.indeterminate = count > 0 && !all.checked;
     submit.disabled = !count;
     submit.textContent = "确认推送（" + count + "）";
+  };
+  all.onchange = () => {
+    for (const box of boxes) box.checked = all.checked;
+    update();
   };
   form.querySelector(".diff-list").onchange = update;
   update();
@@ -730,6 +724,10 @@ function reset() {
   $("#games .scroll").scrollTop = 0;
   renderGames();
 }
+function clearAdvanced() {
+  for (const input of document.querySelectorAll("#advancedSearch input"))
+    input.value = "";
+}
 async function action(a, id, b) {
   const row = state.rows.find((r) => r.id === id),
     lib = state.libs.find((l) => l.id === id);
@@ -814,6 +812,15 @@ async function action(a, id, b) {
       return dialog.close();
     case "history":
       return showHistory(row);
+    case "logs": {
+      form.innerHTML = '<div id="gameLogs"></div><p id="feedback" hidden></p>';
+      form.onsubmit = (e) => e.preventDefault();
+      const viewer = logView($("#gameLogs"), call, row);
+      dialog.addEventListener("close", viewer.dispose, { once: true });
+      dialog.showModal();
+      viewer.refresh();
+      return;
+    }
     case "organize":
       return modal(
         "别名与排序",
@@ -863,7 +870,9 @@ async function action(a, id, b) {
     case "reset":
       $("#keyword").value = "";
       $("#ignoreUnowned").checked = false;
-      $("#addedFrom").value = $("#addedTo").value = "";
+      clearAdvanced();
+      for (const input of document.querySelectorAll(".time-filter input"))
+        input.value = "";
       for (const field of document.querySelectorAll("#gameFilters .picker"))
         field.value = "";
       group = "all";
@@ -985,7 +994,9 @@ document.addEventListener("click", (e) => {
   if (b.dataset.sort) {
     const field = b.dataset.sort;
     order.descending =
-      field === order.key ? !order.descending : field === "addedAt";
+      field === order.key
+        ? !order.descending
+        : field === "addedAt" || field === "modifiedAt";
     order.key = field;
     selection.reset();
     $("#games .scroll").scrollTop = 0;
@@ -993,7 +1004,7 @@ document.addEventListener("click", (e) => {
   }
   if (key) {
     tab(key);
-    run(reload);
+    if (key !== "logs") run(reload);
   }
   if (status) {
     group = status;
@@ -1103,9 +1114,17 @@ document.addEventListener("change", (e) =>
 );
 for (const el of document.querySelectorAll("[data-icon]"))
   el.outerHTML = icon(el.dataset.icon);
+$("#clearAdvanced").onclick = () => {
+  clearAdvanced();
+  reset();
+  $("#searchOriginal").focus();
+};
 $(".filters").oninput = ({ target }) => {
-  if (target.id === "addedPeriod" && !target.value)
-    $("#addedFrom").value = $("#addedTo").value = "";
+  if (target.matches(".time-filter .picker") && !target.value)
+    for (const input of target
+      .closest(".time-filter")
+      .querySelectorAll("input"))
+      input.value = "";
   const ignore = $("#ignoreUnowned");
   const ownership = $("#ownership");
   if (target === ignore && ignore.checked) {
@@ -1140,7 +1159,7 @@ chrome.runtime.onMessage.addListener((m) => {
     if (!m.job || m.job.paused || m.job.done === m.job.total) run(reload);
     return;
   }
-  if (m.type === "changed") {
+  if (m.type === "changed" || (m.type === "logsChanged" && m.games)) {
     clearTimeout(refreshTimer);
     refreshTimer = setTimeout(() => run(reload), 150);
   }

@@ -121,6 +121,10 @@ try {
     ),
   );
   const files = unzipSync(buffer);
+  assert.equal(
+    JSON.parse(strFromU8(files["manifest.json"])).databaseVersion,
+    16,
+  );
   assert.deepEqual(Object.keys(files).sort(), [
     "backups.json",
     "credentials.enc",
@@ -175,6 +179,8 @@ try {
   await api("deleteGames", { ids: ["220"] });
   await api("edit", { id: "400", action: "manual", name: "恢复后消失" });
   const changed = await read();
+  const gameLogs = async () => (await api("queryLogs", { appId: "400" })).rows;
+  const priorLogs = await gameLogs();
   await ui.setViewportSize({ width: 390, height: 844 });
   const open = async (bytes = buffer, all = true) => {
     const chosen = ui.waitForEvent("filechooser");
@@ -190,8 +196,8 @@ try {
       await ui.locator("#allParts").waitFor();
       assert.ok(await submit.isDisabled());
       await ui.locator("#allParts").check();
-      for (const mode of await ui.locator(".part-row select").all())
-        await mode.selectOption("replace");
+      for (const mode of await ui.locator(".part-row .picker").all())
+        await pick(mode, "replace");
     }
   };
   const preview = async () => {
@@ -226,6 +232,7 @@ try {
   await submit.click();
   await ui.locator("#feedback").filter({ hasText: "测试写入中断" }).waitFor();
   assert.deepEqual(await read(), changed);
+  assert.deepEqual(await gameLogs(), priorLogs);
   await submit.click();
   await ui.locator("#notice").filter({ hasText: "已恢复所选数据" }).waitFor();
   original.jobs.fill.paused = true;
@@ -235,6 +242,22 @@ try {
   await ui.locator("dialog").waitFor({ state: "hidden" });
   changed.jobs.fill.paused = true;
   assert.deepEqual(await read(), changed);
+  const restoredLogs = await gameLogs();
+  assert.ok(
+    restoredLogs.some(
+      (row) =>
+        row.action === "恢复所选数据" &&
+        row.fields.some((f) => f.before === "恢复后消失"),
+    ),
+  );
+  assert.ok(
+    restoredLogs.some(
+      (row) =>
+        row.action === "撤销上次导入" &&
+        row.fields.some((f) => f.after === "恢复后消失"),
+    ),
+  );
+  assert.deepEqual(restoredLogs.slice(-priorLogs.length), priorLogs);
   const selectFiles = async (files) => {
     const choose = ui.waitForEvent("filechooser");
     await ui.locator("[data-action=loadBackup]").click();
@@ -247,8 +270,8 @@ try {
   await ui.locator("#notice").filter({ hasText: "重复" }).waitFor();
   await selectFiles(standaloneFiles);
   await ui.locator("#allParts").check();
-  for (const mode of await ui.locator(".part-row select").all())
-    await mode.selectOption("replace");
+  for (const mode of await ui.locator(".part-row .picker").all())
+    await pick(mode, "replace");
   await preview();
   await ui
     .locator("dialog")
@@ -394,7 +417,7 @@ try {
       buffer: Buffer.from(content),
     });
     await ui.locator("#allParts").check();
-    await ui.locator(".part-row select").selectOption("replace");
+    await pick(ui.locator(".part-row .picker"), "replace");
     await submit.click();
     await ui.locator("dialog .transfer-summary").waitFor();
     assert.ok(

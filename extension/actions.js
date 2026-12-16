@@ -35,7 +35,7 @@ import {
   sourceStatus,
   resetSource,
 } from "./network.js";
-import { credential } from "./repository.js";
+import { credential, isPendingChange } from "./repository.js";
 import { bindMirrors } from "./mirrors.js";
 import {
   sourceOptions,
@@ -56,7 +56,7 @@ export async function reorderLibraries(ids) {
       "译名库列表已更新，请重新排序。",
     );
     return { settings: { libraryOrder: ids } };
-  });
+  }, { action: "调整译名库优先级" });
   notify();
 }
 
@@ -83,6 +83,9 @@ export function snapshot() {
   const list = libraryList(state.libs, state.settings.libraryOrder);
   const sources = list.filter(isLookupSource);
   const libs = list.filter((l) => l.enabled);
+  const targets = libs.filter(
+    (lib) => lib.access === "auth_write" && state.credentials[lib.id],
+  );
   const all = new Set([
     ...Object.keys(state.games),
     ...Object.keys(state.rules),
@@ -95,12 +98,15 @@ export function snapshot() {
     state.settings.ownedAppIds && new Set(state.settings.ownedAppIds);
   const rows = Array.from(all, (id) => {
     const row = resolve(state, id, state.games[id]?.original, libs);
-    if (row.status === "error")
-      row.error = sources
+    if (row.status === "error" || row.status === "missing")
+      row.queryDetails = sources
         .map((lib) => `${lib.name} · ${queryResult(lib, id)}`)
         .join("\n");
     return {
       ...row,
+      pushable: targets.some((lib) =>
+        isPendingChange(id, state.changes[id], lib, lib.entries, () => row.choice),
+      ),
       addedAt: state.registration[id]?.addedAt,
       englishName: state.games[id]?.englishName,
       appType: state.games[id]?.appType,
@@ -145,9 +151,11 @@ export async function saveLibrary(input, remove = false) {
     );
     await write(
       (s) => manualPatch(s, localEntries(input.names, s.manual), true),
-      Object.keys(input.names ?? {}).length
-        ? "编辑手动指定词库"
-        : "清空手动指定词库",
+      {
+        backupLabel: Object.keys(input.names ?? {}).length
+          ? "编辑手动指定词库"
+          : "清空手动指定词库",
+      },
     );
     notify();
     return { id };
@@ -294,7 +302,7 @@ export async function saveLibrary(input, remove = false) {
         (prefs.schedule !== "manual" || !!lib.autoPushSince);
     }
     return patch;
-  });
+  }, { action: remove ? "删除译名库" : input.id ? "修改译名库" : "添加译名库" });
   if (isOnline) {
     cancel(false);
     await resetSource(id);
@@ -303,7 +311,7 @@ export async function saveLibrary(input, remove = false) {
   notify();
   if (refresh) {
     try {
-      await sync(id);
+      await sync(id, true);
     } catch (e) {
       return { id, error: e.message };
     }
@@ -349,7 +357,7 @@ export async function importLibrary(file, name, id) {
     return {
       libs: { [id]: { ...lib, entries: { ...lib.entries, ...entries } } },
     };
-  }, "导入译名库 · " + name);
+  }, { backupLabel: "导入译名库 · " + name });
   notify();
   return { count, skipped: steamBuff ? file.items.length - count : 0 };
 }
@@ -378,7 +386,7 @@ export async function importFile(file, name) {
       ? newDictionary(s, name, entries)
       : {};
     return { ...dictionary, rules, changes };
-  }, "导入译名 · " + name);
+  }, { backupLabel: "导入译名 · " + name });
   notify();
   const total = Object.keys(records).length;
   if (steamBuff)
@@ -399,7 +407,7 @@ export async function selectSource(id, library) {
     return {
       rules: { [id]: { mode: "source", library, updated_at: now() } },
     };
-  });
+  }, { action: library === "original" ? "使用游戏原名" : "切换译名来源" });
   notify([id]);
 }
 
@@ -424,7 +432,7 @@ export async function deleteGames(ids) {
       }
     }
     return patch;
-  }, "删除本地游戏记录");
+  }, { backupLabel: "删除本地游戏记录" });
   notify([...targets], true);
 }
 
@@ -462,7 +470,7 @@ export async function batch(ids, action, name, bulk = false) {
           Object.keys(keys),
           action === "refresh" ? "批量刷新" : "批量汉化",
         );
-      });
+      }, { action: action === "refresh" ? "批量刷新" : "批量汉化" });
     await Promise.all(
       ids.map(async (id) => {
         if (
@@ -555,7 +563,19 @@ export async function batch(ids, action, name, bulk = false) {
         }
         return { rules, manual, games };
       },
-      bulk ? "批量修改规则" : undefined,
+      {
+        backupLabel: bulk ? "批量修改规则" : undefined,
+        action:
+          (bulk ? "批量" : "") +
+          {
+            manual: "修改手动译名",
+            clearManualName: "清除手动译名",
+            lock: "锁定译名",
+            unlock: "解锁译名",
+            auto: "恢复自动汉化",
+            original: "使用游戏原名",
+          }[action],
+      },
     );
   }
   notify(ids);

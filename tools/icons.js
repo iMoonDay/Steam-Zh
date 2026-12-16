@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, copyFileSync } from "node:fs";
 const dir = "node_modules/lucide-static/";
 const names =
-  "grip-vertical rotate-ccw play pause languages library-big settings-2 gamepad-2 search plus upload download pencil trash-2 refresh-cw lock-keyhole lock-keyhole-open eye-off chevron-left chevron-right check x hard-drive cloud cloud-off list-filter file-json folder-input list-checks book-open globe arrow-left wifi-off".split(
+  "grip-vertical rotate-ccw play pause languages library-big settings-2 gamepad-2 search plus upload download pencil trash-2 refresh-cw lock-keyhole lock-keyhole-open eye-off chevron-left chevron-right check x hard-drive cloud cloud-off list-filter file-json folder-input list-checks book-open globe arrow-left wifi-off history".split(
     " ",
   );
 const icons = names.map((name) => {

@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { testAddedTime } from "./added-time.js";
+import { testAddedTime, testAdvancedSearch } from "./added-time.js";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 const path = resolve("extension");
@@ -55,7 +55,16 @@ try {
   await api("edit", { id: "15", action: "lock" });
   await ui.reload();
   await ui.locator('[data-row="32"]').waitFor();
+  const latest = (await api("queryLogs", { appId: "15", limit: 1 })).rows[0];
+  assert.equal((await row("15")).modifiedAt, latest.time);
+  assert.equal(
+    await ui
+      .locator('tr[data-game="15"] time.modified')
+      .getAttribute("datetime"),
+    new Date(latest.time).toISOString(),
+  );
   await testAddedTime(ui, time);
+  await testAdvancedSearch(ui, ids);
   await click("[data-group=recent]");
   assert.deepEqual(await ids(), ["3", "15", "32"]);
   await click("[data-sort=id]");
@@ -64,11 +73,15 @@ try {
   assert.deepEqual(await ids(), ["15", "3", "32"]);
   await click("[data-sort=addedAt]");
   assert.deepEqual(await ids(), ["32", "3", "15"]);
+  await click("[data-sort=modifiedAt]");
+  assert.deepEqual(await ids(), ["15", "3", "32"]);
+  await click("[data-sort=modifiedAt]");
+  assert.deepEqual(await ids(), ["3", "32", "15"]);
   await click("[data-sort=original]");
   assert.deepEqual(await ids(), ["3", "32", "15"]);
   for (const width of [1200, 390]) {
     await ui.setViewportSize({ width, height: 844 });
-    for (const key of ["source", "status", "name", "addedAt"])
+    for (const key of ["source", "status", "name", "addedAt", "modifiedAt"])
       await click("[data-sort=" + key + "]");
     assert.ok(
       await ui
@@ -81,7 +94,7 @@ try {
     await ui
       .locator("nav [data-tab]")
       .evaluateAll((nodes) => nodes.map((n) => n.dataset.tab)),
-    ["games", "libs", "prefs"],
+    ["games", "libs", "logs", "prefs"],
   );
   await click("[data-tab=prefs]");
   await click("#settings [data-action=glossary]");

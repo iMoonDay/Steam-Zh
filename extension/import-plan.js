@@ -1,4 +1,4 @@
-import { check, defaults, online, providerIds, storeFor } from "./model.js";
+import { check, defaults, equal, online, providerIds, storeFor } from "./model.js";
 import { restoreData, splitData } from "./backup-parts.js";
 
 function keyed(items, key) {
@@ -96,22 +96,6 @@ function rows(part, s) {
       add("link:" + group.name, group);
   } else for (const [id, v] of Object.entries(s[part])) add(id, v);
   return result;
-}
-function equal(a, b) {
-  if (a === b) return true;
-  if (
-    !a ||
-    !b ||
-    typeof a !== "object" ||
-    typeof b !== "object" ||
-    Array.isArray(a) !== Array.isArray(b)
-  )
-    return false;
-  const keys = Object.keys(a);
-  return (
-    keys.length === Object.keys(b).length &&
-    keys.every((k) => Object.hasOwn(b, k) && equal(a[k], b[k]))
-  );
 }
 export function planImport(current, sections, modes, time) {
   const parts = Object.keys(sections);

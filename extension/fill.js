@@ -121,6 +121,15 @@ export async function fillAction(action, selected) {
     return {
       jobs: { fill: { ...current, paused: action === "pause", error: "" } },
     };
+  }, {
+    action: {
+      start: "启动汉化任务",
+      compare: "启动完整汉化",
+      retry: "重试失败项",
+      dismiss: "关闭汉化任务",
+      pause: "暂停汉化",
+      resume: "继续汉化",
+    }[action],
   });
   if (["start", "compare", "resume", "retry"].includes(action)) void pump();
   broadcast();
@@ -195,7 +204,7 @@ async function pump() {
               error: canQuery(s) ? "" : "网络访问已停用或未启用在线译名库",
             },
           },
-        }));
+        }), { action: "自动暂停汉化", automatic: true });
         break;
       }
       const group = job.ids.slice(job.offset, job.offset + batchSize);
@@ -235,14 +244,14 @@ async function pump() {
         fill.offset += outcomes.length;
         if (fill.offset < fill.ids.length && cooldown(s)) fill.paused = true;
         return { jobs: { fill } };
-      });
+      }, { action: "更新汉化进度", automatic: true });
       notify(group);
       broadcast();
     }
   } catch (error) {
     await write((s) => ({
       jobs: { fill: { ...s.jobs.fill, paused: true, error: error.message } },
-    }));
+    }), { action: "汉化任务异常", automatic: true });
   } finally {
     busy = false;
     broadcast();

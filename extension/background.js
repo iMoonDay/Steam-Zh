@@ -1,11 +1,11 @@
-import { read, state, write, record } from "./db.js";
+import { read, state, write, record, queryLogs, latestLogTimes } from "./db.js";
 import "./full-backup.js";
 import { queueAppTypes } from "./app-types.js";
 import { validateGameLinks } from "./game-links.js";
 import { seriesName, validateGlossary } from "./glossary.js";
 import { libraryIndex } from "./search.js";
 import { fillAction, progress } from "./fill.js";
-import { previewNames, applyNames } from "./translation.js";
+import { availableNames, previewNames, applyNames } from "./translation.js";
 import {
   validatePref,
   organizationData,
@@ -33,6 +33,7 @@ import {
   schedule,
   sync,
   testSource,
+  listAiModels,
   testProvider,
 } from "./network.js";
 import {
@@ -70,7 +71,7 @@ async function query({ items, page }) {
       for (const id of Object.keys(games))
         games[id] = { ...s.games[id], ...games[id] };
       return { games };
-    });
+    }, { action: "从 Steam 读取游戏", automatic: true });
   queueAppTypes(
     items.map(({ id }) => id),
     state.prefs.display === "custom" &&
@@ -102,7 +103,7 @@ async function query({ items, page }) {
 
 async function configure(key, value) {
   value = validatePref(key, value);
-  await write((s) => ({ settings: { default: { ...s.prefs, [key]: value } } }));
+  await write((s) => ({ settings: { default: { ...s.prefs, [key]: value } } }), { action: "修改偏好设置" });
   if (key === "offline") cancel(true);
   const names = ["display", "nameTemplate", "replacements", "skip"].includes(
     key,
@@ -175,7 +176,7 @@ async function handle(m, sender) {
         const patch = { settings: { ownedAppIds } };
         if (Object.keys(games).length) patch.games = games;
         return patch;
-      });
+      }, { action: "更新 Steam 游戏库", automatic: true });
       chrome.runtime
         .sendMessage({ type: "changed", catalog: true })
         .catch(() => {});
@@ -187,19 +188,32 @@ async function handle(m, sender) {
     case "options":
       return chrome.runtime.openOptionsPage();
   }
-  check(
-    sender.url === chrome.runtime.getURL("options.html"),
-    "仅管理中心可执行此操作",
-  );
+  const management = sender.url === chrome.runtime.getURL("options.html");
+  const steamTranslation =
+    !management &&
+    ["previewNames", "availableNames", "applyNames"].includes(m.type);
+  if (steamTranslation)
+    check(
+      /^https:\/\/(steamloopback\.host|store\.steampowered\.com)\//.test(
+        sender.url ?? "",
+      ),
+      "仅 Steam 游戏页面可切换译名",
+    );
+  else check(management, "仅管理中心可执行此操作");
   switch (m.type) {
+    case "queryLogs":
+      return queryLogs(m);
     case "snapshot": {
+      const times = await latestLogTimes();
       const data = snapshot();
+      for (const row of data.rows)
+        row.modifiedAt = times.get(row.id) ?? row.addedAt;
       queueAppTypes(data.rows.map(({ id }) => id));
       return { ...data, job: progress() };
     }
     case "saveGlossary": {
       const glossary = validateGlossary(m.entries);
-      await write(() => ({ settings: { glossary } }), "修改个人术语表");
+      await write(() => ({ settings: { glossary } }), { backupLabel: "修改个人术语表" });
       chrome.runtime.sendMessage({ type: "changed" }).catch(() => {});
       return;
     }
@@ -233,13 +247,13 @@ async function handle(m, sender) {
           };
         }
         return patch;
-      }, "统一系列译名");
+      }, { backupLabel: "统一系列译名" });
       notify(items.map((item) => item.id));
       return;
     }
     case "saveGameLinks":
       validateGameLinks(m.groups);
-      await write(() => ({ settings: { gameLinks: m.groups } }));
+      await write(() => ({ settings: { gameLinks: m.groups } }), { action: "修改游戏链接" });
       chrome.runtime.sendMessage({ type: "changed" }).catch(() => {});
       return;
     case "deleteGames":
@@ -251,15 +265,19 @@ async function handle(m, sender) {
     case "fillAll":
       return fillAction(m.action, m.ids);
     case "previewNames":
-      return previewNames(m.id);
+      return previewNames(m.id, undefined, steamTranslation);
+    case "availableNames":
+      return availableNames(m.id, steamTranslation);
     case "applyNames":
-      return applyNames(m.items);
+      return applyNames(m.items, steamTranslation);
     case "testProvider":
       return testProvider(m.id);
+    case "listAiModels":
+      return listAiModels(m);
     case "organize":
       await write(() => ({
         organization: { [m.id]: organizationData(m.id, m.value) },
-      }));
+      }), { action: "修改别名与排序" });
       notify([m.id]);
       return;
     case "set":

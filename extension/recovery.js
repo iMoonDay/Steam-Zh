@@ -308,7 +308,7 @@ export async function importLibraries(file) {
       ids.add(lib.id);
     patch.settings.libraryOrder = [...ids];
     return patch;
-  }, "导入整个译名库");
+  }, { backupLabel: "导入整个译名库" });
   await updated(true);
   return { count: file.libraries.length, preserved };
 }
@@ -453,7 +453,7 @@ export async function importSettings(file) {
         .map((l) => l.id);
     }
     return patch;
-  }, "导入设置");
+  }, { backupLabel: "导入设置" });
   await updated(true);
   return added;
 }
@@ -472,7 +472,7 @@ export async function undoRule(id, key) {
     if (Object.hasOwn(item, "beforeManual"))
       patch.manual = { [id]: item.beforeManual };
     return patch;
-  });
+  }, { action: "撤销译名修改" });
   notify([id]);
 }
 
@@ -529,6 +529,6 @@ export async function restore(id) {
         delete patch.changes[key];
     }
     return patch;
-  }, "恢复前快照");
+  }, { backupLabel: "恢复前快照", action: "恢复自动备份" });
   await updated(settings);
 }

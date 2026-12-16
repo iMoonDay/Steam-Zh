@@ -124,7 +124,7 @@ async function drain() {
           games[id] = game;
         }
         return { games };
-      });
+      }, { action: "更新游戏类型和英文名", automatic: true });
       if (signal.aborted) return;
       for (const id of ids) pending.delete(id);
       if (named.length)

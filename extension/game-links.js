@@ -3,6 +3,20 @@ import { check } from "./model.js";
 const heyboxUrl =
   "https://api.xiaoheihe.cn/game/get_game_detail_share/?steam_appid={appid}";
 
+const placeholder = /\{(appid|name|original)\}/g;
+
+export function titleFormats(url) {
+  if (url.includes("{original}") === url.includes("{name}")) return;
+  return [
+    { name: "{original}", url: url.replaceAll("{name}", "{original}") },
+    { name: "{name}", url: url.replaceAll("{original}", "{name}") },
+  ];
+}
+
+function searchLink(name, url) {
+  return { name, formats: titleFormats(url) };
+}
+
 export const defaultGameLinks = [
   {
     name: "Steam",
@@ -44,12 +58,9 @@ export const defaultGameLinks = [
     name: "游戏资料",
     links: [
       { name: "小黑盒", url: heyboxUrl },
-      { name: "3DM", url: "https://so.3dmgame.com/?keyword={name}" },
-      { name: "游民星空", url: "https://so.gamersky.com/?s={name}" },
-      {
-        name: "哔哩哔哩",
-        url: "https://search.bilibili.com/all?keyword={name}",
-      },
+      searchLink("3DM", "https://so.3dmgame.com/?keyword={name}"),
+      searchLink("游民星空", "https://so.gamersky.com/?s={name}"),
+      searchLink("哔哩哔哩", "https://search.bilibili.com/all?keyword={name}"),
     ],
   },
   {
@@ -59,35 +70,32 @@ export const defaultGameLinks = [
         name: "PCGamingWiki",
         url: "https://www.pcgamingwiki.com/api/appid.php?appid={appid}",
       },
-      {
-        name: "百度百科",
-        url: "https://baike.baidu.com/search/word?word={name}",
-      },
-      {
-        name: "中文维基百科",
-        url: "https://zh.wikipedia.org/wiki/Special:Search?search={name}",
-      },
-      {
-        name: "英文维基百科",
-        url: "https://en.wikipedia.org/wiki/Special:Search?search={original}",
-      },
-      {
-        name: "wiki.gg",
-        url: "https://www.bing.com/search?q=site%3Awiki.gg%20{original}",
-      },
-      {
-        name: "Fandom",
-        url: "https://www.bing.com/search?q=site%3Afandom.com%20{original}",
-      },
+      searchLink("百度百科", "https://baike.baidu.com/search/word?word={name}"),
+      searchLink(
+        "中文维基百科",
+        "https://zh.wikipedia.org/wiki/Special:Search?search={name}",
+      ),
+      searchLink(
+        "英文维基百科",
+        "https://en.wikipedia.org/wiki/Special:Search?search={original}",
+      ),
+      searchLink(
+        "wiki.gg",
+        "https://www.bing.com/search?q=site%3Awiki.gg%20{original}",
+      ),
+      searchLink(
+        "Fandom",
+        "https://www.bing.com/search?q=site%3Afandom.com%20{original}",
+      ),
     ],
   },
   {
     name: "搜索引擎",
     links: [
-      { name: "百度", url: "https://www.baidu.com/s?wd={name}" },
-      { name: "必应", url: "https://www.bing.com/search?q={name}" },
-      { name: "Google", url: "https://www.google.com/search?q={original}" },
-      { name: "DuckDuckGo", url: "https://duckduckgo.com/?q={original}" },
+      searchLink("百度", "https://www.baidu.com/s?wd={name}"),
+      searchLink("必应", "https://www.bing.com/search?q={name}"),
+      searchLink("Google", "https://www.google.com/search?q={original}"),
+      searchLink("DuckDuckGo", "https://duckduckgo.com/?q={original}"),
     ],
   },
 ];
@@ -112,48 +120,80 @@ export function configuredGameLinks(groups) {
   }));
 }
 
+function validatePlaceholders(template, label) {
+  check(
+    !/[{}]/.test(template.replaceAll(placeholder, "")),
+    `“${label}”含有未知占位符`,
+  );
+}
+
+function validateAddress(address, label) {
+  const url = typeof address === "string" && URL.parse(address);
+  check(
+    url &&
+      ["https:", "http:"].includes(url.protocol) &&
+      !url.username &&
+      !url.password &&
+      !/[{}]/.test(url.host),
+    `“${label}”需要有效的 HTTP 或 HTTPS 地址`,
+  );
+  validatePlaceholders(address, label);
+}
+
 export function validateGameLinks(groups) {
   check(Array.isArray(groups), "相关链接格式无效");
   const hasName = (item) => typeof item?.name === "string" && item.name.trim();
   for (const group of groups) {
     check(hasName(group) && Array.isArray(group.links), "相关链接分组无效");
     for (const link of group.links) {
+      check(hasName(link), "请填写链接名称");
+      if (link.formats === undefined) {
+        validateAddress(link.url, link.name);
+        continue;
+      }
       check(
-        hasName(link) && typeof link.url === "string",
-        "请填写链接名称和地址",
+        link.url === undefined &&
+          Array.isArray(link.formats) &&
+          link.formats.length >= 2,
+        `“${link.name}”的链接格式无效`,
       );
-      const url = URL.parse(link.url);
-      check(
-        url &&
-          ["https:", "http:"].includes(url.protocol) &&
-          !url.username &&
-          !url.password &&
-          !/[{}]/.test(url.host),
-        `“${link.name}”需要有效的 HTTP 或 HTTPS 地址`,
-      );
-      check(
-        !/[{}]/.test(link.url.replaceAll(/\{(appid|name|original)\}/g, "")),
-        `“${link.name}”含有未知占位符`,
-      );
+      for (const format of link.formats) {
+        check(hasName(format), `请填写“${link.name}”的格式名称`);
+        validatePlaceholders(
+          format.name,
+          `${link.name} · 格式名称 ${format.name}`,
+        );
+        validateAddress(format.url, `${link.name} · ${format.name}`);
+      }
     }
   }
 }
 
 export function gameLinks({ id, original, choice }, groups = defaultGameLinks) {
   const name = original || choice?.name || `Steam AppID ${id}`;
-  const values = {
+  const values = { appid: id, original: name, name: choice?.name || name };
+  const encoded = {
     appid: id,
-    original: encodeURIComponent(name),
-    name: encodeURIComponent(choice?.name || name),
+    original: encodeURIComponent(values.original),
+    name: encodeURIComponent(values.name),
   };
+  const resolve = (template, fields) =>
+    template.replace(placeholder, (_, key) => fields[key]);
   return groups
     .filter((group) => group.links.length)
     .map((group) => [
       group.name,
       symbols.get(group.name) || "globe",
-      group.links.map((link) => [
-        link.name,
-        link.url.replace(/\{(appid|name|original)\}/g, (_, key) => values[key]),
-      ]),
+      group.links.map((link) => {
+        if (!link.formats) return [link.name, resolve(link.url, encoded)];
+        const formats = link.formats.map(({ name, url }) => [
+          resolve(name, values),
+          resolve(url, encoded),
+        ]);
+        const [label, url] = formats[0];
+        if (formats.every(([text, target]) => text === label && target === url))
+          return [link.name, url];
+        return [link.name, url, formats];
+      }),
     ]);
 }
