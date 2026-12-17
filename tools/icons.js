@@ -18,4 +18,4 @@ writeFileSync(
   "extension/icons.svg",
   '<svg xmlns="http://www.w3.org/2000/svg">' + icons.join("\n") + "</svg>",
 );
-copyFileSync(dir + "LICENSE", "extension/LUCIDE-LICENSE.txt");
+copyFileSync(dir + "LICENSE", "extension/vendor/LUCIDE-LICENSE.txt");

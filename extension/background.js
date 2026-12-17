@@ -1,12 +1,12 @@
-import { read, state, write, record, queryLogs, latestLogTimes } from "./db.js";
-import "./full-backup.js";
-import "./wishlist.js";
-import { queueAppTypes } from "./app-types.js";
-import { validateGameLinks } from "./game-links.js";
-import { seriesName, validateGlossary } from "./glossary.js";
-import { libraryIndex } from "./search.js";
-import { fillAction, progress } from "./fill.js";
-import { availableNames, previewNames, applyNames } from "./translation.js";
+import { read, state, write, record, queryLogs, latestLogTimes } from "./background/db.js";
+import "./background/backup/full-backup.js";
+import "./shared/wishlist.js";
+import { queueAppTypes } from "./background/app-types.js";
+import { validateGameLinks } from "./shared/game-links.js";
+import { seriesName, validateGlossary } from "./shared/glossary.js";
+import { libraryIndex } from "./shared/search.js";
+import { fillAction, progress } from "./background/fill.js";
+import { availableNames, previewNames, applyNames } from "./background/translation.js";
 import {
   validatePref,
   organizationData,
@@ -19,7 +19,7 @@ import {
   resolve,
   exportFile,
   exportLibrary,
-} from "./model.js";
+} from "./shared/model.js";
 import {
   cancel,
   lookup,
@@ -36,7 +36,7 @@ import {
   testSource,
   listAiModels,
   testProvider,
-} from "./network.js";
+} from "./background/network.js";
 import {
   batch,
   deleteGames,
@@ -46,7 +46,7 @@ import {
   importLibrary,
   snapshot,
   reorderLibraries,
-} from "./actions.js";
+} from "./background/actions.js";
 import {
   exportSettings,
   importSettings,
@@ -55,7 +55,7 @@ import {
   undoRule,
   restore,
   listBackups,
-} from "./recovery.js";
+} from "./background/backup/recovery.js";
 
 async function query({ items, page }) {
   check(["store", "wishlist", "library", "community"].includes(page), "页面类型无效");

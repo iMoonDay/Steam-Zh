@@ -368,8 +368,8 @@
 <summary>开发、测试与已知限制</summary>
 
 - 在项目根目录使用 `npm ci` 安装开发依赖，`npx playwright install chromium` 安装测试浏览器。`npm test` 运行规则测试，`npm run smoke` 使用临时 Chromium 配置加载真实 MV3 扩展，页面与在线响应使用本地测试数据。截图写入 `output/playwright/`。
-- `extension/library-window.js` 负责发现 Steam 同源窗口并核对客户端游戏信息。节点和图标地址识别集中在 `extension/selectors.js`。Steam 版本变化或关闭游戏列表图标可能导致部分条目缺少 AppID。客户端各类弹窗、好友与游戏内界面、登录态愿望单需按客户端版本实测。独立支付页面未接入。
-- 授权读取、推送及冲突处理使用模拟平台响应测试，未使用真实用户 Token 提交。小黑盒请求代码改编自 iMoonDay 的 Steam 家庭库分析器，许可见 `HEYBOX-LICENSE.txt`。第三方接口和分享页格式可能变化。
+- `extension/content/library-window.js` 负责发现 Steam 同源窗口并核对客户端游戏信息。节点和图标地址识别集中在 `extension/content/selectors.js`。Steam 版本变化或关闭游戏列表图标可能导致部分条目缺少 AppID。客户端各类弹窗、好友与游戏内界面、登录态愿望单需按客户端版本实测。独立支付页面未接入。
+- 授权读取、推送及冲突处理使用模拟平台响应测试，未使用真实用户 Token 提交。小黑盒请求代码改编自 iMoonDay 的 Steam 家庭库分析器，许可见 `extension/vendor/HEYBOX-LICENSE.txt`。第三方接口和分享页格式可能变化。
 - `npm run icons` 可重新生成本地 Lucide 图标，许可随扩展附带。
 - `npm run pinyin` 从开发依赖复制本地拼音库 pinyin-pro 及 MIT 许可。
 - `npm run fflate` 从开发依赖复制 ZIP 压缩库 fflate 及 MIT 许可。
@@ -380,4 +380,4 @@
 
 本项目在设计与开发过程中参考了 [Steam Buff](https://github.com/SuCaiJun/Steam_Buff) 和 [Steam Unify](https://github.com/moutou232/steam-unify)。感谢这两个项目的作者和贡献者。
 
-项目使用的第三方组件及许可见 [小黑盒查询代码](extension/HEYBOX-LICENSE.txt)、[Lucide](extension/LUCIDE-LICENSE.txt)、[pinyin-pro](extension/PINYIN-LICENSE.txt) 和 [fflate](extension/FFLATE-LICENSE.txt)。
+项目使用的第三方组件及许可见 [小黑盒查询代码](extension/vendor/HEYBOX-LICENSE.txt)、[Lucide](extension/vendor/LUCIDE-LICENSE.txt)、[pinyin-pro](extension/vendor/PINYIN-LICENSE.txt) 和 [fflate](extension/vendor/FFLATE-LICENSE.txt)。
