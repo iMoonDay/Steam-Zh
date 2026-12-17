@@ -14,6 +14,8 @@ import { testOrder } from "./order.js";
 import { testLibrarySearch } from "./search.js";
 import { testManual } from "./manual.js";
 import { testNameSettings } from "./name-settings.js";
+import { testDefaultCovers, testTitles } from "./titles.js";
+import { testCommunity, testClientWindows } from "./surfaces.js";
 import { readFile } from "node:fs/promises";
 
 const path = resolve("extension");
@@ -135,6 +137,9 @@ try {
   await api("set", { key: "library", value: true });
   await expectName(page, "传送门");
   console.log("Library, ten titles, shortcut, node reuse and restore OK");
+  await testTitles(context, api);
+  await testCommunity(context, api);
+  await testClientWindows(context);
   const launcher = await context.newPage();
   await launcher.goto("https://steamloopback.host/index.html");
   async function openDesktop(html = fixture) {
@@ -173,6 +178,7 @@ try {
     lib: { id: "manual", platform: "local", enabled: true, names: {} },
   });
   await expectName(reopened, starter[220]);
+  await testDefaultCovers(reopened);
   await api("set", { key: "library", value: false });
   await expectName(reopened, "Half-Life 2");
   await api("set", { key: "library", value: true });

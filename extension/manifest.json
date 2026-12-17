@@ -3,7 +3,7 @@
   "name": "Steam汉化小助手",
   "version": "1.1.0",
   "optional_host_permissions": ["https://*/*"],
-  "description": "在 Steam 游戏库、愿望单与商店中显示和管理中文游戏名。",
+  "description": "在 Steam 客户端、愿望单、商店和社区中显示和管理中文游戏名。",
   "permissions": ["alarms", "storage", "unlimitedStorage"],
   "host_permissions": [
     "https://api.steampowered.com/*",
@@ -30,9 +30,10 @@
     {
       "matches": [
         "https://steamloopback.host/*",
-        "https://store.steampowered.com/*"
+        "https://store.steampowered.com/*",
+        "https://steamcommunity.com/*"
       ],
-      "js": ["selectors.js", "name-format.js", "content.js"],
+      "js": ["wishlist.js", "selectors.js", "name-format.js", "content.js"],
       "run_at": "document_start",
       "all_frames": true
     }

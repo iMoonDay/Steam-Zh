@@ -74,6 +74,7 @@ const labels = {
   librarySort: "游戏库排序",
   wishlist: "愿望单",
   store: "商店",
+  community: "Steam 社区",
   skip: "跳过含汉字的原名",
   offline: "离线模式",
   nameTemplate: "名称模板",
@@ -126,7 +127,7 @@ const choices = {
     unqueried: "未查询",
     deferred: "延后",
   },
-  page: { store: "商店", wishlist: "愿望单", library: "游戏库" },
+  page: { store: "商店", wishlist: "愿望单", library: "游戏库", community: "Steam 社区" },
   display: {
     zh: "仅译名",
     zhFirst: "译名优先",

@@ -15,6 +15,72 @@
     });
     return;
   }
+  // Match the displayed game, never the player's name or custom status.
+  function titleId(props, kind, name) {
+    if (kind === "friend") {
+      const persona = props.persona;
+      if (
+        persona?.is_ingame &&
+        !persona.is_in_nonsteam_game &&
+        persona.GetCurrentGameName?.()?.trim() === name
+      )
+        return persona.m_unGamePlayedAppID;
+      return;
+    }
+    if (kind === "artwork") {
+      const cover = [0, 3, 7].includes(props.eAssetType);
+      if (!cover && !("haslogo" in props)) return;
+      const app = cover ? props.app : props.overview;
+      if (!app?.BIsModOrShortcut?.()) return app?.appid ?? props.appid;
+      return;
+    }
+    const id = props.appId ?? props.appid ?? props.app?.nAppID;
+    if (kind === "back") {
+      const app = id && window.appStore?.m_mapApps?.get(id);
+      const title = app?.display_name?.trim();
+      if (title && name.includes(title) && !app.BIsModOrShortcut?.()) return id;
+      return;
+    }
+    const app = props.app?.appid
+      ? props.app
+      : (props.overview ?? (id && window.appStore?.m_mapApps?.get(id)));
+    if (app?.display_name?.trim() === name && !app.BIsModOrShortcut?.())
+      return app.appid;
+  }
+  function readTitleId({ target: node, detail }) {
+    if (typeof detail !== "string") return;
+    const [kind, name] = JSON.parse(detail);
+    const key = Object.keys(node).find((k) => k.startsWith("__reactFiber$"));
+    if (!key) return;
+    for (let fiber = node[key]; fiber; fiber = fiber.return) {
+      // A reused function component may have its current props on the alternate.
+      const instance = fiber.stateNode?.props;
+      const candidates = instance
+        ? [instance]
+        : [fiber.memoizedProps, fiber.alternate?.memoizedProps];
+      const ids = new Set();
+      for (const props of candidates) {
+        if (!props || typeof props !== "object") continue;
+        const id = titleId(props, kind, name);
+        if (Number.isSafeInteger(id) && id > 0 && id <= 4294967295) ids.add(id);
+      }
+      if (!ids.size) continue;
+      if (ids.size === 1) {
+        const [id] = ids;
+        const title =
+          kind === "back"
+            ? window.appStore.m_mapApps.get(id).display_name.trim()
+            : undefined;
+        node.dispatchEvent(
+          new CustomEvent("steam-zh:title-id", {
+            detail: JSON.stringify([String(id), title]),
+          }),
+        );
+      }
+      return;
+    }
+  }
+  document.addEventListener("steam-zh:read-title-id", readTitleId, true);
   // The desktop can render before the first full catalog scan.
   document.addEventListener("steam-zh:read-branch", ({ detail: id }) => {
     const app = window.appStore?.m_mapApps?.get(id);
@@ -87,9 +153,26 @@
     const popups = window.g_PopupManager?.GetPopups?.();
     if (!popups) return;
     for (const popup of popups) {
-      if (!/^SP Desktop(?:_|$)/.test(popup.m_strName)) continue;
+      if (
+        !/^(?:SP Desktop|SP BPM|PopupWindow|ModalDialog|friendslist|ChatWindow|desktopoverlay|gamepadoverlay|contextmenu)(?:_|$)/i.test(
+          popup.m_strName,
+        )
+      )
+        continue;
       const view = popup.m_popup;
       if (!view || view.closed || view === window) continue;
+      if (view.opener !== window) continue;
+      try {
+        if (view.origin !== location.origin) continue;
+        view.document.addEventListener(
+          "steam-zh:read-title-id",
+          readTitleId,
+          true,
+        );
+      } catch (error) {
+        if (error.name !== "SecurityError") throw error;
+        continue;
+      }
       document.dispatchEvent(new UIEvent("steam-zh:desktop", { view }));
     }
   });

@@ -1,5 +1,6 @@
 (() => {
-  const { page, identify, elements, changedElements } = globalThis.steamTitles;
+  const { page, identify, elements, changedElements, readTitle, visible } =
+    globalThis.steamTitles;
   // Steam keeps the app overview in the launcher, even for desktop popups.
   function libraryOriginal(id, text) {
     if (!text.endsWith("]")) return text;
@@ -413,7 +414,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
         r.el.isConnected &&
         r.text.parentNode === r.el &&
         r.text.data === r.written &&
-        identify(r.el) === r.id
+        identify(r.el, r.original) === r.id
       );
     }
     function reveal(r) {
@@ -427,14 +428,14 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
         temporary || !r.data || r.data.mode === "original" || r.data.skipped
           ? r.original
           : formatName(r.data.name, r.original, r.data.englishName);
-      const value = name + r.suffix;
+      const value = r.prefix + name + r.suffix;
       if (value !== r.written) r.text.data = r.written = value;
     }
     function release(r) {
       reveal(r);
       if (r === target?.record && form.hidden) close();
       if (r.text.data === r.written && r.text.parentNode === r.el)
-        r.text.data = r.original + r.suffix;
+        r.text.data = r.prefix + r.original + r.suffix;
       records.delete(r.el);
     }
     function scan(changes) {
@@ -468,21 +469,24 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       for (const el of found) {
         let r = records.get(el);
         if (!r) {
-          if (!el.getClientRects().length) continue;
+          if (!visible(el, observer)) continue;
           const id = identify(el);
-          const text = [...el.childNodes].find(
-            (n) => n.nodeType === 3 && n.data.trim(),
-          );
-          if (!id || !text || text.data.length > 512) continue;
+          if (!id) continue;
+          const title = readTitle(el, records);
+          if (!title) continue;
+          const { text, prefix } = title;
           const original =
-            scope === "library" ? libraryOriginal(id, text.data) : text.data;
+            scope === "library"
+              ? libraryOriginal(id, title.original)
+              : title.original;
           r = {
             id,
             scope,
             text,
             el,
             original,
-            suffix: text.data.slice(original.length),
+            prefix,
+            suffix: text.data.slice(prefix.length + original.length),
             written: text.data,
             ticket: 0,
           };
@@ -491,7 +495,11 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
           if (cached?.original === r.original) {
             r.data = cached.data;
             paint(r);
-          } else if (!temporary) {
+          } else if (
+            !temporary &&
+            el.localName !== "title" &&
+            !el.querySelector("a")
+          ) {
             // Reserve the title's space until the local lookup returns. The
             // browser reveals it even if the extension stops responding.
             r.hold = el.animate({ visibility: ["hidden", "hidden"] }, 120);
@@ -549,7 +557,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       observer.disconnect();
       if (
         prefs[page()] ||
-        (page() !== "library" && (prefs.wishlist || prefs.store))
+        (["store", "wishlist"].includes(page()) && (prefs.wishlist || prefs.store))
       ) {
         observer.observe(document, {
           childList: true,
@@ -562,6 +570,8 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
             "data-appid",
             "data-app-id",
             "data-ds-appid",
+            "data-background-image-url",
+            "id",
           ],
         });
       }
@@ -580,6 +590,8 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
         while (node && !records.has(node)) node = node.parentElement;
         const record = records.get(node);
         if (!record || !current(record)) return;
+        // The details block also contains publisher, genre and developer links.
+        if (node !== e.target && node.querySelector("a")) return;
         e.preventDefault();
         e.stopImmediatePropagation();
         show(record, e);

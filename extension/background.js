@@ -1,5 +1,6 @@
 import { read, state, write, record, queryLogs, latestLogTimes } from "./db.js";
 import "./full-backup.js";
+import "./wishlist.js";
 import { queueAppTypes } from "./app-types.js";
 import { validateGameLinks } from "./game-links.js";
 import { seriesName, validateGlossary } from "./glossary.js";
@@ -57,8 +58,12 @@ import {
 } from "./recovery.js";
 
 async function query({ items, page }) {
-  check(["store", "wishlist", "library"].includes(page), "页面类型无效");
+  check(["store", "wishlist", "library", "community"].includes(page), "页面类型无效");
   if (!state.prefs[page]) return {};
+  if (page === "wishlist") {
+    items = items.filter(({ original }) => !globalThis.steamWishlistPrice(original));
+    if (!items.length) return {};
+  }
   const games = {};
   for (const { id, original } of items) {
     check(validId(id), "AppID 无效");
@@ -194,7 +199,7 @@ async function handle(m, sender) {
     ["previewNames", "availableNames", "applyNames"].includes(m.type);
   if (steamTranslation)
     check(
-      /^https:\/\/(steamloopback\.host|store\.steampowered\.com)\//.test(
+      /^https:\/\/(steamloopback\.host|store\.steampowered\.com|steamcommunity\.com)\//.test(
         sender.url ?? "",
       ),
       "仅 Steam 游戏页面可切换译名",

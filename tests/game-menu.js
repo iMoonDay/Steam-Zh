@@ -129,14 +129,14 @@ export async function testGameMenu(ui, api, two) {
   assert.match(await menu.innerText(), /已选 2 款游戏/);
   await command("links").hover();
   await sub.getByText("小黑盒").waitFor();
-  assert.equal(await sub.getByRole("menuitem").count(), 24);
+  assert.equal(await sub.getByRole("menuitem").count(), 25);
   assert.equal(
     await sub.getByText("小黑盒").getAttribute("data-url"),
     "https://api.xiaoheihe.cn/game/get_game_detail_share/?steam_appid=716002",
   );
   await ui.screenshot({ path: "output/playwright/game-links.png" });
   const tip = ui.getByRole("tooltip");
-  for (const label of ["小黑盒", "3DM"]) {
+  for (const label of ["小黑盒", "3DM", "游侠网"]) {
     const link = sub.getByText(label, { exact: true });
     await link.hover();
     const url = await link.getAttribute("data-url");

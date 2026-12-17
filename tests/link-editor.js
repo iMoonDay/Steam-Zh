@@ -17,14 +17,17 @@ async function testLinkFormats(ui) {
     assert.ok(await options.isHidden());
   };
   await open();
-  await sub.getByText("3DM", { exact: true }).locator(".link-arrow").hover();
-  const defaults = sub.getByRole("menu", { name: "3DM" });
+  const site = sub.getByText("游侠网", { exact: true });
+  await site.locator(".link-arrow").hover();
+  const defaults = sub.getByRole("menu", { name: "游侠网" });
   await defaults.waitFor();
   assert.deepEqual(await defaults.getByRole("menuitem").allTextContents(), [
     "Dota 2",
     "第一来源",
   ]);
   await ui.screenshot({ path: "output/playwright/game-link-titles.png" });
+  await site.hover();
+  await defaults.waitFor({ state: "hidden" });
   await link.hover();
   const tip = ui.getByRole("tooltip");
   await tip.filter({ hasText: original }).waitFor();
@@ -147,17 +150,17 @@ export async function testLinkEditor(ui, api) {
   const group = file.gameLinks[0];
   assert.equal(group.name, "游戏信息");
   assert.deepEqual(
-    group.links[2].formats.map((item) => item.name),
+    group.links[3].formats.map((item) => item.name),
     ["{original}", "{original} {name}", "{name}"],
   );
   assert.deepEqual(
     group.links.map((link) => link.name),
-    ["3DM", "游民星空", "查游戏", "哔哩哔哩"],
+    ["3DM", "游民星空", "游侠网", "查游戏", "哔哩哔哩"],
   );
   await ui.reload();
   await testLinkFormats(ui);
   await open();
-  const saved = rows.nth(2);
+  const saved = rows.nth(3);
   await ui.setViewportSize({ width: 390, height: 844 });
   assert.ok(
     await ui
@@ -173,7 +176,7 @@ export async function testLinkEditor(ui, api) {
   assert.equal(await saved.getByLabel("格式名称").count(), 0);
   assert.equal(
     await saved.getByLabel("链接地址").inputValue(),
-    group.links[2].formats[1].url,
+    group.links[3].formats[1].url,
   );
   await ui.locator("dialog .cancel").click();
   await ui.setViewportSize({ width: 1200, height: 844 });

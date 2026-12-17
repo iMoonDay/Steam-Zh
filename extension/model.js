@@ -5,6 +5,7 @@ export const defaults = {
   librarySort: true,
   wishlist: true,
   store: true,
+  community: true,
   skip: false,
   nameTemplate: "{译名} / {原名}",
   replacements: [],

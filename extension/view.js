@@ -443,9 +443,10 @@ export function settings(p) {
     `<label class="line"><div>${label}</div>${choices ? picker(`data-pref="${k}"`, choices, p[k]) : checkbox(k, p[k])}</label>`;
   return (
     "<h2>显示范围</h2>" +
-    control("library", "游戏库") +
+    control("library", "游戏库、客户端弹窗、好友与游戏内界面") +
     control("wishlist", "愿望单") +
     control("store", "商店") +
+    control("community", "Steam 社区") +
     control("includeTools", "在管理中心显示并统计工具") +
     "<h2>游戏库检索</h2>" +
     control("librarySearch", "中文、拼音与别名搜索") +

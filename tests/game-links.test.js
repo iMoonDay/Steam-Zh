@@ -15,7 +15,7 @@ test("Related links use the selected game's AppID and encoded titles", () => {
   const original = "Rock & Roll #2 + DLC";
   const name = "摇滚 & 乐？#2";
   const list = links({ id: "570", original, choice: { name } });
-  assert.equal(list.size, 24);
+  assert.equal(list.size, 25);
   for (const url of list.values()) {
     assert.equal(url.protocol, "https:");
     assert.equal(url.hash, "");
@@ -30,6 +30,10 @@ test("Related links use the selected game's AppID and encoded titles", () => {
   );
   assert.equal(list.get("PCGamingWiki").searchParams.get("appid"), "570");
   assert.equal(list.get("3DM").searchParams.get("keyword"), original);
+  assert.equal(
+    list.get("游侠网").href,
+    "https://so.ali213.net/s/c?keyword=" + encodeURIComponent(original),
+  );
   assert.equal(list.get("中文维基百科").searchParams.get("search"), original);
   assert.equal(list.get("Google").searchParams.get("q"), original);
   assert.equal(
@@ -43,7 +47,7 @@ test("All default searches show the original title before the translation", () =
   validateGameLinks(configuredGameLinks());
   const entries = gameLinks(row).flatMap(([, , items]) => items);
   const searches = entries.filter(([, , formats]) => formats);
-  assert.equal(searches.length, 12);
+  assert.equal(searches.length, 13);
   for (const [site, url, formats] of searches) {
     assert.deepEqual(
       formats.map(([name]) => name),

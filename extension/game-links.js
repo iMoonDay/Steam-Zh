@@ -60,6 +60,7 @@ export const defaultGameLinks = [
       { name: "小黑盒", url: heyboxUrl },
       searchLink("3DM", "https://so.3dmgame.com/?keyword={name}"),
       searchLink("游民星空", "https://so.gamersky.com/?s={name}"),
+      searchLink("游侠网", "https://so.ali213.net/s/c?keyword={name}"),
       searchLink("哔哩哔哩", "https://search.bilibili.com/all?keyword={name}"),
     ],
   },
