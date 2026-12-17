@@ -3,7 +3,7 @@
 <p align="center">在 Steam 游戏库、商店、愿望单和社区显示中文游戏名，用拼音和首字母找游戏。</p>
 
 <p align="center">
-  <a href="extension/manifest.json"><img alt="版本 1.1.0" src="https://img.shields.io/badge/版本-1.1.0-087859"></a>
+  <a href="extension/manifest.json"><img alt="版本 1.2.0" src="https://img.shields.io/badge/版本-1.2.0-087859"></a>
   <img alt="Chromium 扩展" src="https://img.shields.io/badge/Chromium-Manifest_V3-2864AD">
 </p>
 
