@@ -1,11 +1,11 @@
 {
   "概览": {
-    "译名": 1030,
+    "译名": 1059,
     "已锁定": 0
   },
   "version": 1,
   "locale": "zh-Hans",
-  "updated_at": "2026-12-16T19:31:13.789Z",
+  "updated_at": "2026-12-17T18:18:23.591Z",
   "entries": {
     "10": {
       "name": "反恐精英",
@@ -2533,6 +2533,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "619540": {
+      "name": "黑水",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:35:07.328Z",
+      "locked": false
+    },
     "620980": {
       "name": "节奏光剑VR",
       "source": "steam-buff",
@@ -2713,6 +2719,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "668890": {
+      "name": "徒步模拟器2017",
+      "source": "manual",
+      "updated_at": "2026-12-17T17:56:50.996Z",
+      "locked": false
+    },
     "671800": {
       "name": "尸海逃生",
       "source": "steam-buff",
@@ -2795,6 +2807,12 @@
       "name": "小偷模拟器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "706030": {
+      "name": "停车警察模拟器",
+      "source": "8a4d9e30-af42-410f-9d3e-870d9ede2e96",
+      "updated_at": "2026-12-17T14:41:43.643Z",
       "locked": false
     },
     "706320": {
@@ -2951,6 +2969,12 @@
       "name": "野蛮人之魂",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "769690": {
+      "name": "读书模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-17T14:41:41.568Z",
       "locked": false
     },
     "774171": {
@@ -3685,6 +3709,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1161550": {
+      "name": "地牢宝箱",
+      "source": "8a4d9e30-af42-410f-9d3e-870d9ede2e96",
+      "updated_at": "2026-12-17T17:59:20.383Z",
+      "locked": false
+    },
     "1164100": {
       "name": "某个迷宫",
       "source": "steam-buff",
@@ -4063,6 +4093,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1364780": {
+      "name": "街头霸王6",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.832Z",
+      "locked": false
+    },
     "1368580": {
       "name": "与我共玩2：另一端",
       "source": "manual",
@@ -4175,6 +4211,12 @@
       "name": "克苏鲁：死亡逃脱 原型版",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1459800": {
+      "name": "万物工厂",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.235Z",
       "locked": false
     },
     "1460040": {
@@ -4577,6 +4619,12 @@
       "name": "雷霆一号 专用服务器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1799840": {
+      "name": "女王魔域",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:43:43.817Z",
       "locked": false
     },
     "1802330": {
@@ -5450,6 +5498,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3054690": {
+      "name": "北欧：血誓",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:35:07.641Z",
+      "locked": false
+    },
     "3061810": {
       "name": "人中之龙8外传 夏威夷海盗",
       "source": "steam-buff",
@@ -5484,6 +5538,18 @@
       "name": "回忆",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3097300": {
+      "name": "生物厨房",
+      "source": "manual",
+      "updated_at": "2026-12-17T13:36:25.718Z",
+      "locked": false
+    },
+    "3113670": {
+      "name": "酒保",
+      "source": "manual",
+      "updated_at": "2026-12-17T18:01:57.476Z",
       "locked": false
     },
     "3121110": {
@@ -5588,10 +5654,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3216520": {
+      "name": "沙堡",
+      "source": "manual",
+      "updated_at": "2026-12-17T13:36:34.183Z",
+      "locked": false
+    },
     "3224420": {
       "name": "银河奶牛放置",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3240220": {
+      "name": "侠盗猎车手 V 增强版",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.973Z",
       "locked": false
     },
     "3241660": {
@@ -5888,6 +5966,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3808690": {
+      "name": "致病本源",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:35:02.327Z",
+      "locked": false
+    },
     "3809440": {
       "name": "滚奶酪大赛",
       "source": "steam-buff",
@@ -5966,6 +6050,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3883570": {
+      "name": "勇敢者之试炼 : Invokyr",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:35:27.416Z",
+      "locked": false
+    },
     "3903190": {
       "name": "只属于「她与花」的往日",
       "source": "steam-buff",
@@ -6012,6 +6102,12 @@
       "name": "轮回保险公司 RIP",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4003960": {
+      "name": "仁王３ 天草大乱",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.037Z",
       "locked": false
     },
     "4024600": {
@@ -6062,6 +6158,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4234680": {
+      "name": "南京大屠杀：拉贝日记",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:44:57.095Z",
+      "locked": false
+    },
+    "4234750": {
+      "name": "怪兽公主：集结！超超超生存大战略",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.083Z",
+      "locked": false
+    },
     "4249130": {
       "name": "恐龙危机",
       "source": "steam-buff",
@@ -6098,6 +6206,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4407720": {
+      "name": "黑水 支持者包",
+      "source": "manual",
+      "updated_at": "2026-12-17T13:37:17.884Z",
+      "locked": false
+    },
     "4412320": {
       "name": "蠢蠢施工队",
       "source": "heybox",
@@ -6116,6 +6230,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4575010": {
+      "name": "哦莫！美女们的闪婚修罗场",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.176Z",
+      "locked": false
+    },
     "4656000": {
       "name": "炸弹香蕉！",
       "source": "steam-buff",
@@ -6126,6 +6246,30 @@
       "name": "女仆咖啡厅模拟器：雪琪的羁绊故事「请依靠我，经理」",
       "source": "manual",
       "updated_at": "2026-12-16T15:45:57.468Z",
+      "locked": false
+    },
+    "4818880": {
+      "name": "樱之诗：于樱之森上飞舞",
+      "source": "manual",
+      "updated_at": "2026-12-17T13:37:33.354Z",
+      "locked": false
+    },
+    "4893850": {
+      "name": "男性止步！美女公寓的秘密",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:42.101Z",
+      "locked": false
+    },
+    "4929280": {
+      "name": "表现正常",
+      "source": "manual",
+      "updated_at": "2026-12-17T18:01:24.819Z",
+      "locked": false
+    },
+    "4967630": {
+      "name": "兔兔斩星记 Starfall Samurai",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.327Z",
       "locked": false
     },
     "4992280": {
@@ -6174,6 +6318,36 @@
       "name": "月球清扫员",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5413320": {
+      "name": "银牌服务：豪华自助餐厅整理模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.813Z",
+      "locked": false
+    },
+    "5532790": {
+      "name": "失落城堡2：武器扩展包 - 铁拳与利爪",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.945Z",
+      "locked": false
+    },
+    "5533390": {
+      "name": "自由足球2 : 世界级4 - 球员通行证",
+      "source": "heybox",
+      "updated_at": "2026-12-17T13:34:41.046Z",
+      "locked": false
+    },
+    "5533400": {
+      "name": "空降先锋",
+      "source": "manual",
+      "updated_at": "2026-12-17T18:02:29.675Z",
+      "locked": false
+    },
+    "5563270": {
+      "name": "球场焕新",
+      "source": "manual",
+      "updated_at": "2026-12-17T18:00:56.311Z",
       "locked": false
     },
     "5589670": {
