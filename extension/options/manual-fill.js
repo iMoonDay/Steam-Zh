@@ -1,8 +1,9 @@
-import { $, escape as esc, icon } from "./view.js";
+import { $, escape as esc, icon, smartAttribute } from "./view.js";
+import { automaticCandidate, lookupLimits, sourceCandidate } from "../shared/model.js";
 
 function editor({ id, original }) {
   return `<div class="translation-row" data-game="${id}">
-    <label><span><b>${esc(original || "原名未记录")}</b><small>AppID ${id}</small></span>
+    <label><span><b>${esc(original || "暂无原名")}</b><small>AppID ${id}</small></span>
     <input aria-label="${id} 译名" maxlength="512" placeholder="输入译名" autocomplete="off"></label>
     <div class="translation-options"></div>
   </div>`;
@@ -11,9 +12,13 @@ function editor({ id, original }) {
 function choices({ candidates, error }) {
   const buttons = candidates
     .map(
-      ({ name, label, library }) =>
-        `<button type="button" aria-pressed="false" data-library="${esc(library)}">
-      ${icon("check")}<span>${esc(name)}</span><small>${esc(label)}</small>
+      (c) =>
+        `<button type="button" aria-pressed="false" data-library="${esc(c.library)}" ${smartAttribute(c)}>
+      ${icon("check")}${
+        c.library === "smart"
+          ? `<span>${esc(c.name)}<small>${esc(c.label)}</small></span>`
+          : `<span>${esc(c.name)}</span><small>${esc(c.label)}</small>`
+      }
     </button>`,
     )
     .join("");
@@ -27,7 +32,8 @@ function choices({ candidates, error }) {
   );
 }
 
-export async function manualFill(rows, modal, call, saved) {
+export async function manualFill(rows, modal, call, saved, state) {
+  const { ai, size, concurrency } = lookupLimits(state);
   const games = rows.filter((r) => !["original", "locked"].includes(r.mode));
   if (!games.length) throw new Error("所选游戏均已锁定或已选择游戏原名");
   const skipped = rows.length - games.length;
@@ -48,6 +54,7 @@ export async function manualFill(rows, modal, call, saved) {
             id,
             name,
             library: input.dataset.library,
+            smartKey: input.dataset.smartKey,
             entries: results.get(id).entries,
           });
       }
@@ -68,8 +75,8 @@ export async function manualFill(rows, modal, call, saved) {
     const ready = results.size === games.length;
     bar.value = results.size;
     status.textContent =
-      `${ready ? "查询完成" : "正在查询"} · ${results.size} / ${games.length}` +
-      (skipped ? ` · 跳过 ${skipped} 项` : "");
+      `${ready ? "查询完成" : "正在查询"}（${results.size} / ${games.length}）` +
+      (skipped ? `，跳过 ${skipped} 项` : "");
   }
   function updateSubmit() {
     submit.disabled = ![...inputs.values()].some((input) => input.value.trim());
@@ -80,11 +87,29 @@ export async function manualFill(rows, modal, call, saved) {
       .querySelector('[aria-pressed="true"]')
       ?.setAttribute("aria-pressed", "false");
     input.dataset.library = button?.dataset.library || "";
+    delete input.dataset.smartKey;
     if (button) {
+      const result = results.get(row.dataset.game);
+      const candidate = sourceCandidate(
+        result.candidates,
+        button.dataset.library,
+        button.dataset.smartKey,
+      );
+      if (candidate.library === "smart") {
+        input.dataset.smartKey = candidate.smartKey;
+        if (button.closest(".smart-options")) {
+          const options = row.querySelector(".translation-options");
+          const candidates = result.candidates.filter((c) => c !== candidate);
+          const index = candidates.findIndex((c) => c.library === "smart");
+          candidates.splice(index, 0, candidate);
+          options.innerHTML = choices({ ...result, candidates });
+          globalThis.steamSmartMenu(options);
+          button = options.querySelector("[data-smart-key]");
+          button.focus({ preventScroll: true });
+        }
+      }
       button.setAttribute("aria-pressed", "true");
-      input.value = results
-        .get(row.dataset.game)
-        .candidates.find((c) => c.library === input.dataset.library).name;
+      input.value = candidate.name;
     }
   }
   list.oninput = (e) => {
@@ -98,21 +123,35 @@ export async function manualFill(rows, modal, call, saved) {
     updateSubmit();
   };
   updateProgress();
-  for (let i = 0; i < games.length && active(); i += 4) {
-    await Promise.all(
-      games.slice(i, i + 4).map(async ({ id }) => {
-        let result;
-        try {
-          result = await call("previewNames", { id });
-        } catch (error) {
-          result = { candidates: [], entries: [], error: error.message };
-        }
-        if (!active()) return;
-        results.set(id, result);
-        updateProgress();
-      }),
-    );
+  let next = 0;
+  async function previewGroup(ids) {
+    if (ai && ids.length > 1) {
+      const batch = await call("previewNameBatch", { ids });
+      if (!active()) return;
+      for (const result of batch) results.set(result.id, result);
+      updateProgress();
+      return;
+    }
+    await Promise.all(ids.map(async (id) => {
+      let result;
+      try {
+        result = await call("previewNames", { id });
+      } catch (error) {
+        result = { candidates: [], entries: [], error: error.message };
+      }
+      if (!active()) return;
+      results.set(id, result);
+      updateProgress();
+    }));
   }
+  async function previewWorker() {
+    while (next < games.length && active()) {
+      const ids = games.slice(next, next + size).map(({ id }) => id);
+      next += size;
+      await previewGroup(ids);
+    }
+  }
+  await Promise.all(Array.from({ length: concurrency }, previewWorker));
   if (!active()) return;
   list.innerHTML = games.map(editor).join("");
   for (const row of list.children) {
@@ -120,7 +159,13 @@ export async function manualFill(rows, modal, call, saved) {
     inputs.set(id, row.querySelector("input"));
     const options = row.querySelector(".translation-options");
     options.innerHTML = choices(results.get(id));
-    select(row, options.querySelector('button:not([data-library="manual"])'));
+    globalThis.steamSmartMenu(options);
+    const best = automaticCandidate(results.get(id).candidates);
+    if (best)
+      select(
+        row,
+        [...options.children].find((b) => b.dataset.library === best.library),
+      );
   }
   updateSubmit();
   list.hidden = false;

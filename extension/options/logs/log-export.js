@@ -213,13 +213,13 @@ export function showLogExport(
         ],
       });
       const count = await writeLogs(handle, call, ready, (n) =>
-        message("正在导出 · " + n + " 条日志"),
+        message("正在导出 " + n + " 条日志"),
       );
       dialog.close();
       saved(count);
     } catch (error) {
       if (error.name === "AbortError") message("已取消导出");
-      else message("导出失败 · " + error.message, true);
+      else message("导出失败，" + error.message, true);
     } finally {
       busy = false;
       for (const field of form.elements) field.disabled = false;

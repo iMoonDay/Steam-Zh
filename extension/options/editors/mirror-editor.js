@@ -66,7 +66,7 @@ export function mirrorEditor(root, lib, offline, test) {
         feedback.textContent = "正在测试连接";
         try {
           const count = await test(el.readSource());
-          feedback.textContent = "读取成功 · " + count + " 条译名";
+          feedback.textContent = "成功读取 " + count + " 条译名";
           feedback.className = "";
         } catch (error) {
           feedback.className = "bad";

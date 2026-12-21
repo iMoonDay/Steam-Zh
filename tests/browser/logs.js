@@ -64,6 +64,11 @@ try {
     (await logs({ appId: "400", keyword: "调整译名库优先级" })).rows.length,
     0,
   );
+  await api("selectSource", { id, library: b.id });
+  assert.equal(
+    (await logs({ summary: true, limit: 1 })).rows[0].preview,
+    "指定来源为「第二词典」",
+  );
   await api("edit", { id, action: "manual", name: "半衰期 <示例>" });
   await api("edit", { id, action: "lock" });
   await api("edit", { id, action: "unlock" });
@@ -120,6 +125,48 @@ try {
   assert.equal(await page.locator(".log-change").count(), 0);
   assert.equal(await page.locator(".picker").count(), 3);
   assert.equal(await page.locator("select").count(), 0);
+  const source = card(page, "切换译名来源");
+  await source.click();
+  await page.locator(".log-target").filter({ hasText: "生效结果" }).waitFor();
+  await page
+    .locator(".log-after")
+    .getByText("第二词典", { exact: true })
+    .waitFor();
+  await source.evaluate((el) => el.scrollIntoView({ block: "start" }));
+  await ui.screenshot({ path: "output/playwright/log-source.png" });
+  await page.locator(".log-extra").first().click();
+  await page.locator(".log-id").getByText(b.id, { exact: true }).waitFor();
+  await source.click();
+  await page.locator(".log-day").first().waitFor();
+  const manual = card(page, "修改手动译名");
+  assert.match(
+    await manual.locator(".log-preview").innerText(),
+    /半衰期 <示例>/,
+  );
+  assert.match(await manual.locator("time").innerText(), /^\d\d:\d\d:\d\d$/);
+  await manual.click();
+  const historyGroup = page
+    .locator(".log-target")
+    .filter({ hasText: "修改历史" });
+  await historyGroup.waitFor();
+  assert.equal(await historyGroup.getAttribute("aria-expanded"), "false");
+  await historyGroup.click();
+  const extra = page
+    .locator(".log-object")
+    .filter({ hasText: "修改历史" })
+    .locator(".log-extra");
+  await extra.click();
+  await page.getByText("最新记录", { exact: true }).waitFor();
+  await extra.press("Enter");
+  await page
+    .getByText("最新记录", { exact: true })
+    .waitFor({ state: "hidden" });
+  await page.locator("[name=keyword]").fill("最新记录");
+  await manual.waitFor({ state: "attached" });
+  await page.locator(".expanded").waitFor({ state: "hidden" });
+  await manual.click();
+  await page.getByText("最新记录", { exact: true }).waitFor();
+  await page.locator(".log-reset").click();
   await page.locator("[name=keyword]").fill("第一词典");
   await pick(page.locator("[name=category]"), "译名");
   await pick(page.locator("[name=kind]"), "修改");
@@ -136,7 +183,7 @@ try {
   assert.deepEqual(await page.locator(".picker span").allTextContents(), [
     "全部分类",
     "全部变动类型",
-    "全部触发来源",
+    "全部触发方式",
   ]);
   await page.locator("[name=from]").fill("2026-02-01");
   await page.locator("[name=to]").fill("2026-01-01");
@@ -164,7 +211,7 @@ try {
     value: { aliases: ["传送门"], sortName: "Portal" },
   });
   await page.getByText("有新日志，点击刷新").click();
-  await card(page, "修改别名与排序").waitFor();
+  await card(page, "修改别名和排序名").waitFor();
   await ui.screenshot({ path: "output/playwright/operation-logs.png" });
   await page.locator(".log-export").click();
   await period.click();
@@ -193,7 +240,7 @@ try {
     await page.locator(".log-summary").count(),
   );
   assert.ok(JSON.stringify(exported.logs).includes("半衰期 <示例>"));
-  await card(page, "修改别名与排序").click();
+  await card(page, "修改别名和排序名").click();
   await page.getByText("传送门", { exact: true }).waitFor();
   await card(page, "撤销译名修改").click();
   assert.equal(await page.locator(".expanded").count(), 2);
@@ -315,6 +362,15 @@ try {
       .evaluateAll((items) => items.every((el) => el.clientWidth > 80)),
   );
   await ui.screenshot({ path: "output/playwright/operation-logs-narrow.png" });
+  await batchCard.click();
+  await page.locator(".log-change").first().waitFor();
+  assert.ok(
+    await page
+      .locator(".log-list")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  );
+  await ui.screenshot({ path: "output/playwright/log-narrow-open.png" });
+  await batchCard.click();
   await page.locator(".log-export").click();
   await pick(period, "custom");
   const [yesterday, today] = await ui.evaluate(() =>
@@ -343,6 +399,38 @@ try {
       ).size,
   );
   assert.equal(games, 2000);
+
+  const days = await ui.evaluate(async () => {
+    const { logView } = await import("./options/logs/log-view.js");
+    const root = document.body.appendChild(document.createElement("div"));
+    root.id = "gameLogs";
+    const older = new Date();
+    older.setDate(older.getDate() - 1);
+    const rows = [Date.now(), Date.now(), +older].map((time, i) => ({
+      time,
+      operation: String(i),
+      count: 1,
+      action: "测试",
+      origin: "手动操作",
+    }));
+    const view = logView(root, async (_, { cursor }) =>
+      cursor
+        ? { rows: rows.slice(1), cursor: null }
+        : { rows: rows.slice(0, 1), cursor: [1, 1] },
+    );
+    view.refresh();
+    await new Promise(requestAnimationFrame);
+    const labels = Array.from(
+      root.querySelectorAll(".log-day"),
+      (el) => el.textContent,
+    );
+    view.dispose();
+    root.remove();
+    return labels;
+  });
+  assert.equal(days.length, 2);
+  assert.match(days[0], /^今天.*2 条$/);
+  assert.match(days[1], /^昨天.*1 条$/);
 
   const migration = await ui.evaluate(async () => {
     const open = indexedDB.open.bind(indexedDB);

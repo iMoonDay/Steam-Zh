@@ -40,9 +40,9 @@ test("Only changed leaves are logged, including empty values and collection dele
       { b: false, aliases: ["新名"], a: 0 },
     ),
     [
-      { field: "别名 · 第 1 项", kind: "修改", before: "旧名", after: "新名" },
+      { field: "别名 › 第 1 项", kind: "修改", before: "旧名", after: "新名" },
       {
-        field: "别名 · 第 2 项",
+        field: "别名 › 第 2 项",
         kind: "删除",
         before: "别名",
         after: "不存在",
@@ -72,7 +72,7 @@ test("Library changes track per-game entries and resolved choices, including ski
   );
   assert.deepEqual(
     changed.map((r) => r.object),
-    ["本地库 · 词条"],
+    ["本地库 › 词条"],
   );
   const prefs = { ...defaults, skip: true };
   const skipped = operationLogs(
@@ -86,6 +86,23 @@ test("Library changes track per-game entries and resolved choices, including ski
       .find((r) => r.appId === "220")
       .fields.some((f) => f.after === "跳过"),
   );
+});
+
+test("Library summaries count entries once regardless of the number of changed fields", () => {
+  const lib = state.libs.one;
+  const old = {
+    ...state,
+    libs: {
+      one: { ...lib, entries: { ...lib.entries, 400: { name: "传送门" } } },
+    },
+  };
+  const entries = {
+    220: { name: "新译名", updated_at: 1000 },
+    440: { name: "军团要塞", updated_at: 2000 },
+  };
+  const rows = logs({ libs: { one: { ...lib, entries } } }, old);
+  assert.equal(rows[0].preview, "词条：新增 1 条，修改 1 条，删除 1 条");
+  assert.ok(rows.slice(1).every((row) => !row.preview));
 });
 
 test("Batched ownership, task outcomes and provider caches retain exact AppIDs", () => {

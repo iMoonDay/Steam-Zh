@@ -214,7 +214,7 @@ try {
   await open(Buffer.from('{"format":"steam-zh-full"}'), false);
   await ui.locator("#notice").filter({ hasText: "损坏" }).waitFor();
   await open();
-  await ui.getByText("密码提示 · " + hint, { exact: true }).waitFor();
+  await ui.getByText("密码提示：" + hint, { exact: true }).waitFor();
   await field.fill("wrong-password");
   await submit.click();
   await ui.locator("dialog .bad").filter({ hasText: "密码错误" }).waitFor();
@@ -440,6 +440,7 @@ try {
     (lib) => lib.platform === "local",
   );
   await api("remove", { lib: { id: local.id } });
+  await ui.locator("#importMenuButton").click();
   await restoreOne(
     "importLibraries",
     "libraries.json",

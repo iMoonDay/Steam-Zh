@@ -1,3 +1,4 @@
+import { validSmartKey } from "../../shared/recommendations.js";
 import {
   record,
   fullSnapshot,
@@ -75,13 +76,15 @@ function inspect(snapshot) {
     check(Object.keys(data[name] ?? {}).every(validId), invalid);
   for (const [id, lib] of Object.entries(data.libs ?? {}))
     check(
-      lib.id === id && id !== "manual" && typeof lib.name === "string",
+      lib.id === id && id !== "manual" && id !== "smart" && typeof lib.name === "string",
       invalid,
     );
   for (const entry of Object.values(data.manual ?? {}))
     check(typeof entry.name === "string" && entry.name.trim(), invalid);
-  for (const rule of Object.values(data.rules ?? {}))
+  for (const rule of Object.values(data.rules ?? {})) {
     check(["original", "source", "locked"].includes(rule.mode), invalid);
+    if (rule.library === "smart") check(validSmartKey(rule.smartKey), invalid);
+  }
   for (const list of Object.values(data.history ?? {}))
     check(Array.isArray(list), invalid);
   for (const [id, copy] of Object.entries(data.backups ?? {}))

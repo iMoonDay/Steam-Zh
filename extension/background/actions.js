@@ -7,8 +7,10 @@ import {
   parseFile,
   parseSteamBuff,
   resolve,
+  sourceCandidate,
   ordered,
   libraryList,
+  libraryEntries,
   repositoryURL,
   validId,
   hasRecord,
@@ -36,7 +38,7 @@ import {
   resetSource,
 } from "./network.js";
 import { credential, isPendingChange } from "./repository.js";
-import { bindMirrors } from "./mirrors.js";
+import { bindMirrors, mirrorConfigs } from "./mirrors.js";
 import {
   sourceOptions,
   sourceAuth,
@@ -71,12 +73,18 @@ function queryResult(lib, id) {
   if (entry?.error) return "查询失败（" + entry.error + "）";
   if (entry?.skipped) return "已跳过（" + entry.skipped + "）";
   if (entry)
-    return entry.until <= Date.now() ? "无结果（缓存已过期）" : "无结果";
+    return entry.until <= Date.now() ? "未找到译名（缓存已过期）" : "未找到译名";
   const reason = sourceStatus(lib.id);
   if (reason) return "来源暂停（" + reason + "）";
   if (providers[lib.platform].secret && !state.credentials[lib.id])
     return "待配置";
   return "未查询";
+}
+
+function libraryCounts(lib, entries) {
+  if (!online(lib)) return { count: Object.keys(entries).length };
+  const records = Object.values(sourceEntries(state, lib));
+  return { count: records.filter((e) => e.name).length, cacheCount: records.length };
 }
 
 export function snapshot() {
@@ -100,7 +108,7 @@ export function snapshot() {
     const row = resolve(state, id, state.games[id]?.original, libs);
     if (row.status === "error" || row.status === "missing")
       row.queryDetails = sources
-        .map((lib) => `${lib.name} · ${queryResult(lib, id)}`)
+        .map((lib) => `${lib.name}：${queryResult(lib, id)}`)
         .join("\n");
     return {
       ...row,
@@ -127,16 +135,20 @@ export function snapshot() {
         ? {
             endpoint: l.endpoint ?? state.credentials[l.id]?.endpoint,
             model: l.model ?? state.credentials[l.id]?.model,
-            prompt: aiPrompt(l.prompt ?? state.credentials[l.id]?.prompt),
+            prompt: aiPrompt(l.prompt ?? state.credentials[l.id]?.prompt, state.prefs.aiPrompt),
+            useGlobalPrompt: !(l.prompt ?? state.credentials[l.id]?.prompt),
           }
         : {}),
       blocked: sourceStatus(l.id),
-      count: online(l)
-        ? Object.values(sourceEntries(state, l)).filter((e) => e.name).length
-        : Object.keys(entries).length,
+      ...libraryCounts(l, entries),
       syncing: syncing(l),
     })),
   };
+}
+
+function removeCredentials(lib) {
+  const keys = [lib.id, ...(lib.mirrors ?? []).map((m) => m.sourceId)];
+  return Object.fromEntries(keys.map((key) => [key, null]));
 }
 
 export async function saveLibrary(input, remove = false) {
@@ -153,8 +165,8 @@ export async function saveLibrary(input, remove = false) {
       (s) => manualPatch(s, localEntries(input.names, s.manual), true),
       {
         backupLabel: Object.keys(input.names ?? {}).length
-          ? "编辑手动指定词库"
-          : "清空手动指定词库",
+          ? "编辑手动指定词典"
+          : "清空手动指定词典",
       },
     );
     notify();
@@ -176,7 +188,6 @@ export async function saveLibrary(input, remove = false) {
     isOnline = online({ platform });
     if (remove) {
       check(old, "来源不存在");
-      const keys = [id, ...(old.mirrors ?? []).map((m) => m.sourceId)];
       const patch = {
         libs: { [id]: null },
         settings: {
@@ -184,7 +195,7 @@ export async function saveLibrary(input, remove = false) {
             .map((l) => l.id)
             .filter((key) => key !== id),
         },
-        credentials: Object.fromEntries(keys.map((k) => [k, null])),
+        credentials: removeCredentials(old),
       };
       if (isOnline) clearSource(state, patch, old);
       return patch;
@@ -217,7 +228,7 @@ export async function saveLibrary(input, remove = false) {
           ? {
               endpoint: previous.endpoint,
               model: previous.model,
-              prompt: previous.prompt,
+              prompt: old?.prompt ?? previous.prompt,
             }
           : {}),
       };
@@ -225,13 +236,6 @@ export async function saveLibrary(input, remove = false) {
       const auth = sourceAuth({ ...input, ...config, platform }, old, previous);
       patch.credentials = { [id]: auth };
       Object.assign(lib, config, { entries: {} });
-      if (
-        old &&
-        (JSON.stringify(sourceOptions(base)) !== JSON.stringify(config) ||
-          previous?.key !== auth?.key ||
-          previous?.clientId !== auth?.clientId)
-      )
-        clearSource(state, patch, old);
     } else if (platform === "local") {
       lib.entries =
         input.names === undefined && old
@@ -284,7 +288,8 @@ export async function saveLibrary(input, remove = false) {
           activeSource: null,
           fileUpdated: null,
           sourceErrors: [],
-          entries: {},
+          // Keep the last local snapshot until the new configuration syncs.
+          entries: old?.entries ?? {},
           pushed: {},
           sha: null,
           synced: null,
@@ -319,27 +324,150 @@ export async function saveLibrary(input, remove = false) {
   return { id };
 }
 
-function newDictionary(s, name, entries) {
+function insertLibrary(s, lib, after) {
   const id = crypto.randomUUID();
+  const order = libraryList(s.libs, s.settings.libraryOrder).map((l) => l.id);
+  order.splice(after ? order.indexOf(after) + 1 : order.length, 0, id);
   return {
     libs: {
       [id]: {
         id,
-        name: title(name),
-        platform: "local",
-        enabled: true,
+        revision: crypto.randomUUID(),
         priority: 100,
         order: Date.now(),
-        entries,
+        ...lib,
       },
     },
-    settings: {
-      libraryOrder: [
-        ...libraryList(s.libs, s.settings.libraryOrder).map((l) => l.id),
-        id,
-      ],
-    },
+    settings: { libraryOrder: order },
   };
+}
+
+function newDictionary(s, name, entries) {
+  return insertLibrary(s, {
+    name: title(name),
+    platform: "local",
+    enabled: true,
+    entries,
+  });
+}
+
+function copyLibrary(s, lib) {
+  const { platform, repository, branch, path, access } = lib;
+  const copy = {
+    name: lib.name.slice(0, 508) + "（副本）",
+    platform,
+    enabled: false,
+    entries: {},
+  };
+  if (platform === "local") copy.entries = libraryEntries(s, lib);
+  else if (online(lib)) {
+    // Older AI sources keep their endpoint, model and prompt alongside the key.
+    const auth = platform === "ai" ? s.credentials[lib.id] : null;
+    Object.assign(copy, sourceOptions({ ...lib, ...auth, enabled: false }));
+  } else {
+    Object.assign(copy, {
+      repository,
+      branch,
+      path,
+      access,
+      sourceId: crypto.randomUUID(),
+      mirrors: mirrorConfigs(lib).map((m) => ({
+        ...m,
+        sourceId: crypto.randomUUID(),
+      })),
+    });
+  }
+  return insertLibrary(s, copy, lib.id);
+}
+
+function getLibrary(s, id, allowLocal = false) {
+  const lib = typeof id === "string" && Object.hasOwn(s.libs, id) && s.libs[id];
+  check(lib, "译名库不存在");
+  check(
+    allowLocal || online(lib) || remoteLibrary(lib),
+    "仅在线来源和远程仓库有缓存",
+  );
+  return lib;
+}
+
+export function libraryCache(id) {
+  return sourceEntries(state, getLibrary(state, id));
+}
+
+export async function manageLibrary(action, id, revision) {
+  const labels = {
+    copyLibrary: "复制译名库",
+    clearCache: "清空译名库缓存",
+    generateLocal: "生成本地词典",
+    convertLocal: "转为本地词典",
+  };
+  check(Object.hasOwn(labels, action), "未知译名库操作");
+  await write(
+    (s) => {
+      const lib = getLibrary(s, id, action === "copyLibrary");
+      check(lib.revision === revision, "来源已变更，请重新操作");
+      if (action === "copyLibrary") return copyLibrary(s, lib);
+      const { name, enabled, order, priority } = lib;
+      let entries;
+      if (action !== "clearCache") {
+        entries = libraryEntries(s, lib);
+        check(Object.keys(entries).length, "缓存中没有可用译名");
+        if (action === "generateLocal")
+          return insertLibrary(
+            s,
+            {
+              name: name.slice(0, 506) + "（本地词典）",
+              platform: "local",
+              enabled: false,
+              entries,
+            },
+            id,
+          );
+      }
+      checkIdle(id);
+      check(!syncing(lib), "正在同步译名库，请稍后重试。");
+      // A new revision invalidates pending previews and stale lookup results.
+      const next = { ...lib, revision: crypto.randomUUID() };
+      const patch = { libs: { [id]: next } };
+      if (online(lib)) clearSource(s, patch, lib);
+      if (action === "convertLocal") {
+        patch.libs[id] = {
+          id,
+          name,
+          enabled,
+          order,
+          priority,
+          platform: "local",
+          entries,
+          revision: next.revision,
+        };
+        patch.credentials = removeCredentials(lib);
+        patch.jobs = { ["blocked:" + id]: null };
+        patch.settings = {
+          libraryOrder: libraryList(s.libs, s.settings.libraryOrder).map(
+            (l) => l.id,
+          ),
+        };
+      } else if (remoteLibrary(lib)) {
+        // The next pull must fetch the file even if the remote ETag is unchanged.
+        Object.assign(next, {
+          entries: {},
+          versions: {},
+          activeSource: null,
+          synced: null,
+          fileUpdated: null,
+          etag: null,
+          sha: null,
+          error: null,
+          sourceErrors: [],
+        });
+      }
+      return patch;
+    },
+    { action: labels[action] },
+  );
+  if (action === "convertLocal") await scheduleAutoPush();
+  notify();
 }
 
 export async function importLibrary(file, name, id) {
@@ -357,7 +485,7 @@ export async function importLibrary(file, name, id) {
     return {
       libs: { [id]: { ...lib, entries: { ...lib.entries, ...entries } } },
     };
-  }, { backupLabel: "导入译名库 · " + name });
+  }, { backupLabel: `导入译名库「${name}」` });
   notify();
   return { count, skipped: steamBuff ? file.items.length - count : 0 };
 }
@@ -386,7 +514,7 @@ export async function importFile(file, name) {
       ? newDictionary(s, name, entries)
       : {};
     return { ...dictionary, rules, changes };
-  }, { backupLabel: "导入译名 · " + name });
+  }, { backupLabel: `导入译名「${name}」` });
   notify();
   const total = Object.keys(records).length;
   if (steamBuff)
@@ -394,7 +522,7 @@ export async function importFile(file, name) {
   return { count: total - conflicts, conflicts };
 }
 
-export async function selectSource(id, library) {
+export async function selectSource(id, library, smartKey) {
   check(validId(id) && typeof library === "string", "译名来源无效");
   await write((s) => {
     check(hasRecord(s, id), "游戏记录已更新，请刷新页面后重试。");
@@ -402,10 +530,17 @@ export async function selectSource(id, library) {
     if (library === "original")
       return { rules: { [id]: { mode: "original", updated_at: now() } } };
     const row = resolve(s, id, s.games[id]?.original);
-    const choice = row.candidates.find((c) => c.library === library);
+    const choice = sourceCandidate(row.candidates, library, smartKey);
     check(choice, "该来源的译名已不可用，请重新选择。");
     return {
-      rules: { [id]: { mode: "source", library, updated_at: now() } },
+      rules: {
+        [id]: {
+          mode: "source",
+          library,
+          updated_at: now(),
+          ...(library === "smart" && { smartKey }),
+        },
+      },
     };
   }, { action: library === "original" ? "使用游戏原名" : "切换译名来源" });
   notify([id]);
@@ -543,6 +678,7 @@ export async function batch(ids, action, name, bulk = false) {
               origin: row.choice.library,
               label: row.choice.label,
               library: previous?.library,
+              ...(previous?.smartKey && { smartKey: previous.smartKey }),
             };
           } else if (
             action === "unlock" &&
@@ -552,6 +688,7 @@ export async function batch(ids, action, name, bulk = false) {
             rules[id] = {
               mode: "source",
               library: previous.library,
+              ...(previous.smartKey && { smartKey: previous.smartKey }),
               updated_at,
             };
           } else {
@@ -572,7 +709,7 @@ export async function batch(ids, action, name, bulk = false) {
             clearManualName: "清除手动译名",
             lock: "锁定译名",
             unlock: "解锁译名",
-            auto: "恢复自动汉化",
+            auto: "恢复自动选择",
             original: "使用游戏原名",
           }[action],
       },

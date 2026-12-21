@@ -4,6 +4,7 @@ import { lookup, notify, sourcePause } from "./network.js";
 import { compareName } from "./translation.js";
 import {
   check,
+  lookupLimits,
   canQuery,
   resolve,
   validId,
@@ -14,7 +15,7 @@ import {
 } from "../shared/model.js";
 
 const logLimit = 200;
-const batchSize = 4;
+const runningGroups = new Map();
 let busy = false;
 export const fillBusy = () => busy;
 const missing = (row) => ["pending", "missing", "error"].includes(row.status);
@@ -25,7 +26,7 @@ function cooldown(s) {
   return {
     until: Math.min(...pauses.map((p) => p.until)),
     reason: sources
-      .map((l, i) => l.name + " · " + pauses[i].message)
+      .map((l, i) => l.name + "：" + pauses[i].message)
       .join(" / "),
   };
 }
@@ -37,7 +38,7 @@ export function progress() {
     ...status,
     retryCount: failedIds?.length ?? 0,
     cooldown: cooldown(state),
-    current: busy ? ids.slice(job.offset, job.offset + batchSize) : [],
+    current: [...runningGroups.keys()].flat(),
     total: ids.length,
     done: job.offset,
     draining: busy && job.paused,
@@ -167,14 +168,16 @@ async function fillGame(s, id) {
     if (hit) report(hit, online(hit) ? "cached" : "local", row.choice.name);
     return entry(
       "skipped",
-      row.mode === "original" ? "游戏原名" : row.choice?.name || "已跳过",
+      row.status === "skipped"
+        ? "已开启跳过含汉字的原名"
+        : row.mode === "original" ? "游戏原名" : row.choice?.name || "已跳过",
     );
   }
   try {
     if (compare) {
       const best = await compareName(id, report);
       return best
-        ? entry("ok", `${best.name} · ${best.label}`)
+        ? entry("ok", `${best.name}（${best.label}）`)
         : entry("empty");
     }
     if (!(await lookup(id, "fill", report))) return entry("empty");
@@ -184,7 +187,26 @@ async function fillGame(s, id) {
   }
   const { choice } = resolve(s, id, original);
   if (choice?.library === "manual") return entry("skipped", choice.name);
-  return entry("ok", choice ? `${choice.name} · ${choice.label}` : "");
+  return entry("ok", choice ? `${choice.name}（${choice.label}）` : "");
+}
+
+function startGroups(s, job) {
+  const { size, concurrency } = lookupLimits(s);
+  const reserved = new Set([...runningGroups.keys()].flat());
+  let next = job.offset;
+  while (runningGroups.size < concurrency && next < job.ids.length) {
+    const group = [];
+    while (group.length < size && next < job.ids.length) {
+      const id = job.ids[next++];
+      if (!reserved.has(id)) group.push(id);
+    }
+    if (!group.length) break;
+    const work = Promise.all(group.map((id) => fillGame(s, id)));
+    runningGroups.set(group, work.then(
+      (batch) => ({ group, batch }),
+      (error) => ({ group, error }),
+    ));
+  }
 }
 
 async function pump() {
@@ -194,8 +216,8 @@ async function pump() {
     while (true) {
       const s = await read(),
         job = s.jobs.fill;
-      if (!job || job.paused || job.offset >= job.ids.length) break;
-      if (!canQuery(s) || cooldown(s)) {
+      if (!job || job.offset >= job.ids.length) break;
+      if (!job.paused && (!canQuery(s) || cooldown(s))) {
         await write((s) => ({
           jobs: {
             fill: {
@@ -205,10 +227,13 @@ async function pump() {
             },
           },
         }), { action: "自动暂停汉化", automatic: true });
-        break;
+      } else if (!job.paused) {
+        startGroups(s, job);
       }
-      const group = job.ids.slice(job.offset, job.offset + batchSize);
-      const batch = await Promise.all(group.map((id) => fillGame(s, id)));
+      if (!runningGroups.size) break;
+      broadcast();
+      const { group, batch, error } = await Promise.race(runningGroups.values());
+      if (error) throw error;
       const outcomes = batch.filter((o) => o.status !== "deferred");
       await write((s) => {
         const fill = { ...s.jobs.fill };
@@ -231,28 +256,34 @@ async function pump() {
         for (const outcome of outcomes) fill[outcome.status]++;
         outcomes.sort((a, b) => a.time - b.time);
         fill.log = [...(fill.log ?? []), ...outcomes].slice(-logLimit);
-        // A serial provider can pause while the rest of this batch is still queued.
-        if (outcomes.length !== group.length) {
+        // Only completed IDs belong before the persisted offset. Slower groups
+        // and deferred titles must remain available after a pause or restart.
+        if (outcomes.some((o, i) => o.id !== fill.ids[fill.offset + i])) {
+          const done = new Set(outcomes.map((o) => o.id));
+          const end = fill.ids.indexOf(group.at(-1), fill.offset) + 1;
+          const pending = fill.ids.slice(fill.offset, end).filter((id) => !done.has(id));
           fill.ids = [...fill.ids];
           fill.ids.splice(
             fill.offset,
-            group.length,
-            ...outcomes.map((o) => o.id),
-            ...batch.filter((o) => o.status === "deferred").map((o) => o.id),
+            end - fill.offset,
+            ...done,
+            ...pending,
           );
         }
         fill.offset += outcomes.length;
         if (fill.offset < fill.ids.length && cooldown(s)) fill.paused = true;
         return { jobs: { fill } };
       }, { action: "更新汉化进度", automatic: true });
+      runningGroups.delete(group);
       notify(group);
-      broadcast();
     }
   } catch (error) {
     await write((s) => ({
       jobs: { fill: { ...s.jobs.fill, paused: true, error: error.message } },
     }), { action: "汉化任务异常", automatic: true });
   } finally {
+    await Promise.allSettled(runningGroups.values());
+    runningGroups.clear();
     busy = false;
     broadcast();
   }

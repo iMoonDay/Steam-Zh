@@ -1,6 +1,39 @@
 import { check, validId } from "../shared/model.js";
 import { categories, kinds, origins } from "../shared/log-diff.js";
 
+// Derive a short result from the first matching detail, including for old logs.
+function preview({ fields, object, fromName, toName }) {
+  const preferred = [
+    "错误",
+    "指定来源",
+    "生效译名",
+    "名称",
+    "译名来源",
+    "选择模式",
+    "状态",
+  ];
+  const change =
+    preferred
+      .map((name) => fields.find((f) => f.field === name))
+      .find((f) => f && f.kind !== "删除" && f.after !== "空值") ??
+    fields.find((f) => !/时间$|标识$|^最新记录$|^via$/.test(f.field));
+  if (!change) return "";
+  const { field, kind } = change;
+  const before = (field === "指定来源" && fromName) || change.before;
+  const after = (field === "指定来源" && toName) || change.after;
+  const label = object === "译名库优先级"
+    ? field.replace(/^优先级 (?:›|·) 第 (\d+) 项$/, "第 $1 位")
+    : field === "名称" && object === "手动译名" ? object : field;
+  const short = (s) => {
+    if (object === "译名库优先级") s = s.replace(/ \([^)]+\)$/, "");
+    return s.length > 60 ? s.slice(0, 59) + "…" : s;
+  };
+  if (kind === "删除") return "删除" + label + "：" + short(before);
+  if (kind === "修改")
+    return label + "：" + short(before) + " → " + short(after);
+  return label + "：" + short(after);
+}
+
 export function createLogStore(db) {
   const store = db.createObjectStore("operationLogs", {
     keyPath: "seq",
@@ -124,6 +157,9 @@ export function findLogs(
               row.object,
               row.game,
               row.appId,
+              ...(row.fields.some((f) => f.field === "指定来源")
+                ? [row.fromName, row.toName]
+                : []),
               ...row.fields.flatMap((f) => [f.field, f.before, f.after]),
             ]
               .join("\n")
@@ -132,6 +168,15 @@ export function findLogs(
         ) {
           if (summary) {
             const { fields, ...header } = row;
+            const bulk = row.gameCount > 1 && !appId;
+            if (
+              category ||
+              kind ||
+              search ||
+              (appId && row.gameCount > 1) ||
+              !header.preview
+            )
+              header.preview = bulk ? "" : preview(row);
             rows.push(header);
             const first = store
               .index("operation")

@@ -29,6 +29,7 @@ const labels = {
   source: "来源",
   locked: "锁定",
   library: "指定来源",
+  smartKey: "推荐依据（本体 AppID 与规则）",
   updated_at: "更新时间",
   label: "来源名称",
   origin: "原来源",
@@ -45,6 +46,9 @@ const labels = {
   endpoint: "接口地址",
   model: "模型",
   prompt: "提示词",
+  aiPrompt: "通用 AI 翻译提示词",
+  aiBatchSize: "AI 批量请求数量",
+  aiConcurrency: "AI 并发请求数",
   field: "返回字段",
   cacheDays: "缓存天数",
   lookupMode: "查询方式",
@@ -93,7 +97,7 @@ const labels = {
   offset: "已处理",
   ok: "成功",
   failed: "失败",
-  empty: "无结果",
+  empty: "未找到译名",
   skipped: "跳过",
   paused: "已暂停",
   compare: "完整汉化",
@@ -122,7 +126,7 @@ const choices = {
     failed: "失败",
     ok: "成功",
     cached: "缓存命中",
-    empty: "无结果",
+    empty: "未找到译名",
     local: "本地命中",
     unqueried: "未查询",
     deferred: "延后",
@@ -201,6 +205,7 @@ function display(key, value) {
     return choices[key][value];
   if (["source", "platform", "origin", "library"].includes(key)) {
     if (value === "manual") return "手动指定";
+    if (value === "smart") return "智能推荐";
     if (Object.hasOwn(providers, value)) return providers[value].name;
   }
   return String(value);
@@ -236,7 +241,7 @@ export function difference(a, b, field = "", key = "", out = []) {
           : Object.hasOwn(labels, k)
             ? labels[k]
             : k;
-        difference(a?.[k], b?.[k], field ? field + " · " + name : name, k, out);
+        difference(a?.[k], b?.[k], field ? field + " › " + name : name, k, out);
       }
       return out;
     }

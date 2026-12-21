@@ -84,7 +84,9 @@ async function testLibraryFiles(ui, api) {
   const before = await api("exportSettings");
   await ui.locator("[data-tab=libs]").click();
   const row = ui.locator(`[data-library="${id}"]`);
-  await row.locator("[data-action=exportLibrary]").click();
+  const more = row.locator("[data-library-more]");
+  await more.click();
+  await ui.locator("#libraryMenu [data-action=exportLibrary]").click();
   await ui.waitForFunction(() => savedFiles.length === 5);
   const [filename, file] = await ui.evaluate(() => savedFiles.at(-1));
   assert.equal(filename, "steam-zh-独立词典.json");
@@ -101,7 +103,7 @@ async function testLibraryFiles(ui, api) {
       buffer: Buffer.from(JSON.stringify(content)),
     });
   };
-  const merge = row.locator("[data-action=importLibrary]");
+  const merge = ui.locator("#libraryMenu [data-action=importLibrary]");
   const changes = {
     ...file,
     entries: {
@@ -109,9 +111,11 @@ async function testLibraryFiles(ui, api) {
       570: { ...file.entries[220], name: "新增", aliases: ["别名"] },
     },
   };
+  await more.click();
   await upload(merge, changes);
   await ui.locator("dialog .cancel").click();
   assert.deepEqual(await api("localNames", { id }), names);
+  await more.click();
   await upload(merge, changes);
   await ui.locator("dialog .primary").click();
   await ui.locator("dialog").waitFor({ state: "hidden" });
@@ -123,6 +127,7 @@ async function testLibraryFiles(ui, api) {
   await api("restore", { id: (await api("backups"))[0].id });
   assert.deepEqual(await api("localNames", { id }), names);
   await assert.rejects(api("importLibrary", { id: "heybox", file }));
+  await ui.locator("#importMenuButton").click();
   await upload(ui.locator("#libs .heading [data-action=importLibrary]"), file);
   await ui
     .locator("#libraries .line")
@@ -148,6 +153,7 @@ async function testLibraryFiles(ui, api) {
   assert.doesNotMatch(JSON.stringify(bundle), /"prefs"|"rules"|"credentials"/);
   await api("remove", { lib: { id: copy.id } });
   const button = ui.locator("[data-action=importLibraries]");
+  await ui.locator("#importMenuButton").click();
   await upload(button, bundle);
   await ui.locator("dialog .cancel").click();
   assert.deepEqual(await api("exportSettings"), before);
@@ -155,6 +161,7 @@ async function testLibraryFiles(ui, api) {
   broken.libraries.at(-1).entries[400].name = "";
   await assert.rejects(api("importLibraries", { file: broken }));
   assert.deepEqual(await api("exportSettings"), before);
+  await ui.locator("#importMenuButton").click();
   await upload(button, bundle);
   await ui.locator("#allParts").check();
   await ui.locator("dialog .primary").click();

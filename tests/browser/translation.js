@@ -92,12 +92,12 @@ export async function testTranslation(ui, api, worker, one, two) {
   await command("manualFill").click();
   const input = (key) => ui.locator(`#translations [data-game="${key}"] input`);
   const submit = ui.locator("dialog .primary");
-  await ui.getByText("正在查询 · 2 / 3").waitFor();
+  await ui.getByText("正在查询（2 / 3）").waitFor();
   assert.ok(await submit.isHidden());
   assert.ok(await ui.locator("dialog .cancel").isVisible());
   assert.equal(await ui.locator("#translations [data-game]").count(), 0);
   await worker.evaluate(() => globalThis.release());
-  await ui.getByText(/查询完成 · 3/).waitFor();
+  await ui.getByText(/查询完成（3/).waitFor();
   assert.equal(await ui.locator("#translations [data-game]").count(), 3);
   assert.equal(await input(custom).inputValue(), "雨");
   await input(custom).fill("雨夜");
@@ -132,7 +132,7 @@ export async function testTranslation(ui, api, worker, one, two) {
   await open();
   await command("fill").locator(".fill-arrow").hover();
   await command("manualFill").click();
-  await ui.getByText(/查询完成 · 1/).waitFor();
+  await ui.getByText(/查询完成（1/).waitFor();
   await ui.locator("dialog .cancel").click();
   assert.equal((await row()).choice.library, two.id);
   await ui.reload();
@@ -183,7 +183,7 @@ export async function testTranslation(ui, api, worker, one, two) {
   assert.equal(await ui.locator("#rows tr").count(), 0);
   await ui.locator('#tabs [data-group="missing"]').click();
   await blankPicker.filter({ hasText: "自动选择" }).waitFor();
-  assert.equal(await listedName(blank), "·");
+  assert.equal(await listedName(blank), "—");
   await ui.locator('#tabs [data-group="all"]').click();
   assert.equal((await row(blank)).mode, "auto");
   await api("set", { key: "offline", value: true });

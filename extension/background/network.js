@@ -1,6 +1,7 @@
-import { read, state, write } from "./db.js";
+import { broadcastChanges, read, state, write } from "./db.js";
 import { queueAppTypes, cancelAppTypes } from "./app-types.js";
-import { fetchAiModels, queryProvider } from "./providers.js";
+import { fetchAiModels, queryAiBatch, queryProvider } from "./providers.js";
+import { addStoreHints } from "./store-descriptions.js";
 import { readSnapshot } from "./mirrors.js";
 import {
   credential,
@@ -33,24 +34,32 @@ import {
 let channel = new AbortController();
 let onlineChannel = new AbortController();
 const running = new Map();
-function limitConcurrency(slots) {
+function limitConcurrency(limit) {
   const queue = [];
+  let active = 0;
+  function drain() {
+    while (queue.length && active < limit()) {
+      active++;
+      queue.shift()();
+    }
+  }
   return async (work) => {
-    if (slots > 0) slots--;
-    else await new Promise((resolve) => queue.push(resolve));
+    await new Promise((resolve) => {
+      queue.push(resolve);
+      drain();
+    });
     try {
       return await work();
     } finally {
-      // Hand the occupied slot directly to the next waiter.
-      if (queue.length) queue.shift()();
-      else slots++;
+      active--;
+      drain();
     }
   };
 }
 const queues = Object.fromEntries(
   providerIds.map((key) => [
     key,
-    limitConcurrency(providers[key].concurrency ?? 1),
+    limitConcurrency(() => key === "ai" ? state.prefs.aiConcurrency : providers[key].concurrency ?? 1),
   ]),
 );
 export function sourcePause(key) {
@@ -72,25 +81,37 @@ export async function listAiModels({ id, endpoint, key }) {
   return fetchAiModels(access, signal);
 }
 
+function providerAccess(lib) {
+  const auth = state.credentials[lib.id];
+  if (lib.platform !== "ai" || !auth) return auth;
+  return { ...auth, prompt: (lib.prompt ?? auth.prompt) || state.prefs.aiPrompt };
+}
+
 export async function testProvider(key) {
   const lib = state.libs[key];
+  const { signal } = onlineChannel;
   check(online(lib) && lib.enabled && !state.prefs.offline, "当前无法测试");
   await checkAccess(lib);
-  const data = await queryProvider(
-    lib.platform,
-    "570",
-    "Dota 2",
-    state.credentials[key],
-    onlineChannel.signal,
-    lib,
-    state.settings.glossary,
-  );
+  const query = () => {
+    check(state.libs[key] === lib, "译名库已变更");
+    return queryProvider(
+      lib.platform,
+      "570",
+      "Dota 2",
+      providerAccess(lib),
+      signal,
+      lib,
+      state.settings.glossary,
+    );
+  };
+  const data = await (lib.platform === "ai" ? queues.ai(query) : query());
   await resetSource(key);
   return data.name;
 }
 
 export function cancel(all) {
   onlineChannel.abort();
+  flushAi();
   onlineChannel = new AbortController();
   if (all) {
     cancelAppTypes();
@@ -109,13 +130,7 @@ export function publishNameSettings() {
 
 export function notify(ids, removed = false) {
   if (ids && !removed) ids = ids.filter((id) => hasRecord(state, id));
-  const message = { type: "changed", ids, removed };
-  chrome.tabs.query({}).then((tabs) => {
-    for (const tab of tabs)
-      if (tab.id != null)
-        chrome.tabs.sendMessage(tab.id, message).catch(() => {});
-  });
-  chrome.runtime.sendMessage(message).catch(() => {});
+  broadcastChanges(ids, removed);
 }
 
 function share(key, work) {
@@ -470,23 +485,126 @@ async function checkAccess(lib) {
       pause: true,
     });
 }
-async function fetchCandidate(id, lib, signal, preview, automatic) {
+// Collect only titles that reached this AI source after higher-priority lookups.
+// Flush partial batches when all lookups are ready, including those already
+// queued for AI. A slow non-AI provider must not hold up a batch indefinitely.
+const pendingAi = new Map();
+let activeLookups = 0;
+let waitingAi = 0;
+
+function flushAi() {
+  for (const group of pendingAi.values()) dispatchAi(group);
+}
+
+function enqueueAi(lib, signal, appid, title, mode) {
+  if (!title) return { skipped: "缺少原名", name: "" };
+  let group = pendingAi.get(lib);
+  if (!group) {
+    group = { lib, signal, items: [] };
+    pendingAi.set(lib, group);
+    group.timer = setTimeout(() => dispatchAi(group), 1500);
+  }
+  return new Promise((resolve, reject) => {
+    group.items.push({ appid, title, mode, resolve, reject });
+    waitingAi++;
+    if (group.items.length >= state.prefs.aiBatchSize) dispatchAi(group);
+    if (waitingAi === activeLookups) queueMicrotask(flushReadyAi);
+  }).finally(() => {
+    waitingAi--;
+  });
+}
+
+function flushReadyAi() {
+  if (pendingAi.size && waitingAi === activeLookups) flushAi();
+}
+
+async function pauseSource(lib, signal, error, until) {
+  await write((s) => {
+    signal.throwIfAborted();
+    check(s.libs[lib.id] === lib, "译名库已变更");
+    return {
+      jobs: { ["blocked:" + lib.id]: { until, message: error.message } },
+    };
+  }, { action: "暂停查询来源", automatic: true });
+}
+
+function dispatchAi({ lib, signal, items, timer }) {
+  clearTimeout(timer);
+  pendingAi.delete(lib);
+  void queues.ai(async () => {
+    try {
+      signal.throwIfAborted();
+      check(state.libs[lib.id] === lib, "译名库已变更");
+      const reason = sourceStatus(lib.id);
+      if (reason) {
+        for (const item of items) item.resolve({ blocked: true, error: reason });
+        return;
+      }
+      await checkAccess(lib);
+      check(state.libs[lib.id] === lib, "译名库已变更");
+      const games = new Map();
+      for (const { appid, title, mode, resolve: done } of items) {
+        if (!hasRecord(state, appid) || state.games[appid]?.original !== title) {
+          done(null);
+          continue;
+        }
+        if (mode !== "refresh") {
+          const row = resolve(state, appid, title);
+          if (!eligible(row) || (mode === "fill" && row.choice)) {
+            done(null);
+            continue;
+          }
+        }
+        games.set(appid, { appid, title });
+      }
+      if (!games.size) return;
+      const batch = [...games.values()];
+      await addStoreHints(batch, signal);
+      check(state.libs[lib.id] === lib, "译名库已变更");
+      const paused = sourceStatus(lib.id);
+      if (paused) {
+        for (const item of items) item.resolve({ blocked: true, error: paused });
+        return;
+      }
+      const results = await queryAiBatch(
+        batch, providerAccess(lib), signal, state.settings.glossary,
+      );
+      for (const item of items) {
+        const name = results.get(item.appid);
+        if (name instanceof Error) item.reject(name);
+        else item.resolve({ name });
+      }
+    } catch (error) {
+      // Pause once before the next queued batch can start.
+      if (error.stop || error.pause) {
+        try {
+          await pauseSource(lib, signal, error, Date.now() + 300000);
+        } catch (reason) {
+          error = reason;
+        }
+      }
+      for (const item of items) item.reject(error);
+    }
+  });
+}
+
+async function fetchCandidate(id, lib, signal, preview, automatic, mode) {
   const key = lib.id,
     store = storeFor(lib.platform),
     index = cacheKey(lib, id),
     original = state.games[id]?.original;
   let entry;
   try {
-    await checkAccess(lib);
-    const data = await queryProvider(
-      lib.platform,
-      id,
-      original,
-      state.credentials[key],
-      signal,
-      lib,
-      state.settings.glossary,
-    );
+    let data;
+    if (lib.platform === "ai") {
+      data = await enqueueAi(lib, signal, id, original, mode);
+      if (!data || data.blocked) return data;
+    } else {
+      await checkAccess(lib);
+      data = await queryProvider(
+        lib.platform, id, original, state.credentials[key], signal, lib,
+      );
+    }
     entry = {
       ...data,
       source: key,
@@ -496,15 +614,9 @@ async function fetchCandidate(id, lib, signal, preview, automatic) {
   } catch (error) {
     signal.throwIfAborted();
     const until = Date.now() + (error.stop || error.pause ? 300000 : 60000);
-    if (error.stop || error.pause)
-      await write((s) => {
-        signal.throwIfAborted();
-        check(s.libs[key] === lib, "译名库已变更");
-        return {
-          jobs: { ["blocked:" + key]: { until, message: error.message } },
-        };
-      }, { action: "暂停查询来源", automatic: true });
-    entry = { ...state[store][index], error: error.message, until };
+    if (lib.platform !== "ai" && (error.stop || error.pause))
+      await pauseSource(lib, signal, error, until);
+    entry = { ...cached(state, lib, id), error: error.message, until };
   }
   if (preview) return entry;
   await write((s) => {
@@ -558,6 +670,16 @@ export function needsLookup(row, libs) {
 }
 
 export async function lookup(id, mode = "auto", report, preview) {
+  activeLookups++;
+  try {
+    return await lookupSources(id, mode, report, preview);
+  } finally {
+    activeLookups--;
+    flushReadyAi();
+  }
+}
+
+async function lookupSources(id, mode, report, preview) {
   const signal = onlineChannel.signal;
   const errors = [];
   let found = false,
@@ -577,7 +699,7 @@ export async function lookup(id, mode = "auto", report, preview) {
     let entry = cached(state, lib, id);
     const blockedReason = sourceStatus(key);
     let fromCache = true;
-    if (blockedReason) errors.push(lib.name + " · " + blockedReason);
+    if (blockedReason) errors.push(lib.name + "：" + blockedReason);
     else if (mode !== "auto" || !(entry?.until > Date.now())) {
       fromCache = false;
       report?.(lib, "unqueried", "查询已取消");
@@ -586,8 +708,11 @@ export async function lookup(id, mode = "auto", report, preview) {
         : mode === "refresh"
           ? "refresh:"
           : "name:";
-      entry = await share(request + key + ":" + id, () =>
-        queues[lib.platform](async () => {
+      entry = await share(request + key + ":" + id, () => {
+        const fetch = () =>
+          fetchCandidate(id, lib, signal, preview, mode === "auto" || !!report, mode);
+        if (lib.platform === "ai") return fetch();
+        return queues[lib.platform](async () => {
           signal.throwIfAborted();
           if (!hasRecord(state, id)) return null;
           if (sourceStatus(key))
@@ -596,9 +721,9 @@ export async function lookup(id, mode = "auto", report, preview) {
             const row = resolve(state, id, state.games[id]?.original);
             if (!eligible(row) || (mode === "fill" && row.choice)) return null;
           }
-          return fetchCandidate(id, lib, signal, preview, mode === "auto" || !!report);
-        }),
-      );
+          return fetch();
+        });
+      });
       if (!entry) break;
       if (preview && !entry.blocked)
         preview.push({ library: key, revision: lib.revision, entry });
@@ -610,21 +735,21 @@ export async function lookup(id, mode = "auto", report, preview) {
         report(
           lib,
           "cached",
-          [entry.name, blockedReason || entry.error]
-            .filter(Boolean)
-            .join(" · "),
+          blockedReason || entry.error
+            ? `${entry.name}（${blockedReason || entry.error}）`
+            : entry.name,
         );
       else if (blockedReason || entry?.blocked)
         report(
           lib,
           "unqueried",
-          "来源暂停 · " + (blockedReason || entry.error),
+          "来源已暂停，" + (blockedReason || entry.error),
         );
       else if (entry?.error) report(lib, "failed", entry.error);
       else if (entry?.skipped) report(lib, "unqueried", entry.skipped);
       else report(lib, entry?.name ? "ok" : "empty", entry?.name);
     }
-    if (entry?.error) errors.push(lib.name + " · " + entry.error);
+    if (entry?.error) errors.push(lib.name + "：" + entry.error);
     if (entry?.name) {
       found = true;
       if (mode !== "refresh") break;

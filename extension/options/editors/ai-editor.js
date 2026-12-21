@@ -4,12 +4,12 @@ import { escape as esc, icon, picker, setPickerValue } from "../view.js";
 export const aiPresets = {
   国内: {
     DeepSeek: "https://api.deepseek.com/v1",
-    "阿里云百炼 · 通义千问":
+    "阿里云百炼（通义千问）":
       "https://dashscope.aliyuncs.com/compatible-mode/v1",
     "硅基流动 SiliconFlow": "https://api.siliconflow.cn/v1",
     "月之暗面 Kimi": "https://api.moonshot.cn/v1",
     "智谱 GLM": "https://open.bigmodel.cn/api/paas/v4",
-    "火山方舟 · 豆包": "https://ark.cn-beijing.volces.com/api/v3",
+    "火山方舟（豆包）": "https://ark.cn-beijing.volces.com/api/v3",
     百度智能云千帆: "https://qianfan.baidubce.com/v2",
     腾讯混元: "https://api.hunyuan.cloud.tencent.com/v1",
     腾讯云知识引擎: "https://api.lkeap.cloud.tencent.com/v1",
@@ -37,11 +37,30 @@ export const aiPresets = {
   },
 };
 
-export function aiFields(lib, field, secret) {
+export function editAiPrompt(prefs, modal, call) {
+  modal(
+    "通用 AI 翻译提示词",
+    `<div class="prompt-heading"><label for="globalAiPrompt">提示词（最多 4000 字）</label>
+      <button type="button" id="resetGlobalPrompt">${icon("rotate-ccw")}恢复默认</button></div>
+    <textarea id="globalAiPrompt" name="aiPrompt" maxlength="4000" spellcheck="false">${esc(prefs.aiPrompt)}</textarea>
+    <p>扩展会自动附上游戏名称、AppID、匹配的术语、可用的 Steam 中文商店摘录及返回格式。留空使用内置提示词。</p>
+    <p>保存后保留已有译名。新提示词用于后续请求，想重新翻译时可在“游戏译名”中刷新所选游戏。</p>`,
+    "保存",
+    ({ aiPrompt }) => call("set", { key: "aiPrompt", value: aiPrompt }),
+  );
+  const field = document.querySelector("#globalAiPrompt");
+  document.querySelector("#resetGlobalPrompt").onclick = () => {
+    field.value = defaultAiPrompt;
+    field.focus();
+  };
+}
+
+export function aiFields(lib, field, secret, sharedPrompt) {
+  const follow = lib.useGlobalPrompt ?? !lib.prompt;
   const options = { "": "自定义" };
   for (const [region, presets] of Object.entries(aiPresets))
     for (const [name, url] of Object.entries(presets))
-      options[url] = region + " · " + name;
+      options[url] = `【${region}】${name}`;
   return `<div class="ai-fields">
     <label>服务商预设${picker('id="aiPreset" aria-label="服务商预设"', options, "")}</label>
     ${field("接口地址（OpenAI 兼容）", "endpoint", "https://api.openai.com/v1", 'type="url" autocomplete="off"')}
@@ -52,9 +71,10 @@ export function aiFields(lib, field, secret) {
     </div>
     <small id="modelStatus" role="status"></small>
     <div id="modelChoices" hidden></div>
-    <div class="prompt-heading"><label for="aiPrompt">翻译提示词</label>
-      <button type="button" id="resetPrompt" data-tip="恢复默认提示词">${icon("rotate-ccw")}恢复默认</button></div>
-    <textarea id="aiPrompt" name="prompt" rows="4" maxlength="4000" placeholder="${esc(defaultAiPrompt)}">${esc(lib.prompt || defaultAiPrompt)}</textarea>
+    <label class="record"><input type="checkbox" name="useGlobalPrompt" ${follow ? "checked" : ""}>使用通用提示词</label>
+    <label id="customPrompt" ${follow ? "hidden" : ""}>独立翻译提示词
+      <textarea id="aiPrompt" name="prompt" rows="6" maxlength="4000" required ${follow ? "disabled" : ""}>${esc(follow ? sharedPrompt : lib.prompt)}</textarea>
+    </label>
   </div>`;
 }
 
@@ -114,9 +134,10 @@ export function bindAiEditor(form, lib, offline, permission, call) {
       required();
       reset();
     };
-  form.querySelector("#resetPrompt").onclick = () => {
-    form.elements.prompt.value = defaultAiPrompt;
-    form.elements.prompt.focus();
+  const { useGlobalPrompt, prompt } = form.elements;
+  useGlobalPrompt.onchange = () => {
+    form.querySelector("#customPrompt").hidden = prompt.disabled = useGlobalPrompt.checked;
+    if (!prompt.disabled) prompt.focus();
   };
   syncPreset();
   required();

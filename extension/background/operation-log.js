@@ -8,6 +8,7 @@ import {
   validId,
 } from "../shared/model.js";
 import { difference, origins } from "../shared/log-diff.js";
+import { relatedGames } from "../shared/recommendations.js";
 
 const caches = new Map(providerIds.map((id) => [storeFor(id), id]));
 const syncFields = [
@@ -33,9 +34,9 @@ const games = {
 const keys = (a, b) =>
   new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})]);
 
-function effective(s, libs, id, time) {
+function resolved(s, libs, id, time) {
   if (!hasRecord(s, id)) return;
-  const { choice, mode, status } = resolve(
+  return resolve(
     s,
     id,
     s.games[id]?.original,
@@ -43,6 +44,15 @@ function effective(s, libs, id, time) {
     undefined,
     time,
   );
+}
+
+const smartNames = (row) => row?.candidates
+  .filter((c) => c.library === "smart")
+  .map((c) => [c.smartKey, c.name, c.relevance, c.baseOriginal]) ?? [];
+
+function effective(row) {
+  if (!row) return;
+  const { choice, mode, status } = row;
   return {
     生效译名: choice?.name,
     译名来源: choice?.label,
@@ -84,7 +94,7 @@ export function operationLogs(
   before,
   after,
   patch,
-  { action, automatic = false, replace = false, undo },
+  { action, automatic = false, replace = false, undo, related = new Set() },
 ) {
   const time = Date.now(),
     operation = crypto.randomUUID();
@@ -96,6 +106,7 @@ export function operationLogs(
   );
   const groups = new Map(),
     affected = new Set();
+  const entryCounts = { 新增: 0, 修改: 0, 删除: 0 };
   let count = 0;
   let allGames = before.prefs.skip !== after.prefs.skip;
   const libraryName = (id) =>
@@ -120,7 +131,7 @@ export function operationLogs(
     // Keep each game's details together even if the patch spans many stores.
     if (!groups.has(appId)) groups.set(appId, []);
     count += fields.length;
-    groups.get(appId).push({
+    const row = {
       time,
       operation,
       action: clean(action),
@@ -130,7 +141,17 @@ export function operationLogs(
       appId,
       game: clean(game),
       fields,
-    });
+    };
+    if (object === "译名规则") {
+      const source = fields.find((f) => f.field === "指定来源");
+      if (source) {
+        const from = before.libs[before.rules[appId]?.library]?.name;
+        const to = after.libs[after.rules[appId]?.library]?.name;
+        if (from && source.before !== from) row.fromName = clean(from);
+        if (to && source.after !== to) row.toName = clean(to);
+      }
+    }
+    groups.get(appId).push(row);
   };
   function compare(category, object, id, a, b, field, key) {
     if (a === b) return;
@@ -138,6 +159,7 @@ export function operationLogs(
     if (!fields.length) return;
     if (id) affected.add(id);
     add(category, object, id, fields);
+    return true;
   }
   function library(id, a, b) {
     const { entries: oldEntries, pushed: oldPushed, ...oldLib } = a ?? {};
@@ -152,7 +174,7 @@ export function operationLogs(
       delete newLib[key];
     }
     compare("译名库", label, undefined, a && oldLib, b && newLib);
-    compare("在线服务", label + " · 同步状态", undefined, previousSync, sync);
+    compare("在线服务", label + " › 同步状态", undefined, previousSync, sync);
     if (
       ["enabled", "name", "platform", "priority", "order"].some(
         (k) => a?.[k] !== b?.[k],
@@ -165,15 +187,19 @@ export function operationLogs(
     ]) {
       if (left === right) continue;
       for (const gameId of keys(left, right)) {
-        compare(
+        const oldEntry = left?.[gameId],
+          newEntry = right?.[gameId];
+        const changed = compare(
           name === "词条" ? "译名库" : "在线服务",
-          label + " · " + name,
+          label + " › " + name,
           gameId,
-          left?.[gameId],
-          right?.[gameId],
+          oldEntry,
+          newEntry,
           name,
           name === "词条" ? "" : "updated_at",
         );
+        if (changed && name === "词条")
+          entryCounts[!oldEntry ? "新增" : !newEntry ? "删除" : "修改"]++;
       }
     }
   }
@@ -226,7 +252,7 @@ export function operationLogs(
         const [lib, appId] = id.includes(":")
           ? id.split(":")
           : [caches.get(store), id];
-        compare("在线服务", libraryName(lib) + " · 缓存", appId, a, b);
+        compare("在线服务", libraryName(lib) + " › 缓存", appId, a, b);
       } else if (store === "libs") {
         library(id, a, b);
       } else if (store === "settings") {
@@ -272,7 +298,7 @@ export function operationLogs(
         else
           compare(
             "在线服务",
-            libraryName(id.slice(8)) + " · 来源暂停",
+            libraryName(id.slice(8)) + " › 来源暂停",
             undefined,
             a,
             b,
@@ -281,7 +307,7 @@ export function operationLogs(
         if (!equal(a, b)) {
           compare(
             "设置",
-            libraryName(id) + " · 凭据" + (!b ? "清除" : a ? "更换" : "设置"),
+            libraryName(id) + " › 凭据" + (!b ? "清除" : a ? "更换" : "设置"),
             undefined,
             a && "已设置",
             b && (a ? "已更换" : "已设置"),
@@ -313,7 +339,7 @@ export function operationLogs(
             before: "原快照",
             after: "已更新",
           });
-        add("数据管理", "自动备份 · " + (b ?? a).label, undefined, fields);
+        add("数据管理", `自动备份（${(b ?? a).label}）`, undefined, fields);
       } else throw new Error("未知的日志数据表 " + store);
     }
   }
@@ -323,15 +349,43 @@ export function operationLogs(
     for (const s of [before, after])
       for (const k of ["games", "rules", "organization"])
         for (const id of Object.keys(s[k])) affected.add(id);
+  } else if (affected.size) {
+    relatedGames(before.games, affected, related);
+    relatedGames(after.games, affected, related);
+    for (const id of related) affected.add(id);
   }
   for (const id of affected) {
     if (!validId(id)) continue;
-    const a = effective(before, oldOrder, id, time),
-      b = effective(after, newOrder, id, time);
-    add("译名", "生效结果", id, difference(a, b));
+    const a = resolved(before, oldOrder, id, time),
+      b = resolved(after, newOrder, id, time);
+    if (related.has(id) && equal(smartNames(a), smartNames(b))) related.delete(id);
+    add("译名", "生效结果", id, difference(effective(a), effective(b)));
   }
   const rows = Array.from(groups.values()).flat();
   const gameCount = groups.size - Number(groups.has(undefined));
+  // Only the first row is read for an unfiltered operation summary.
+  const entries = Object.entries(entryCounts)
+    .filter(([, n]) => n)
+    .map(([kind, n]) => kind + " " + n + " 条");
+  if (entries.length) rows[0].preview = "词条：" + entries.join("，");
+  const first = rows[0];
+  if (first?.object === "译名规则" && action === "切换译名来源") {
+    const id = after.rules[first.appId].library;
+    const name = id === "smart" ? "智能推荐" : libraryName(id);
+    first.preview = "指定来源为「" + clean(name) + "」";
+  }
+  if (first?.object === "译名规则" && action === "锁定译名")
+    first.preview = "已锁定为「" + clean(after.rules[first.appId].name) + "」";
+  if (first?.appId && action === "修改手动译名") {
+    const change = groups
+      .get(first.appId)
+      .find((row) => row.object === "手动译名")
+      ?.fields.find((f) => f.field === "名称");
+    if (change)
+      first.preview = change.kind === "修改"
+        ? change.before + " → " + change.after
+        : "手动译名：" + change.after;
+  }
   for (const row of rows) {
     row.count = count;
     row.gameCount = gameCount;

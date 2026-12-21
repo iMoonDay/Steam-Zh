@@ -73,7 +73,8 @@ export async function testManual(ui, api, source) {
     "第二版",
   );
   await ui.locator("dialog .cancel").click();
-  await pinned.locator("[data-action=clearManual]").click();
+  await pinned.locator("[data-library-more]").click();
+  await ui.locator("#libraryMenu [data-action=clearManual]").click();
   await ui.locator("dialog .primary").click();
   await ui.locator("dialog").waitFor({ state: "hidden" });
   assert.deepEqual(await api("localNames", { id: "manual" }), {});
@@ -82,7 +83,7 @@ export async function testManual(ui, api, source) {
   assert.equal((await row()).choice.library, source);
   assert.equal((await row()).mode, "auto");
   await api("restore", {
-    id: (await api("backups")).find((b) => b.label === "清空手动指定词库").id,
+    id: (await api("backups")).find((b) => b.label === "清空手动指定词典").id,
   });
   assert.equal((await row()).manualName, "第二版");
   assert.equal((await row()).choice.library, source);

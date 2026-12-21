@@ -185,7 +185,7 @@ function preview(info, modes) {
   return `<div class="transfer-summary" role="table" aria-label="导入差异"><div class="transfer-row" role="row">${["模块", "本机", "导入", "新增", "冲突", "删除"].map((label) => `<span role="columnheader">${label}</span>`).join("")}</div>${rows}</div>
     ${bars ? `<details><summary>词条分布</summary><ul class="transfer-libraries">${bars}</ul></details>` : ""}
     ${info.status === "none" ? "" : `<p class="${["failed", "skipped"].includes(info.status) ? "bad" : ""}">${credentialStatus[info.status]}</p>`}
-    ${info.parts.includes("settings") ? `<p>网络模式 · ${info.offline ? "离线" : "联网"}</p>` : ""}
+    ${info.parts.includes("settings") ? `<p>网络模式：${info.offline ? "离线" : "联网"}</p>` : ""}
     <p>冲突时采用文件中的值。导入前会保存本机快照，替换上一次的撤销记录。</p>`;
 }
 
@@ -207,7 +207,7 @@ export async function restoreBackup(file, modal, confirmRemoval, restored) {
       ${
         info.mode === "encrypted"
           ? `<fieldset hidden disabled>
-        ${info.passwordHint ? `<p>密码提示 · ${esc(info.passwordHint)}</p>` : ""}
+        ${info.passwordHint ? `<p>密码提示：${esc(info.passwordHint)}</p>` : ""}
         <label>凭据密码（可选）<input type="password" name="password" autocomplete="off" placeholder="留空跳过凭据"></label></fieldset>`
           : ""
       }

@@ -55,7 +55,7 @@ function bindPicker(panel, choose) {
       list.scrollTop += selected.bottom - bottom + 4;
   }
   panel.addEventListener("click", (e) => {
-    const option = e.target.closest('[role="option"]');
+    const option = e.target.closest('[role="option"], .smart-options button');
     if (!option) return;
     if (e.target.matches('input[type="checkbox"]')) {
       choose(anchor, option, true);
@@ -137,13 +137,14 @@ function bindPicker(panel, choose) {
 export function sourcePicker(rows, panel, findRow, choose) {
   let row;
   const picker = bindPicker(panel, (_, option) =>
-    choose(row.id, option.dataset.library),
+    choose(row.id, option.dataset.library, option.dataset.smartKey),
   );
   rows.addEventListener("click", (e) => {
     const button = e.target.closest("[data-source-game]");
     if (!button) return;
     row = findRow(button.dataset.sourceGame);
     panel.innerHTML = sourceOptionsHTML(row);
+    globalThis.steamSmartMenu(panel);
     picker.open(button);
   });
   return () => {

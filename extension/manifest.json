@@ -33,7 +33,7 @@
         "https://store.steampowered.com/*",
         "https://steamcommunity.com/*"
       ],
-      "js": ["shared/wishlist.js", "content/selectors.js", "shared/name-format.js", "content/content.js"],
+      "js": ["shared/wishlist.js", "content/selectors.js", "shared/name-format.js", "shared/smart-menu.js", "content/content.js"],
       "run_at": "document_start",
       "all_frames": true
     }

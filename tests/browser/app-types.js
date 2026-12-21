@@ -69,7 +69,7 @@ try {
     Array.from({ length: 43 }, (_, i) => 111 + i),
   );
   await ui.reload();
-  await ui.getByText("101 · 未知类型", { exact: true }).waitFor();
+  await ui.getByText("AppID 101", { exact: true }).waitFor();
   assert.deepEqual(await worker.evaluate(() => batches), []);
   await offline(false);
   const waitForBatch = async (count) => {
@@ -92,9 +92,9 @@ try {
     };
   });
   await client.goto("https://steamloopback.host/index.html");
-  await ui.getByText("111 · 试玩版", { exact: true }).waitFor();
+  await ui.getByText("AppID 111 · 试玩版", { exact: true }).waitFor();
   await worker.evaluate(() => release());
-  await ui.getByText("103 · DLC", { exact: true }).waitFor();
+  await ui.getByText("AppID 103 · DLC", { exact: true }).waitFor();
   await waitForBatch(2);
   await ui.waitForFunction(
     async () =>
@@ -112,7 +112,7 @@ try {
   assert.equal(row(111).owned, true);
   assert.equal(row(101).owned, false);
   await ui.reload();
-  await ui.getByText("101 · 游戏", { exact: true }).waitFor();
+  await ui.getByText("AppID 101 · 游戏", { exact: true }).waitFor();
   await query("wishlist", [101, 108, 201]);
   await waitForBatch(3);
   const batches = await worker.evaluate(() => batches);

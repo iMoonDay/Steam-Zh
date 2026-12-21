@@ -14,7 +14,7 @@ import { testOrder } from "./order.js";
 import { testLibrarySearch } from "./search.js";
 import { testManual } from "./manual.js";
 import { testNameSettings } from "./name-settings.js";
-import { testDefaultCovers, testTitles } from "./titles.js";
+import { testDefaultCovers, testLibraryListIcons, testTitles } from "./titles.js";
 import { testCommunity, testClientWindows } from "./surfaces.js";
 import { readFile } from "node:fs/promises";
 
@@ -179,6 +179,7 @@ try {
   });
   await expectName(reopened, starter[220]);
   await testDefaultCovers(reopened);
+  await testLibraryListIcons(reopened);
   await api("set", { key: "library", value: false });
   await expectName(reopened, "Half-Life 2");
   await api("set", { key: "library", value: true });
@@ -215,6 +216,7 @@ try {
   console.log("Steam beta labels survive translation without renaming the game");
   await testLibrarySearch(launcher, ui, api);
   await launcher.close();
+  await ui.bringToFront();
   await ui.reload();
   await testExport(ui, api);
   console.log("Steam desktop popup discovery, shortcut, reopen and restore OK");
@@ -406,6 +408,7 @@ try {
   console.log(
     "Repositories, snapshots, invalid update, Heybox lookup, offline cancellation OK",
   );
+  await ui.bringToFront();
   await testRemote(ui, worker, api);
   await testRecovery(ui, worker, api);
   await testMirrors(ui, worker, api);
@@ -422,6 +425,8 @@ try {
       [
         "/background/db.js",
         "/shared/model.js",
+        "/shared/recommendations.js",
+        "/shared/title-suffixes.js",
         "/shared/log-diff.js",
         "/background/operation-log.js",
         "/background/log-store.js",
@@ -505,6 +510,8 @@ try {
       [
         "/background/db.js",
         "/shared/model.js",
+        "/shared/recommendations.js",
+        "/shared/title-suffixes.js",
         "/shared/log-diff.js",
         "/background/operation-log.js",
         "/background/log-store.js",

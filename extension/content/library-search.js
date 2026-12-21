@@ -57,6 +57,7 @@
     if (!apps?.get || !apps.set) return;
     const ids =
       changed ?? new Set([...overrides.keys(), ...Object.keys(sortNames)]);
+    const updates = [];
     for (const id of ids) {
       const app = apps.get(Number(id));
       const old = overrides.get(id);
@@ -72,9 +73,14 @@
       const next = desired || original;
       if (next === app.sort_as) continue;
       const view = Object.assign(new app.constructor(), app, { sort_as: next });
-      apps.set(Number(id), view);
+      updates.push([Number(id), view]);
       if (desired) overrides.set(id, { view, original, applied: next });
     }
+    // MobX merge runs in one transaction. Individual writes can recompute
+    // Steam's entire sorted library once per translated game at startup.
+    if (!updates.length) return;
+    if (typeof apps.merge === "function") apps.merge(updates);
+    else for (const [id, view] of updates) apps.set(id, view);
   }
   let poll, sortPoll, searchEnabled, sortEnabled;
   function schedule() {

@@ -4,6 +4,7 @@ import {
   icon,
   button,
   picker,
+  setPickerValue,
   listGames,
   statusNames,
   settings,
@@ -11,10 +12,11 @@ import {
   accessLabels,
   statsHTML,
   fillLogHTML,
-  sourceLabel,
+  sourceHTML,
+  repositoryHTML,
 } from "./view.js";
 import { mirrorEditor } from "./editors/mirror-editor.js";
-import { aiFields, bindAiEditor } from "./editors/ai-editor.js";
+import { aiFields, bindAiEditor, editAiPrompt } from "./editors/ai-editor.js";
 import {
   exportBackup,
   restoreBackup,
@@ -24,6 +26,7 @@ import {
 import { overview } from "../shared/transfer.js";
 import { tooltips } from "./tooltip.js";
 import { libraryDrag } from "./library-drag.js";
+import { libraryMenu, showCache } from "./library-menu.js";
 import { gameSelection } from "./game-selection.js";
 import { gameWindow } from "./game-window.js";
 import { sortGames, nextExpiry } from "./list-order.js";
@@ -42,9 +45,9 @@ const syncPicker = sourcePicker(
   $("#rows"),
   $("#sourceOptions"),
   (id) => state.rows.find((r) => r.id === id),
-  (id, library) =>
+  (id, library, smartKey) =>
     run(async () => {
-      if (library) await call("selectSource", { id, library });
+      if (library) await call("selectSource", { id, library, smartKey });
       else await call("edit", { id, action: "auto" });
       await reload();
       $(`[data-source-game="${id}"]`)?.focus({ preventScroll: true });
@@ -65,6 +68,7 @@ const syncGameMenu = gameMenu(
   () => state,
   (name, id, button) => run(() => action(name, id, button)),
 );
+const syncLibraryMenu = libraryMenu($("#libraries"), $("#libraryMenu"), () => state);
 const sorting = libraryDrag($("#libraries"), async (ids) => {
   try {
     await call("reorder", { ids });
@@ -94,7 +98,7 @@ const report = (r) =>
   r.skipped +
   " · 失败 " +
   r.failed +
-  (r.error ? " · " + r.error : "");
+  (r.error ? "\n" + r.error : "");
 async function call(type, data = {}) {
   const result = await chrome.runtime.sendMessage({ type, ...data });
   if (result.error) throw new Error(result.error);
@@ -119,6 +123,20 @@ async function run(fn) {
 }
 let expiryTimer;
 const order = { key: "id", descending: false };
+const sortFields = {
+  id: "AppID",
+  original: "游戏原名",
+  name: "中文译名",
+  source: "译名来源",
+  status: "状态",
+  addedAt: "添加时间",
+  modifiedAt: "修改时间",
+};
+$("#sortDirection").insertAdjacentHTML(
+  "beforebegin",
+  picker('id="sortField" aria-label="排序依据" popovertarget="pickerOptions"', sortFields, order.key),
+);
+const sortField = $("#sortField");
 function renderGames() {
   const restoreFocus = selection.beforeRender();
   const time = Date.now();
@@ -143,14 +161,16 @@ function renderGames() {
       : "";
     button.dataset.tip =
       button.textContent +
-      (active ? (order.descending ? " · 降序" : " · 升序") : "");
+      (active ? (order.descending ? "（降序）" : "（升序）") : "");
   }
   $("thead [aria-sort]")?.removeAttribute("aria-sort");
-  $('thead [aria-pressed="true"]')
-    .closest("th")
+  $('thead [aria-pressed="true"]')?.closest("th")
     .setAttribute("aria-sort", order.descending ? "descending" : "ascending");
+  const direction = $("#sortDirection");
+  direction.textContent = order.descending ? "↓ 降序" : "↑ 升序";
+  direction.dataset.tip = order.descending ? "切换为升序" : "切换为降序";
   syncFields();
-  gameList.reset(visible);
+  gameList.reset(visible, order.key);
   restoreFocus();
   syncGameMenu();
   syncPicker();
@@ -159,7 +179,7 @@ function renderGames() {
     icon("gamepad-2") +
     (state.rows.length
       ? "<h2>未找到符合筛选条件的游戏</h2><p></p>" +
-        button("reset", "list-filter", "清空筛选")
+        ($("#activeFilters").hidden ? button("reset", "list-filter", "清空筛选") : "")
       : "<h2>暂无游戏记录</h2><p>已启用的来源共收录 " +
         state.libs.filter((l) => l.enabled).reduce((a, l) => a + l.count, 0) +
         " 条译名</p>" +
@@ -207,17 +227,17 @@ function renderJob(job) {
         ? "已暂停"
         : "正在汉化";
   panel.querySelector("b").textContent =
-    label + " · " + job.done + " / " + job.total;
+    `${label}（${job.done} / ${job.total}）`;
   const bar = panel.querySelector("progress");
   bar.max = job.total;
   bar.value = job.done;
   panel.querySelector("span").textContent =
-    `成功 ${job.ok}　无结果 ${job.empty}　失败 ${job.failed}　跳过 ${job.skipped}`;
+    `成功 ${job.ok}　未找到译名 ${job.empty}　失败 ${job.failed}　跳过 ${job.skipped}`;
   const log = job.log ?? [];
   panel.querySelector("summary").textContent =
-    job.done > log.length ? `进度日志 · 最近 ${log.length} 条` : "进度日志";
+    job.done > log.length ? `进度日志（最近 ${log.length} 条）` : "进度日志";
   panel.querySelector("p").textContent = job.current.length
-    ? "当前批次 · " + job.current.join("、")
+    ? "当前批次：" + job.current.join("、")
     : "";
   $("#fillLog").innerHTML = fillLogHTML(log);
   const pause = panel.querySelector("[data-action=pause]"),
@@ -233,7 +253,7 @@ function renderJob(job) {
     const waiting =
       seconds > 0 && canQuery(state) && (!retry.hidden || !resume.hidden);
     panel.querySelector("small").textContent = waiting
-      ? `来源暂停，${seconds} 秒后可重试 · ${job.cooldown.reason}`
+      ? `来源已暂停，${seconds} 秒后可重试\n${job.cooldown.reason}`
       : job.error || "";
     resume.disabled = retry.disabled =
       job.draining || !canQuery(state) || waiting;
@@ -277,12 +297,18 @@ async function reload() {
   $("#stats").innerHTML = statsHTML(data.rows);
   if (expanded && $("#stats details")) $("#stats details").open = true;
   $("#offline").checked = data.prefs.offline;
-  if (!$("#settings .picker[aria-expanded=true]"))
+  if (!$("#settings .picker[aria-expanded=true], #settings input[type=number]:focus"))
     $("#settings").innerHTML = settings(data.prefs);
-  if (!sorting())
-    $("#libraries").innerHTML =
-      data.libs.map((l) => library(l, data.prefs.offline)).join("") ||
+  if (!sorting()) {
+    const openLibraries = new Set(Array.from(
+      document.querySelectorAll("#libraries [data-library]:has(details[open])"),
+      (el) => el.dataset.library,
+    ));
+    $("#libraries").innerHTML = data.libs
+      .map((l) => library(l, data.prefs.offline, openLibraries.has(l.id))).join("") ||
       "<p>暂无译名库</p>";
+    syncLibraryMenu();
+  }
   renderGames();
 }
 function modal(title, body, submit, handler, extra = "") {
@@ -316,15 +342,16 @@ function gameEditorInfo(row) {
   const actions = locked
     ? button("unlock", "lock-keyhole-open", "解锁", id)
     : (choice ? button("lock", "lock-keyhole", "锁定当前译名", id) : "") +
-      (mode === "auto" ? "" : button("auto", "rotate-ccw", "恢复自动汉化", id));
+      (mode === "auto" ? "" : button("auto", "rotate-ccw", "恢复自动选择", id));
   return `<div class="actions edit-tools">
     ${button("organize", "list-filter", "别名与排序", id, true)}
     ${button("history", "book-open", "修改历史", id, true)}
   </div>
   <div class="edit-game">
     <div class="edit-meta"><span>AppID ${id}</span><div class="actions">${actions}</div></div>
-    <p>${esc(row.original || "原名未记录")}</p>
-    ${locked ? `<p class="edit-locked">${icon("lock-keyhole")}已锁定 · ${esc(choice.name)}</p>` : ""}
+    <p>${esc(row.original || "暂无原名")}</p>
+    <small>添加时间：${new Date(row.addedAt).toLocaleString()}<br>修改时间：${new Date(row.modifiedAt).toLocaleString()}</small>
+    ${locked ? `<p class="edit-locked">${icon("lock-keyhole")}<span class="tag locked">已锁定</span> ${esc(choice.name)}</p>` : ""}
   </div>`;
 }
 function editGame(row) {
@@ -343,7 +370,7 @@ function editGame(row) {
       });
       return row?.mode === "locked"
         ? "词条已保存，当前译名仍锁定"
-        : "已保存到手动指定词库";
+        : "已保存手动译名";
     },
     row?.manualName
       ? button("clearManualName", "trash-2", "清除手动译名", row.id)
@@ -404,7 +431,7 @@ async function editLib(
     fields = `<label class="wide">词典内容（AppID 与译名）<textarea name="names" rows="12" required spellcheck="false" placeholder='{"220": "半条命2"}'>${lib.id ? esc(JSON.stringify(names, null, 2)) : ""}</textarea></label>`;
   } else {
     if (type === "ai") {
-      fields += aiFields(lib, field, secret);
+      fields += aiFields(lib, field, secret, state.prefs.aiPrompt);
     } else if (type === "json") {
       fields +=
         field(
@@ -442,6 +469,7 @@ async function editLib(
       enabled: lib.id === "manual" || (!!v.enabled && !v.clearKey),
       clearKey: !!v.clearKey,
     };
+    if (type === "ai") data.useGlobalPrompt = !!v.useGlobalPrompt;
     if (remote) {
       data.mirrors = readMirrors();
       data.autoPush = !!v.autoPush && data.enabled;
@@ -456,7 +484,7 @@ async function editLib(
     return data;
   };
   modal(
-    lib.id === "manual" ? "手动指定 · 本地词典" : lib.id ? "编辑源" : "添加源",
+    lib.id === "manual" ? "编辑手动指定词典" : lib.id ? "编辑来源" : "添加来源",
     lib.id === "manual"
       ? fields
       : `<div class="source-head">${selector}${field("名称", "name", "来源名称", 'maxlength="512"')}</div>` +
@@ -468,7 +496,7 @@ async function editLib(
       if (info && data.enabled) await permission(type, data.endpoint);
       const result = await call("save", { lib: data });
       return result.error
-        ? "来源配置已保存，同步失败 · " + result.error
+        ? "来源配置已保存，但同步失败，" + result.error
         : "来源配置已保存";
     },
     remote
@@ -543,7 +571,7 @@ async function editLib(
           const count = await call("test", {
             lib: value(Object.fromEntries(new FormData(form))),
           });
-          notice("读取成功，共 " + count + " 条译名");
+          notice("成功读取 " + count + " 条译名");
         } finally {
           test.disabled = false;
         }
@@ -562,13 +590,13 @@ async function previewPush(lib) {
     .map(
       (row, i) => `<label class="diff-row">
     <input type="checkbox" value="${i}" name="change" aria-label="选择 ${row.id}">
-    <span><small>${row.id} · ${esc(state.libs.find((l) => l.id === row.source)?.name ?? "手动")}</small>${esc(row.before) || "新增"}</span>
+    <span><small>AppID ${row.id}（${esc(state.libs.find((l) => l.id === row.source)?.name ?? "手动")}）</small>${esc(row.before) || "新增"}</span>
     ${icon("chevron-right")}<strong>${esc(row.name)}</strong></label>`,
     )
     .join("");
   modal(
     "推送译名",
-    `<p>${lib.platform === "github" ? "GitHub" : "Gitee"} · ${esc(lib.repository)}<br><small>${esc(lib.branch)} / ${esc(lib.path)} · ${esc(data.sha.slice(0, 8))}</small></p>
+    `<p>${repositoryHTML(lib)}<br><small>提交版本：<code>${esc(data.sha.slice(0, 8))}</code></small></p>
     <label class="record"><input type="checkbox" name="selectAll">全选（${data.rows.length}）</label>
     <div class="diff-list">${changes}</div>`,
     "确认推送",
@@ -643,15 +671,15 @@ async function previewPull(lib) {
     .map(
       (
         r,
-      ) => `<div class="pull-row"><span><small>${r.kind} · ${r.id}</small>${esc(r.before) || "无"}</span>
+      ) => `<div class="pull-row"><span><small><span class="tag">${r.kind}</span> AppID ${r.id}</small>${esc(r.before) || "无"}</span>
     ${icon("chevron-right")}<strong>${esc(r.after) || "无"}</strong>
-    ${r.conflict ? `<small class="bad">冲突 · 保留个人规则「${esc(r.conflict)}」</small>` : ""}</div>`,
+    ${r.conflict ? `<small class="bad">发生冲突，将保留个人规则「${esc(r.conflict)}」</small>` : ""}</div>`,
     )
     .join("");
   modal(
     "拉取预览",
-    `<p>${esc(lib.name)} · ${esc(lib.repository)} / ${esc(lib.branch)} / ${esc(lib.path)}</p>
-    <p>读取来源 · ${esc(sourceLabel(lib, data.activeSource))}</p>
+    `<p><b>${esc(lib.name)}</b><br>${repositoryHTML(lib)}</p>
+    <p>读取来源：${sourceHTML(lib, data.activeSource)}</p>
     <small class="bad">${esc(data.sourceErrors.join(" / "))}</small>
     <div class="diff-list">${changes || "译名未发生变更"}</div>`,
     "确认同步",
@@ -666,29 +694,31 @@ async function showHistory(row) {
   if (!records.length) return notice("暂无修改记录");
   const label = (v) =>
     v?.mode === "source"
-      ? "指定来源 · " +
-        esc(state.libs.find((l) => l.id === v.library)?.name ?? "已移除")
+      ? "指定来源：" +
+        (v.library === "smart" ? `智能推荐（AppID ${esc(v.smartKey.split(":")[0])}）`
+          : esc(state.libs.find((l) => l.id === v.library)?.name ?? "已移除"))
       : v?.mode === "locked" || v?.mode === "manual"
-        ? "已锁定 · " + esc(v.name)
+        ? `<span class="tag locked">已锁定</span> ${esc(v.name)}`
         : v?.mode === "original"
           ? "游戏原名"
           : "自动汉化";
   const describe = (r, key) =>
     label(r[key]) +
     (Object.hasOwn(r, key + "Manual")
-      ? " · 手动指定 " + esc(r[key + "Manual"]?.name ?? "空")
+      ? `<small>手动指定：${esc(r[key + "Manual"]?.name ?? "空")}</small>`
       : "");
   const items = records
     .map(
       (
         r,
       ) => `<label class="record"><input type="radio" required name="history" value="${r.key}">
-    <span><small>${new Date(r.time).toLocaleString()}</small>${describe(r, "before")} → ${describe(r, "after")}</span></label>`,
+    <span class="history-change"><small>${new Date(r.time).toLocaleString()}</small>
+      <span>${describe(r, "before")}</span>${icon("chevron-right")}<span>${describe(r, "after")}</span></span></label>`,
     )
     .join("");
   modal(
     "修改历史",
-    `<p>${esc(row.original)} · ${row.id}</p><div class="diff-list">${items}</div>`,
+    `<p>${esc(row.original)}（AppID ${row.id}）</p><div class="diff-list">${items}</div>`,
     "恢复至所选修改前",
     async (v) => {
       await call("undo", { id: row.id, key: v.history });
@@ -704,7 +734,7 @@ async function showBackups() {
       (
         x,
       ) => `<label class="record"><input type="radio" required name="backup" value="${x.id}">
-    <span><small>${new Date(x.time).toLocaleString()} · ${x.count} 款游戏 · ${x.libs} 个译名库</small>${esc(x.label)}</span></label>`,
+    <span>${esc(x.label)}<small>${new Date(x.time).toLocaleString()}　${x.count} 款游戏 · ${x.libs} 个译名库</small></span></label>`,
     )
     .join("");
   modal(
@@ -732,6 +762,8 @@ async function action(a, id, b) {
   const row = state.rows.find((r) => r.id === id),
     lib = state.libs.find((l) => l.id === id);
   switch (a) {
+    case "editAiPrompt":
+      return editAiPrompt(state.prefs, modal, call);
     case "glossary":
       return editGlossary(state.glossary, modal, call);
     case "unify":
@@ -752,7 +784,7 @@ async function action(a, id, b) {
       return notice("已复制到剪贴板");
     }
     case "source":
-      await call("selectSource", { id, library: b.dataset.library });
+      await call("selectSource", { id, library: b.dataset.library, smartKey: b.dataset.smartKey });
       break;
     case "selectAll":
       selection.reset();
@@ -768,7 +800,7 @@ async function action(a, id, b) {
       const rows = state.rows.filter((r) => ids.has(r.id));
       return manualFill(rows, modal, call, () => {
         if (!id) selected.clear();
-      });
+      }, state);
     }
     case "start":
     case "compare":
@@ -801,7 +833,7 @@ async function action(a, id, b) {
         const name = await call("testProvider", { id });
         notice(
           name
-            ? "测试成功 · " + name
+            ? `测试成功，返回译名「${name}」`
             : "连接成功，未查询到测试游戏的中文译名。",
         );
       } finally {
@@ -824,7 +856,7 @@ async function action(a, id, b) {
     case "organize":
       return modal(
         "别名与排序",
-        `<p>${esc(row.original || row.choice?.name)} · ${row.id}</p>
+        `<p>${esc(row.original || row.choice?.name)}（AppID ${row.id}）</p>
         <label>个人别名（以逗号分隔）<input name="aliases" value="${esc(row.organization?.aliases.join("，"))}"></label>
         <label>排序名<input name="sortName" maxlength="512" placeholder="${esc(row.choice?.name || "Steam 默认排序")}" value="${esc(row.organization?.sortName)}"></label>`,
         "保存",
@@ -890,6 +922,37 @@ async function action(a, id, b) {
     }
     case "exportLibrary":
       return notice(await saveExport({ id }));
+    case "viewCache":
+      return showCache(dialog, form, lib, await call("libraryCache", { id }));
+    case "copyLibrary":
+    case "generateLocal":
+      await call(a, { id, revision: lib.revision });
+      notice(a === "copyLibrary"
+        ? "已在下方创建停用的副本，未复制缓存或凭据"
+        : "已在下方生成本地词典，默认停用");
+      break;
+    case "clearCache":
+      return confirmRemoval(
+        "清空缓存",
+        `<p>清空「${esc(lib.name)}」的 ${lib.cacheCount ?? lib.count} 条${online(lib) ? "缓存记录" : "本地快照记录"}？</p>
+         <p>来源配置和已锁定的译名会保留。下次${online(lib) ? "查询" : "同步"}时会重新获取数据。</p>`,
+        "清空缓存",
+        async () => {
+          await call(a, { id, revision: lib.revision });
+          return "缓存已清空";
+        },
+      );
+    case "convertLocal":
+      return confirmRemoval(
+        "转为本地词典",
+        `<p>将「${esc(lib.name)}」的 ${lib.count} 条译名转为本地词典？名称、位置和${lib.enabled ? "启用" : "停用"}状态保持不变。</p>
+         <p>原来源的配置和凭据将被移除。若要保留原来源，请选择“生成本地词典”。</p>`,
+        "转为本地词典",
+        async () => {
+          await call(a, { id, revision: lib.revision });
+          return "已转为本地词典";
+        },
+      );
     case "export":
       return modal(
         "导出 JSON",
@@ -935,14 +998,14 @@ async function action(a, id, b) {
     }
     case "clearManual":
       return confirmRemoval(
-        "清空手动指定词库",
+        "清空手动指定词典",
         `<p>确认清空全部 ${lib.count} 条手动译名？已锁定的译名将保留。</p>`,
         "清空",
         async () => {
           await call("save", {
             lib: { id: "manual", platform: "local", enabled: true, names: {} },
           });
-          return "手动指定词库已清空";
+          return "手动指定词典已清空";
         },
       );
     case "delete":
@@ -987,21 +1050,46 @@ async function action(a, id, b) {
   }
   await reload();
 }
+function sortBy(field) {
+  order.descending = field === order.key
+    ? !order.descending
+    : field === "addedAt" || field === "modifiedAt";
+  order.key = field;
+  if (sortField.value !== field)
+    setPickerValue(
+      sortField,
+      sortField.nextElementSibling.content.querySelector(`[value="${field}"]`),
+    );
+  selection.reset();
+  $("#games .scroll").scrollTop = 0;
+  renderGames();
+}
+$("#importMenu").addEventListener("toggle", (e) => {
+  if (e.newState !== "open") return;
+  const menu = e.target;
+  const rect = $("#importMenuButton").getBoundingClientRect();
+  menu.style.left = Math.min(rect.left, innerWidth - menu.offsetWidth - 8) + "px";
+  menu.style.top = Math.min(rect.bottom + 4, innerHeight - menu.offsetHeight - 8) + "px";
+  menu.querySelector("button").focus();
+});
+sortField.onchange = () => sortBy(sortField.value);
+$("#sortDirection").onclick = () => sortBy(order.key);
+$("#activeFilters").onclick = (e) => {
+  const chip = e.target.closest("[data-remove-filter]");
+  if (!chip) return;
+  const field = $("#" + chip.dataset.removeFilter);
+  if (field.type === "checkbox") field.checked = false;
+  else if (chip.value) field.value = field.value.split(",").filter((v) => v !== chip.value).join(",");
+  else field.value = "";
+  field.dispatchEvent(new Event("input", { bubbles: true }));
+  ($("#activeFilters button") || $("#keyword")).focus({ preventScroll: true });
+};
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || !state) return;
   const { tab: key, group: status, action: a, id } = b.dataset;
-  if (b.dataset.sort) {
-    const field = b.dataset.sort;
-    order.descending =
-      field === order.key
-        ? !order.descending
-        : field === "addedAt" || field === "modifiedAt";
-    order.key = field;
-    selection.reset();
-    $("#games .scroll").scrollTop = 0;
-    return renderGames();
-  }
+  if (b.dataset.sort) return sortBy(b.dataset.sort);
+  if (b.closest("#importMenu")) $("#importMenu").hidePopover();
   if (key) {
     tab(key);
     if (key !== "logs") run(reload);
@@ -1022,7 +1110,7 @@ document.addEventListener("change", (e) =>
         if (pref)
           await call("set", {
             key: pref,
-            value: el.type === "checkbox" ? el.checked : el.value,
+            value: el.type === "checkbox" ? el.checked : el.type === "number" ? Number(el.value) : el.value,
           });
         else {
           const source = state.libs.find((l) => l.id === lib);

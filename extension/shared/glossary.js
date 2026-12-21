@@ -15,8 +15,9 @@ export function validateGlossary(entries) {
       preferred = title(entry?.preferred);
     const old = entry.old ? title(entry.old) : "";
     const id = canonical(original);
-    check(id && !seen.has(id), "术语原文为空或重复 · " + original);
-    check(old !== preferred, "旧译法与首选译法相同 · " + original);
+    check(id, "术语原文不能为空");
+    check(!seen.has(id), `术语原文「${original}」重复`);
+    check(old !== preferred, `术语「${original}」的旧译法与首选译法相同`);
     seen.add(id);
     return { original, preferred, old };
   });

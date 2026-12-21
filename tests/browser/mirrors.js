@@ -44,7 +44,7 @@ export async function testMirrors(ui, worker, api) {
   await pick(ui.locator("[data-field=access]"), "auth_read");
   await ui.locator("[data-field=token]").fill("mirror-test");
   await ui.locator("[data-tool=test]").click();
-  await ui.locator(".mirror small").filter({ hasText: "读取成功" }).waitFor();
+  await ui.locator(".mirror small").filter({ hasText: "成功读取" }).waitFor();
   await ui.screenshot({ path: "output/playwright/mirrors.png" });
   await ui.setViewportSize({ width: 390, height: 844 });
   await ui.locator("dialog .primary").scrollIntoViewIfNeeded();
@@ -70,10 +70,11 @@ export async function testMirrors(ui, worker, api) {
   await row.locator("[data-action=sync]").click();
   await ui
     .locator("dialog")
-    .getByText(/读取来源 · 镜像 1/)
+    .getByText(/读取来源：镜像 1/)
     .waitFor();
   await ui.locator("dialog .primary").click();
-  await row.getByText(/最近读取 镜像 1/).waitFor();
+  await row.locator("details summary").click();
+  await row.getByText(/最近读取镜像 1/).waitFor();
   const snapshot = async () =>
     (await api("snapshot")).libs.find((l) => l.name === "镜像测试库");
   const first = await snapshot();

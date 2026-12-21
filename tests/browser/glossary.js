@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { pick } from "./picker.js";
 import { testAddedTime, testAdvancedSearch } from "./added-time.js";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
@@ -57,32 +58,40 @@ try {
   await ui.locator('[data-row="32"]').waitFor();
   const latest = (await api("queryLogs", { appId: "15", limit: 1 })).rows[0];
   assert.equal((await row("15")).modifiedAt, latest.time);
-  assert.equal(
-    await ui
-      .locator('tr[data-game="15"] time.modified')
-      .getAttribute("datetime"),
-    new Date(latest.time).toISOString(),
-  );
+  const sort = async (key) => {
+    const field = ui.locator("#sortField");
+    if (await field.getAttribute("value") === key) await click("#sortDirection");
+    else await pick(field, key);
+  };
+  assert.equal(await ui.locator("#rows time").count(), 0);
   await testAddedTime(ui, time);
   await testAdvancedSearch(ui, ids);
   await click("[data-group=recent]");
   assert.deepEqual(await ids(), ["3", "15", "32"]);
-  await click("[data-sort=id]");
+  await sort("id");
   assert.deepEqual(await ids(), ["32", "15", "3"]);
-  await click("[data-sort=addedAt]");
+  await sort("addedAt");
   assert.deepEqual(await ids(), ["15", "3", "32"]);
-  await click("[data-sort=addedAt]");
+  await sort("addedAt");
   assert.deepEqual(await ids(), ["32", "3", "15"]);
-  await click("[data-sort=modifiedAt]");
+  await sort("modifiedAt");
   assert.deepEqual(await ids(), ["15", "3", "32"]);
-  await click("[data-sort=modifiedAt]");
+  await sort("modifiedAt");
   assert.deepEqual(await ids(), ["3", "32", "15"]);
+  assert.equal(
+    await ui.locator('tr[data-game="15"] time.modified').getAttribute("datetime"),
+    new Date(latest.time).toISOString(),
+  );
   await click("[data-sort=original]");
+  assert.equal(await ui.locator("#sortField span").innerText(), "游戏原名");
+  await click("#sortField");
+  await ui.locator('#pickerItems [value="original"][aria-selected="true"]').waitFor();
+  await ui.keyboard.press("Escape");
   assert.deepEqual(await ids(), ["3", "32", "15"]);
   for (const width of [1200, 390]) {
     await ui.setViewportSize({ width, height: 844 });
     for (const key of ["source", "status", "name", "addedAt", "modifiedAt"])
-      await click("[data-sort=" + key + "]");
+      await sort(key);
     assert.ok(
       await ui
         .locator(".scroll")

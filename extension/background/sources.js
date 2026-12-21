@@ -94,7 +94,8 @@ export function sourceOptions(input) {
   if (type === "mymemory")
     data.threshold = number(input.threshold ?? 85, 0, 100, "匹配阈值");
   if (type === "ai") {
-    data.prompt = aiPrompt(input.prompt);
+    // Empty means this source follows the current shared prompt.
+    data.prompt = input.useGlobalPrompt ? "" : aiPrompt(input.prompt, "");
     if (input.endpoint || input.model || input.enabled) {
       data.endpoint = aiEndpoint(input.endpoint);
       data.model = title(input.model);
@@ -137,5 +138,16 @@ export function clearSource(s, patch, lib) {
   for (const id of Object.keys(sourceEntries(s, lib))) {
     patch[store][cacheKey(lib, id)] = null;
     if (s.changes[id]?.source === lib.id) patch.changes[id] = null;
+  }
+}
+
+export function invalidateSharedPrompt(s, patch) {
+  if (patch.settings.default.aiPrompt === s.prefs.aiPrompt) return;
+  for (const lib of Object.values(s.libs)) {
+    if (lib.platform !== "ai" || (lib.prompt ?? s.credentials[lib.id]?.prompt))
+      continue;
+    // Invalidate pending requests and previews using the previous prompt.
+    patch.libs ??= {};
+    patch.libs[lib.id] = { ...(patch.libs[lib.id] ?? lib), revision: crypto.randomUUID() };
   }
 }

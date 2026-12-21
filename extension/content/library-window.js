@@ -17,6 +17,17 @@
   }
   // Match the displayed game, never the player's name or custom status.
   function titleId(props, kind, name) {
+    if (kind === "list") {
+      const item = props.item;
+      const title = item?.display_name?.trim();
+      if (!title || item.BIsModOrShortcut?.()) return;
+      if (
+        name === title ||
+        (item.active_beta && name === `${title} [${item.active_beta}]`)
+      )
+        return item.appid;
+      return;
+    }
     if (kind === "friend") {
       const persona = props.persona;
       if (

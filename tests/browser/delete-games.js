@@ -44,18 +44,20 @@ export async function testDelete(ui, api, worker) {
     },
   });
   await ui.reload();
-  const button = ui.locator(`#rows [data-action=deleteGames][data-id="${id}"]`);
+  const button = ui.locator(`#rows [data-more="${id}"]`);
   const confirm = async () => {
     await ui.locator("dialog .primary").click();
     await ui.locator("dialog").waitFor({ state: "hidden" });
   };
   await button.click();
+  await ui.locator("#gameMenu [data-command=deleteGames]").click();
   await ui.locator("dialog .cancel").click();
   await assert.rejects(api("deleteGames", { ids: [id, "-1"] }), /AppID/);
   const rows = async () =>
     (await api("snapshot")).rows.filter((r) => [id, other].includes(r.id));
   assert.equal((await rows()).length, 2);
   await button.click();
+  await ui.locator("#gameMenu [data-command=deleteGames]").click();
   await confirm();
   await button.waitFor({ state: "detached" });
   assert.deepEqual(

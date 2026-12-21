@@ -26,7 +26,7 @@ function controls(game) {
     </div>
     <div class="log-filters">
       <label class="search">${icon("search")}<input type="search" name="keyword" aria-label="搜索日志" placeholder="搜索游戏、AppID、操作或变动内容"></label>
-      ${filterPicker("category", "分类", categories)}${filterPicker("kind", "变动类型", kinds)}${filterPicker("origin", "触发来源", origins)}
+      ${filterPicker("category", "分类", categories)}${filterPicker("kind", "变动类型", kinds)}${filterPicker("origin", "触发方式", origins)}
       <div class="log-dates">
         <input type="date" name="from" aria-label="开始日期"><span>至</span>
         <input type="date" name="to" aria-label="结束日期">
@@ -40,15 +40,26 @@ function controls(game) {
 }
 function target(row) {
   return row.appId
-    ? [row.game, "AppID " + row.appId].filter(Boolean).join(" · ")
+    ? (row.game ? `${row.game}（AppID ${row.appId}）` : `AppID ${row.appId}`)
     : row.object;
 }
 
+function dayHeading({ day, count, partial }) {
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(today.getDate() - 1);
+  const prefix =
+    day === logDate(today).slice(0, 10)
+      ? "今天"
+      : day === logDate(yesterday).slice(0, 10)
+        ? "昨天"
+        : "";
+  return `<h3 class="log-day">${prefix ? `${prefix}（${day}）` : day}<span>${partial ? "已加载 " : ""}${count} 条</span></h3>`;
+}
+
 function summary(card) {
-  const label =
-    card.gameCount > 1 && !card.scoped
-      ? card.gameCount + " 款游戏"
-      : target(card);
+  const label = card.bulk ? "影响 " + card.gameCount + " 款游戏"
+    : !card.appId && card.action.endsWith(card.object) ? "" : target(card);
   const date = logDate(card.time);
   const count =
     card.open && card.cursor === null
@@ -56,27 +67,66 @@ function summary(card) {
       : card.count;
   return `<div class="log-head"><button type="button" class="log-summary" aria-expanded="${card.open}">
     ${icon("chevron-right")}
-    <strong>${esc(card.action)}</strong>
-    <span class="log-subject">${esc(label)}</span>
+    <span class="log-main">
+      <span class="log-title"><strong>${esc(card.action)}</strong>
+        ${label ? `<span class="log-subject" title="${esc(label)}">${esc(label)}</span>` : ""}</span>
+      ${card.preview ? `<span class="log-preview" title="${esc(card.preview)}">${esc(card.preview)}</span>` : ""}
+    </span>
     <span class="log-origin">${card.origin}</span>
-    <span class="log-count">${count === card.count ? "共" : "匹配"} ${count} 项</span>
-    <time>${card.open ? date : date.slice(0, 19)}</time>
+    <span class="log-count">${count === card.count ? "" : "匹配 "}${count} 个字段变动</span>
+    <time title="${date}">${card.open ? date : date.slice(11, 19)}</time>
   </button></div>`;
 }
 
+const metadata = /时间$|标识$|^最新记录$|^via$|^推荐依据/;
+const absent = '<span class="log-absent" aria-label="不存在">—</span>';
+
+function change(f, row) {
+  function value(raw, name) {
+    if (f.field !== "指定来源" || !name) return esc(raw);
+    return `<span title="${esc(raw)}">${esc(name)}</span>${row.extra ? `<span class="log-id">${esc(raw)}</span>` : ""}`;
+  }
+  return `<div role="row" class="log-change">
+    <div role="cell"><span class="log-kind" data-kind="${f.kind}">${f.kind}</span></div>
+    <div role="cell" class="log-field">${esc(f.field)}</div>
+    <div role="cell" class="log-before"><span>${f.kind === "新增" ? absent : value(f.before, row.fromName)}</span></div>
+    <div role="cell" class="log-after"><span>${f.kind === "删除" ? absent : value(f.after, row.toName)}</span></div>
+  </div>`;
+}
+
 function detail(row, card) {
-  return `<div class="log-object">
-    <div class="log-target"><em>${row.category}</em>
-      ${row.appId && (row.appId !== card.appId || (card.gameCount > 1 && !card.scoped)) ? `<b>${esc(target(row))}</b>` : ""}<span>${esc(row.object)}</span></div>
-    <div class="log-changes">${row.fields
-      .map(
-        (f) => `<div class="log-change">
-        <div><small>${f.kind}</small><b>${esc(f.field)}</b></div>
-        <div class="log-before"><span>变动前</span><div>${esc(f.before)}</div></div>
-        <div class="log-after"><span>变动后</span><div>${esc(f.after)}</div></div>
-      </div>`,
-      )
-      .join("")}</div>
+  const game =
+    row.appId && (row.appId !== card.appId || card.bulk) ? target(row) : "";
+  const singleKind = row.fields.every((f) => f.kind === row.fields[0].kind);
+  const heading = `<button type="button" class="log-target" data-row-id="${row.seq}" aria-expanded="${row.open}">
+    ${icon("chevron-right")}<b>${esc(row.object)}</b><span>${row.category}</span>
+    ${game ? `<span>${esc(game)}</span>` : ""}
+    <span class="log-total">${singleKind ? row.fields[0].kind + " " : ""}${row.fields.length} 个字段</span>
+  </button>`;
+  if (!row.open) return `<div class="log-object">${heading}</div>`;
+  const extra = row.fields.filter((f) => metadata.test(f.field));
+  const main =
+    extra.length < row.fields.length
+      ? row.fields.filter((f) => !metadata.test(f.field))
+      : row.fields;
+  const hidden = row.fields.length - main.length;
+  const showIds =
+    (row.fromName || row.toName) && main.some((f) => f.field === "指定来源");
+  return `<div class="log-object">${heading}
+    <div class="log-changes" role="table" aria-label="${esc(row.object)}">
+      <div role="row" class="log-columns">
+        <div role="columnheader">变动</div><div role="columnheader">字段</div>
+        <div role="columnheader">变动前</div><div role="columnheader">变动后</div>
+      </div>
+      ${main.map((f) => change(f, row)).join("")}
+      ${hidden && row.extra ? extra.map((f) => change(f, row)).join("") : ""}
+    </div>
+    ${
+      hidden || showIds
+        ? `<button type="button" class="log-extra" data-row-id="${row.seq}" aria-expanded="${row.extra}">
+      ${icon("chevron-right")}${row.extra ? "收起" : "查看"}技术字段</button>`
+        : ""
+    }
   </div>`;
 }
 
@@ -86,14 +136,20 @@ function logWindow(list, more, loadDetails) {
   const cards = new Map();
   const rows = [],
     offsets = [0];
-  let first = 0,
+  let group,
+    first = 0,
     last = 0;
   function position(i) {
     for (; i < rows.length; i++) {
       const row = rows[i];
       offsets[i + 1] =
         offsets[i] +
-        (row.height ?? (row.fields ? 60 + row.fields.length * 100 : 62));
+        (row.height ??
+          (row.fields
+            ? row.open
+              ? 84 + row.fields.length * 36
+              : 44
+            : (row.group ? 36 : 0) + (row.preview ? 74 : 62)));
     }
   }
   function index(y) {
@@ -143,8 +199,8 @@ function logWindow(list, more, loadDetails) {
       first = Math.max(0, start - 8);
       last = Math.min(rows.length, end + 9);
       const anchor = offsets[start];
-      const focus =
-        document.activeElement.closest(".log-rows article")?.dataset.log;
+      const active = document.activeElement;
+      const focus = active.closest(".log-rows article")?.dataset.log;
       const visible = new Map();
       for (const row of rows.slice(first, last)) {
         const card = cards.get(row.operation);
@@ -162,26 +218,34 @@ function logWindow(list, more, loadDetails) {
             return `<div class="log-loading" role="status">${esc(card.error || "正在加载变动…")}</div>`;
           return detail(row, card);
         });
-        return `<article data-log="${card.operation}" class="${card.open ? "expanded" : ""}">${summary(card)}${parts.join("")}</article>`;
+        const heading =
+          card.group && items[0] === card ? dayHeading(card.group) : "";
+        return `${heading}<article data-log="${card.operation}" class="${card.open ? "expanded" : ""}">${summary(card)}${parts.join("")}</article>`;
       }).join("");
       const nodes = Array.from(content.querySelectorAll("article > div"));
       const pinnedHeight = continuation
         ? nodes.shift().getBoundingClientRect().height
         : 0;
-      nodes.forEach(
-        (node, i) =>
-          (rows[first + i].height = node.getBoundingClientRect().height),
-      );
+      nodes.forEach((node, i) => {
+        const row = rows[first + i];
+        row.height = node.getBoundingClientRect().height;
+        if (row.group)
+          row.height += node.parentElement.previousElementSibling.offsetHeight;
+      });
       position(first);
       content.previousElementSibling.style.height =
         offsets[first] - pinnedHeight + "px";
       content.nextElementSibling.style.height =
         offsets.at(-1) - offsets[last] + "px";
       list.scrollTop = top + offsets[start] - anchor;
-      if (focus)
+      if (focus) {
+        const selector = active.dataset.rowId
+          ? `.${active.className}[data-row-id="${active.dataset.rowId}"]`
+          : ".log-summary";
         content
-          .querySelector(`[data-log="${focus}"] .log-summary`)
+          .querySelector(`[data-log="${focus}"] ${selector}`)
           ?.focus({ preventScroll: true });
+      }
       for (const [card, items] of visible)
         if (items.includes(card.tail) && !card.loading && !card.error)
           loadDetails(card);
@@ -189,11 +253,19 @@ function logWindow(list, more, loadDetails) {
     if (list.scrollHeight - list.scrollTop - list.clientHeight < 450) more();
   }
   content.onclick = (event) => {
-    const button = event.target.closest(".log-summary");
+    const button = event.target.closest("button");
     if (!button) return;
     const card = cards.get(button.closest("article").dataset.log);
-    card.open = !card.open;
-    card.error = "";
+    if (button.dataset.rowId) {
+      const row = card.details.find(
+        (r) => r.seq === Number(button.dataset.rowId),
+      );
+      if (button.matches(".log-extra")) row.extra = !row.extra;
+      else row.open = !row.open;
+    } else {
+      card.open = !card.open;
+      card.error = "";
+    }
     rebuild();
   };
   const observer = new ResizeObserver(() => {
@@ -206,6 +278,7 @@ function logWindow(list, more, loadDetails) {
   return {
     reset() {
       cards.clear();
+      group = null;
       rows.length = first = last = 0;
       offsets.length = 1;
       content.replaceChildren();
@@ -213,15 +286,25 @@ function logWindow(list, more, loadDetails) {
         spacer.style.height = "0px";
       list.scrollTop = 0;
     },
-    append(items, scoped) {
-      for (const item of items)
+    append(items, scoped, partial) {
+      for (const item of items) {
+        const day = logDate(item.time).slice(0, 10);
+        const startsDay = group?.day !== day;
+        if (startsDay) {
+          if (group) group.partial = false;
+          group = { day, count: 0 };
+        }
+        group.count++;
         cards.set(item.operation, {
           ...item,
-          scoped,
+          group: startsDay ? group : null,
+          bulk: item.gameCount > 1 && !scoped,
           open: false,
           details: [],
           tail: { operation: item.operation },
         });
+      }
+      if (group) group.partial = partial;
       rebuild();
     },
     rebuild,
@@ -283,9 +366,20 @@ export function logView(root, call, game) {
         cursor: card.cursor,
       });
       card.cursor = result.cursor;
+      const { keyword, category, kind } = current.filters;
+      for (const row of result.rows) {
+        const related = ["修改历史", "汉化增量", "游戏登记"].includes(
+          row.object,
+        );
+        row.related = related;
+        row.open = !related || !!(keyword.trim() || category || kind);
+        row.extra = !!keyword.trim();
+      }
+      if (!card.bulk && !card.cursor && !card.details.length)
+        result.rows.sort((a, b) => Number(a.related) - Number(b.related));
       card.details.push(...result.rows);
     } catch (error) {
-      card.error = "加载失败，请收起后重试 · " + error.message;
+      card.error = "加载失败（" + error.message + "），请收起后重试";
     } finally {
       card.loading = false;
       if (current === batch && card.open) list.rebuild();
@@ -311,10 +405,10 @@ export function logView(root, call, game) {
         : current.count
           ? "共 " + current.count + " 条日志"
           : "暂无符合条件的日志";
-      list.append(result.rows, !!game);
+      list.append(result.rows, !!game, !!current.cursor);
     } catch (error) {
       if (current === batch)
-        status.textContent = "查询失败，请刷新重试 · " + error.message;
+        status.textContent = "查询失败（" + error.message + "），请刷新重试";
     }
   }
   function changed(message) {

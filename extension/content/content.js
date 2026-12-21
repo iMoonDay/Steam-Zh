@@ -43,6 +43,17 @@
 section{position:fixed;z-index:2;pointer-events:auto;background:#202930;border:1px solid #44535d;color:#f0f5f4;border-radius:6px;padding:5px;box-shadow:0 6px 24px #0006;font:14px/1.5 "Microsoft YaHei",sans-serif;width:min(208px,95vw);max-height:95vh;overflow:auto}
 #backdrop{position:fixed;inset:0;z-index:1;pointer-events:auto;background:transparent;touch-action:none}
 #namesPopup{width:min(330px,95vw)}
+#names button[data-smart-key]{overflow-wrap:anywhere}
+#names button[data-smart-key] small{margin-top:3px;text-align:left}
+#names .smart-score{display:inline-block;white-space:nowrap;font:inherit;color:#8fe4c6;background:#26463f;padding:1px 5px;border-radius:4px;margin-left:6px}
+#names .smart-origin{display:block;margin-top:3px}
+#names [data-smart-key] > span:first-child{flex:1;min-width:0}
+#names button[aria-expanded]{padding-right:0}
+#names .smart-arrow{align-self:stretch;display:grid;place-items:center;flex:none;width:32px;border-left:1px solid #ffffff24;margin-block:-6px}
+.smart-arrow::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.smart-left .smart-arrow::before{transform:rotate(-135deg)}
+.smart-arrow:hover,#names [aria-current=true]{background:#226655}
+.smart-options{position:fixed;z-index:3;max-height:calc(100vh - 16px);overflow:auto;background:#202930;border:1px solid #44535d;border-radius:6px;padding:5px;width:min(260px,48vw);box-shadow:0 6px 24px #0006}
 header{padding:5px 9px 8px;border-bottom:1px solid #ffffff24;margin-bottom:4px;overflow-wrap:anywhere}
 small{display:block;color:#9cb4c3;font-size:12px}
 button,input{font:inherit;color:inherit;border:0;border-radius:3px;padding:6px 10px}
@@ -135,7 +146,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       target = { record, id: record.id, saving: false };
       shadow.querySelector("span").textContent = record.original;
       shadow.querySelector("small").textContent = "AppID " + record.id;
-      fillButton.disabled = prefs.offline || record.data?.mode === "locked";
+      fillButton.disabled = (prefs.offline && !record.data?.hasSmart) || record.data?.mode === "locked";
       anchor = { x: event.clientX, y: event.clientY };
       backdrop.hidden = false;
       box.hidden = false;
@@ -330,7 +341,11 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
         namesStatus.textContent = "译名选择";
         latestNameResult = result;
         const resultKey = JSON.stringify(
-          result.candidates.map(({ library, label, name }) => ({
+          result.candidates.map(({ library, label, name, smartKey, relevance, baseOriginal }) => ({
+            smartKey,
+            relevance,
+            baseOriginal,
+            selected: smartKey && result.smartKey === smartKey,
             library,
             label,
             name,
@@ -347,7 +362,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
         if (!result.candidates.length) {
           const empty = document.createElement("span");
           empty.setAttribute("role", "status");
-          empty.textContent = "无结果";
+          empty.textContent = "未找到译名";
           names.append(empty);
           positionNamesPopup();
           return;
@@ -358,7 +373,18 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
           button.textContent = candidate.name;
           const source = document.createElement("small");
           source.textContent = candidate.label;
-          button.append(source);
+          if (candidate.library === "smart") {
+            button.dataset.smartKey = candidate.smartKey;
+            button.dataset.relevance = candidate.relevance;
+            button.dataset.baseOriginal = candidate.baseOriginal;
+            const text = document.createElement("span");
+            text.append(button.firstChild, source);
+            button.append(text);
+            if (result.smartKey === candidate.smartKey) {
+              button.setAttribute("aria-current", "true");
+              text.prepend("✓ ");
+            }
+          } else button.append(source);
           button.onclick = async () => {
             if (session !== target) return;
             button.disabled = true;
@@ -371,6 +397,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
                     id: session.id,
                     entries: latestNameResult.entries,
                     library: candidate.library,
+                    smartKey: candidate.smartKey,
                     name: candidate.name,
                   },
                 ],
@@ -391,11 +418,12 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
               button.disabled = false;
             } finally {
               session.saving = false;
-              refreshNamesButton.disabled = false;
+              refreshNamesButton.disabled = prefs.offline;
             }
           };
           names.append(button);
         }
+        globalThis.steamSmartMenu(names);
         positionNamesPopup();
       } catch (error) {
         if (target !== session || box.hidden || namesPopup.hidden) return;
@@ -403,7 +431,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
         positionNamesPopup();
       } finally {
         session.saving = false;
-        refreshNamesButton.disabled = false;
+        refreshNamesButton.disabled = prefs.offline;
       }
     }
     fillButton.onclick = () => lookupNames();
@@ -809,7 +837,9 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
         items: JSON.parse(event.detail),
       });
       if (result.error) throw new Error(result.error);
-      fullIndex = true;
+      // Ownership, collection and type changes do not affect search or sort.
+      if (!result.data?.length) return;
+      for (const id of result.data) pendingIds.add(id);
       await loadIndex();
     } catch (error) {
       document.dispatchEvent(new Event("steam-zh:reset-catalog"));

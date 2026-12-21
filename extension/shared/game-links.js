@@ -162,9 +162,9 @@ export function validateGameLinks(groups) {
         check(hasName(format), `请填写“${link.name}”的格式名称`);
         validatePlaceholders(
           format.name,
-          `${link.name} · 格式名称 ${format.name}`,
+          `${link.name} › 格式名称「${format.name}」`,
         );
-        validateAddress(format.url, `${link.name} · ${format.name}`);
+        validateAddress(format.url, `${link.name} › ${format.name}`);
       }
     }
   }

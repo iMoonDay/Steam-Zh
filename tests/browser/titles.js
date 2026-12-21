@@ -1,5 +1,56 @@
 import assert from "node:assert/strict";
 
+export async function testLibraryListIcons(desktop) {
+  await desktop.evaluate(() => {
+    const list = document.createElement("div");
+    list.id = "no-icons";
+    for (const [name, shortcut] of [
+      ["Portal", false],
+      ["Different game", false],
+      ["Portal", true],
+    ]) {
+      const row = document.createElement("div");
+      row.className = "UKRxXJKPRQ4-";
+      row.innerHTML = `<div><img src="data:image/png;base64,AA=="></div><span>${name}</span>`;
+      const item = {
+        appid: 400,
+        display_name: "Portal",
+        BIsModOrShortcut: () => shortcut,
+      };
+      row.querySelector("span").__reactFiber$test = {
+        return: { memoizedProps: { item } },
+      };
+      list.append(row);
+    }
+    document.body.append(list);
+  });
+  const titles = desktop.locator("#no-icons span");
+  const expect = (name) =>
+    desktop.waitForFunction(
+      (value) => document.querySelector("#no-icons span").textContent === value,
+      name,
+    );
+  await expect("传送门");
+  assert.deepEqual(await titles.allTextContents(), [
+    "传送门",
+    "Different game",
+    "Portal",
+  ]);
+  await desktop.keyboard.down("AltRight");
+  await expect("Portal");
+  await desktop.keyboard.up("AltRight");
+  await expect("传送门");
+  await titles.first().evaluate((el) => {
+    el.parentElement.querySelector("img").remove();
+    el.__reactFiber$test.return.alternate = {
+      memoizedProps: { item: { appid: 620, display_name: "Portal 2" } },
+    };
+    el.firstChild.data = "Portal 2";
+  });
+  await expect("传送门2");
+  console.log("Library rows with placeholder or hidden icons and reuse OK");
+}
+
 export async function testDefaultCovers(desktop) {
   await desktop.evaluate(() => {
     const grid = document.createElement("div");

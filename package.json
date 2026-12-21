@@ -8,7 +8,7 @@
     "icons": "node tools/icons.js",
     "fflate": "node tools/fflate.js",
     "test": "node --test tests/unit/*.test.js",
-    "smoke": "node tests/browser/browser.js && node tests/browser/sources.js && node tests/browser/optimization.js && node tests/browser/app-types.js && node tests/browser/glossary.js && node tests/browser/full-backup.js && node tests/browser/auto-push.js && node tests/browser/logs.js"
+    "smoke": "node tests/browser/browser.js && node tests/browser/sources.js && node tests/browser/recommendations.js && node tests/browser/optimization.js && node tests/browser/app-types.js && node tests/browser/glossary.js && node tests/browser/full-backup.js && node tests/browser/auto-push.js && node tests/browser/logs.js"
   },
   "devDependencies": {
     "fflate": "0.8.4",

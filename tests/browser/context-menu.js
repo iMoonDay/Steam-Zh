@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 
 // Read button positions inside the closed shadow root, then use real pointer events.
-async function clickControl(session, page, selector, button = "left") {
+export async function clickControl(session, page, selector, button = "left") {
   for (let attempt = 0; attempt < 60; attempt++) {
     const { root } = await session.send("DOM.getDocument", {
       depth: -1,

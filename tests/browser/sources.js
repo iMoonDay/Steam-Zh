@@ -4,6 +4,7 @@ import { testDelete } from "./delete-games.js";
 import { testTooltip } from "./tooltip.js";
 import { testGameSelection } from "./game-selection.js";
 import { testGameMenu } from "./game-menu.js";
+import { testLibraryMenu } from "./library-menu.js";
 import { testLinkEditor } from "./link-editor.js";
 import { testTranslation } from "./translation.js";
 import assert from "node:assert/strict";
@@ -90,7 +91,7 @@ try {
       ["mymemory", false],
     ],
   );
-  await ui.getByRole("button", { name: "添加源" }).click();
+  await ui.getByRole("button", { name: "添加来源" }).click();
   await pick(field("platform"), "local");
   await field("name").fill("本地词典");
   await field("names").fill(JSON.stringify({ 220: "本地译名" }));
@@ -144,7 +145,7 @@ try {
   await api("save", { lib: { id: "mymemory", enabled: false } });
   await api("set", { key: "offline", value: true });
   for (const key of ["one", "two"]) {
-    await ui.getByRole("button", { name: "添加源" }).click();
+    await ui.getByRole("button", { name: "添加来源" }).click();
     if (key === "one") {
       for (const type of [
         "local",
@@ -210,19 +211,19 @@ try {
   await ui.locator('#rows tr:has([data-row="571"]) .tag.error').hover();
   const details = await ui.getByRole("tooltip").textContent();
   const orderedLibs = await libs();
-  assert.deepEqual(
-    details.split("\n").map((line) => line.split(" · ")[0]),
-    orderedLibs.filter((l) => l.id !== "manual").map((l) => l.name),
-  );
-  assert.match(details, /one · 查询失败.*500/);
-  assert.match(details, /two · 无结果/);
-  assert.match(details, /本地修改 · 未收录/);
-  assert.match(details, /自选小黑盒 · 已停用/);
+  const lines = details.split("\n");
+  const sources = orderedLibs.filter((l) => l.id !== "manual");
+  assert.equal(lines.length, sources.length);
+  sources.forEach((lib, i) => assert.ok(lines[i].startsWith(`${lib.name}：`)));
+  assert.match(details, /one：查询失败.*500/);
+  assert.match(details, /two：未找到译名/);
+  assert.match(details, /本地修改：未收录/);
+  assert.match(details, /自选小黑盒：已停用/);
   assert.doesNotMatch(details, /fake-/);
   await ui.locator('#rows tr:has([data-row="572"]) .tag.missing').hover();
-  const emptyTip = ui.getByRole("tooltip").filter({ hasText: "one · 无结果" });
-  assert.match(await emptyTip.textContent(), /two · 无结果/);
-  assert.match(await emptyTip.textContent(), /本地修改 · 未收录/);
+  const emptyTip = ui.getByRole("tooltip").filter({ hasText: "one：未找到译名" });
+  assert.match(await emptyTip.textContent(), /two：未找到译名/);
+  assert.match(await emptyTip.textContent(), /本地修改：未收录/);
   const visibleIds = () =>
     ui
       .locator("#rows [data-row]")
@@ -256,7 +257,7 @@ try {
   const options = panel.getByRole("option");
   const autoMark = picker.locator(".auto-source");
   await autoMark.waitFor();
-  assert.equal(await picker.getAttribute("data-tip"), "one · 自动选择");
+  assert.equal(await picker.getAttribute("data-tip"), "one（自动选择）");
   assert.doesNotMatch(await picker.innerText(), /自动选择/);
   await testTooltip(ui, picker);
   await picker.click();
@@ -453,6 +454,8 @@ try {
   );
   await testSpecialFilters(ui, api);
   await testCatalogFilters(ui, api);
+  await testLibraryMenu(ui, worker, api);
+  assert.deepEqual(errors, []);
 } finally {
   await context.close();
 }

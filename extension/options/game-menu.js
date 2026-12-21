@@ -1,6 +1,6 @@
 import { canQuery } from "../shared/model.js";
 import { gameLinks } from "../shared/game-links.js";
-import { escape as esc, icon, sourceItems, sourceText } from "./view.js";
+import { escape as esc, icon, sourceItems, sourceText, smartAttribute } from "./view.js";
 
 export function selectionActions(state) {
   const offline = !canQuery(state);
@@ -56,7 +56,10 @@ export function gameMenu(rows, menu, selected, getState, execute) {
     sub.replaceChildren();
   }
   menu.addEventListener("beforetoggle", (e) => {
-    if (e.newState === "closed") collapse();
+    if (e.newState === "closed") {
+      collapse();
+      anchor?.removeAttribute("aria-expanded");
+    }
   });
   function close() {
     if (open()) menu.hidePopover();
@@ -95,7 +98,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
       item(
         "auto",
         "rotate-ccw",
-        "恢复自动汉化",
+        "恢复自动选择",
         ["auto", "locked"].includes(row.mode),
       ) +
       item("organize", "list-filter", "别名与排序") +
@@ -174,7 +177,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
               : "library-big";
         return `<button type="button" role="menuitem" tabindex="-1"
         data-command="${library ? "source" : "auto"}" data-library="${esc(library)}"
-        ${selected ? "disabled" : ""}>${icon(symbol)}${sourceText(entry)}</button>`;
+        ${smartAttribute(entry)} ${selected ? library === "smart" ? 'data-current' : "disabled" : ""}>${icon(symbol)}${sourceText(entry)}</button>`;
       })
       .join("");
   }
@@ -210,6 +213,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
       sub.setAttribute("aria-label", trigger.textContent.trim());
       sub.classList.toggle("game-links", trigger.dataset.command === "links");
       sub.innerHTML = submenuItems(trigger.dataset.command);
+      if (trigger.dataset.command === "sources") globalThis.steamSmartMenu(sub);
       sub.hidden = false;
       sub.scrollTop = 0;
       const rect = menu.getBoundingClientRect();
@@ -235,6 +239,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
     menu.append(sub);
     if (!open()) menu.showPopover();
     const rightmost = innerWidth - menu.offsetWidth - 8;
+    if (anchor.hasAttribute("data-more")) x -= menu.offsetWidth;
     const room = Math.min(292, rightmost - 8);
     const left = x > rightmost - room && (x >= room + 8 || x > innerWidth / 2);
     menu.classList.toggle("opens-left", left);
@@ -247,25 +252,34 @@ export function gameMenu(rows, menu, selected, getState, execute) {
     menu.scrollTop = 0;
     menu.querySelector("button:enabled").focus({ preventScroll: true });
   }
-  rows.addEventListener("contextmenu", (e) => {
-    if (e.shiftKey) return;
-    const tr = e.target.closest("tr");
-    const box = tr?.querySelector("[data-row]");
-    if (!box) return;
-    e.preventDefault();
-    anchor = box;
+  function openRow(box, opener, clientX, clientY) {
+    if (open()) close();
+    anchor = opener || box;
+    if (opener) opener.ariaExpanded = "true";
     viewport = position();
     row = getState().rows.find((r) => r.id === box.dataset.row);
     selection = new Set(selected);
-    batch = selected.has(row.id) && selected.size > 1;
-    const rect = box.getBoundingClientRect();
-    x = e.clientX || rect.right;
-    y = e.clientY || rect.bottom;
+    // The row action button always operates on a single game.
+    batch = !opener && selected.has(row.id) && selected.size > 1;
+    const rect = anchor.getBoundingClientRect();
+    x = clientX || rect.right;
+    y = clientY || rect.bottom;
     show();
+  }
+  rows.addEventListener("contextmenu", (e) => {
+    if (e.shiftKey) return;
+    const box = e.target.closest("tr")?.querySelector("[data-row]");
+    if (!box) return;
+    e.preventDefault();
+    openRow(box, null, e.clientX, e.clientY);
+  });
+  rows.addEventListener("click", (e) => {
+    const more = e.target.closest("[data-more]");
+    if (more) openRow(more.closest("tr").querySelector("[data-row]"), more);
   });
   function targetsSubmenu(button, target) {
     return (
-      button?.matches("[aria-haspopup]:enabled") &&
+      button?.matches("[aria-haspopup]:enabled:not([data-smart-key])") &&
       (!button.matches('[data-command="fill"], [data-command="openLink"]') ||
         target.closest(".fill-arrow, .link-arrow"))
     );
@@ -292,7 +306,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
   sub.addEventListener("scroll", collapseFormats);
   menu.addEventListener("click", (e) => {
     const b = e.target.closest("button");
-    if (!b || b.disabled) return;
+    if (!b || b.disabled || b.hasAttribute("data-current")) return;
     const key = b.dataset.command;
     if (targetsSubmenu(b, e.target)) return expand(b, true);
     const id = batch && b.hasAttribute("data-group-action") ? "" : row.id;
@@ -338,7 +352,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
   return () => {
     if (!open()) return;
     const current = getState().rows.find((r) => r.id === row.id);
-    anchor = rows.querySelector(`[data-row="${row.id}"]`);
+    anchor = rows.querySelector(`[${anchor.hasAttribute("data-more") ? "data-more" : "data-row"}="${row.id}"]`);
     if (
       !anchor ||
       selection.size !== selected.size ||

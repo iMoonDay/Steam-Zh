@@ -25,8 +25,9 @@ globalThis.steamTitles = (() => {
   ].join(",");
   const install = ".QMK6C-VoOIY-";
   const launch = ".YjH1FfkWJLs-";
+  const gameListRow = ".UKRxXJKPRQ4-";
   const cards = [
-    [".UKRxXJKPRQ4-", ["> span", "._6ro9yCwxPkY- > span"]],
+    [gameListRow, ["> span", "._6ro9yCwxPkY- > span"]],
     ['[class*="gamelistentry_Container"]', ["> span[lang]"]],
     [".Gh-km6u37dw-", [".f8-kRcMQZDY-"]], // cover hover
     [".UkS643S252c-", [".wClSnbWsCHk- ._7binBMtXv2E- .mD402PM9LNI-"]], // recent games
@@ -267,7 +268,12 @@ globalThis.steamTitles = (() => {
       );
       if (art) return clientId(art) ?? cardId(art);
     }
-    if (row) return cardId(row);
+    if (!row) return;
+    const id = cardId(row);
+    if (id || !row.matches(gameListRow)) return id;
+    // Steam can hide list icons or use an inline placeholder without an AppID.
+    const name = original ?? readTitle(el)?.original;
+    if (name) return clientId(el, "list", name);
   }
   // Keep surrounding copy out of the original name sent to the dictionary.
   function readTitle(el, records) {

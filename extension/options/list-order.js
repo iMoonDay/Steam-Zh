@@ -45,7 +45,7 @@ const collator = new Intl.Collator("zh-CN", {
   sensitivity: "base",
 });
 export function listedName({ mode, original, choice }) {
-  return mode === "original" ? original || "原名未记录" : choice?.name;
+  return mode === "original" ? original || "暂无原名" : choice?.name;
 }
 export function sortGames(rows, { key, descending }, statuses) {
   const value = {

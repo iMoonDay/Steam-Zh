@@ -125,6 +125,11 @@ export async function testGameMenu(ui, api, two) {
   await open(570);
   await command("unlock").click();
   await ui.locator("#rows .locked").waitFor({ state: "detached" });
+  const more = ui.locator('[data-more="716002"]');
+  await more.click();
+  assert.match(await menu.innerText(), /当前游戏/);
+  await ui.keyboard.press("Escape");
+  assert.ok(await more.evaluate((b) => b === document.activeElement));
   await open(716002);
   assert.match(await menu.innerText(), /已选 2 款游戏/);
   await command("links").hover();

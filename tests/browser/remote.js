@@ -77,6 +77,17 @@ export async function testRemote(ui, worker, api) {
   };
   const remote = await api("save", { lib });
   await api("sync", remote);
+  const snapshotName = async () =>
+    (await api("exportLibraries")).libraries.find((l) => l.id === remote.id)
+      .entries[220].name;
+  await api("set", { key: "offline", value: true });
+  await api("save", { lib: { ...lib, ...remote, path: "missing.json" } });
+  assert.equal(await snapshotName(), "旧名称");
+  await api("set", { key: "offline", value: false });
+  await assert.rejects(api("sync", remote));
+  assert.equal(await snapshotName(), "旧名称");
+  await api("save", { lib: { ...lib, ...remote } });
+  await api("sync", remote);
   const pushable = async (id) =>
     (await api("snapshot")).rows.find((r) => r.id === id).pushable;
   assert.equal(await pushable("220"), false);
@@ -132,10 +143,11 @@ export async function testRemote(ui, worker, api) {
   await pick(ui.locator("[name=access]"), "auth_write");
   await ui.locator("input[name=token]").fill("test-github");
   await ui.locator("[data-action=test]").click();
-  await ui.getByText(/读取成功/).waitFor();
+  await ui.getByText(/成功读取/).waitFor();
   await ui.locator("dialog .primary").click();
   const row = ui.locator("#libraries .line").filter({ hasText: "个人译名" });
-  await row.locator("[data-action=preview]").click();
+  await row.locator("[data-library-more]").click();
+  await ui.locator("#libraryMenu [data-action=preview]").click();
   assert.equal(await pushable("220"), true);
   const submit = ui.locator("dialog .primary");
   assert.equal(await submit.isDisabled(), true);

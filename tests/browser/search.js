@@ -12,12 +12,18 @@ export async function testLibrarySearch(launcher, ui, api) {
       },
     };
     window.appStore = {
+      batches: [],
       m_mapApps: new Map([
         [
           220,
           { appid: 220, display_name: "Half-Life 2", sort_as: "half life 2" },
         ],
+        [400, { appid: 400, display_name: "Portal", sort_as: "portal" }],
       ]),
+    };
+    appStore.m_mapApps.merge = function (entries) {
+      appStore.batches.push(entries.map(([id]) => id));
+      for (const [id, app] of entries) this.set(id, app);
     };
   });
   const match = (found) =>
@@ -32,6 +38,9 @@ export async function testLibrarySearch(launcher, ui, api) {
       starter[220].toLocaleLowerCase(),
     );
   await expectDefaultSort();
+  assert.deepEqual(await launcher.evaluate(() => appStore.batches), [
+    [220, 400],
+  ]);
   await launcher.evaluate(
     () => (uiStore.currentAppFilter.searchText = "独立昵称"),
   );
@@ -77,6 +86,10 @@ export async function testLibrarySearch(launcher, ui, api) {
   assert.equal(
     await launcher.evaluate(() => appStore.m_mapApps.get(220).sort_as),
     "half life 2",
+  );
+  assert.deepEqual(
+    await launcher.evaluate(() => appStore.batches.at(-1).sort()),
+    [220, 400],
   );
   await api("set", { key: "library", value: true });
   await match(true);

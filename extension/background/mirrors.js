@@ -102,7 +102,7 @@ export async function readSnapshot(lib, signal, fetchOne) {
       };
     } catch (error) {
       signal.throwIfAborted();
-      errors.push((i ? "镜像 " + i : "主仓库") + " · " + error.message);
+      errors.push((i ? "镜像 " + i : "主仓库") + "：" + error.message);
     }
   }
   throw new Error(errors.join(" / "));

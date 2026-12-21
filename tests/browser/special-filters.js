@@ -131,6 +131,12 @@ export async function testSpecialFilters(ui, api) {
   await toggle("manual");
   await toggle("multiple");
   await ui.keyboard.press("Escape");
+  await ui.locator('[data-remove-filter="source"][value="multiple"]').click();
+  assert.equal(await ui.locator("#source").getAttribute("value"), "manual");
+  assert.equal(await ui.locator('[data-remove-filter="status"]').count(), 2);
+  await ui.locator("#source").click();
+  await toggle("multiple");
+  await ui.keyboard.press("Escape");
   await more.click();
   await field.click();
   await toggle("orphan");

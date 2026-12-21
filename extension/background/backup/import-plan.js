@@ -44,7 +44,7 @@ function merge(part, local, source) {
     for (const [id, lib] of Object.entries(source.libs)) {
       const old = local.libs[id];
       if (!old) continue;
-      check(old.platform === lib.platform, "译名库类型冲突 · " + lib.name);
+      check(old.platform === lib.platform, `译名库「${lib.name}」与现有译名库的类型冲突`);
       if (lib.platform === "local")
         out.libs[id] = { ...lib, entries: { ...old.entries, ...lib.entries } };
       if (online(lib) && old.endpoint !== lib.endpoint) {

@@ -6,6 +6,7 @@
     <title>Steam 汉化小助手</title>
     <link rel="stylesheet" href="options/options.css" />
     <link rel="stylesheet" href="options/logs/log-view.css" />
+    <script src="shared/smart-menu.js"></script>
     <script type="module" src="options/options.js"></script>
   </head>
   <body>
@@ -134,7 +135,13 @@
               </div>
             </div>
           </div>
-          <div class="tabs" id="tabs"></div>
+          <div id="activeFilters" aria-label="已启用的筛选条件" hidden></div>
+          <div class="list-toolbar">
+            <div class="tabs" id="tabs"></div>
+            <div class="sort-controls">
+              <button id="sortDirection" type="button"></button>
+            </div>
+          </div>
           <div id="bulk" hidden></div>
         </div>
         <div class="scroll" role="region" aria-label="游戏列表" tabindex="0">
@@ -146,15 +153,10 @@
                     id="all"
                     type="checkbox"
                     aria-label="选择全部筛选结果"
-                  />
+                  /><label for="all">全选筛选结果</label>
                 </th>
                 <th>
-                  <div class="sort-fields">
-                    <button data-sort="original">游戏原名</button>
-                    <button data-sort="id">AppID</button>
-                    <button data-sort="addedAt">添加时间</button>
-                    <button data-sort="modifiedAt">修改时间</button>
-                  </div>
+                  <button data-sort="original">游戏原名</button>
                 </th>
                 <th><button data-sort="name">中文译名</button></th>
                 <th><button data-sort="source">译名来源</button></th>
@@ -170,19 +172,21 @@
       <section id="libs" hidden>
         <div class="heading">
           <h1>译名库</h1>
-          <button data-action="importLibraries">
-            <i data-icon="upload"></i>导入整库
+          <button id="importMenuButton" popovertarget="importMenu">
+            <i data-icon="upload"></i>导入<i data-icon="chevron-right"></i>
           </button>
+          <div id="importMenu" popover="auto">
+            <button data-action="importLibrary"><i data-icon="folder-input"></i>导入新词典</button>
+            <button data-action="importLibraries"><i data-icon="library-big"></i>导入整库</button>
+          </div>
           <button data-action="exportLibraries">
             <i data-icon="download"></i>导出整库
           </button>
-          <button data-action="importLibrary">
-            <i data-icon="folder-input"></i>导入新库
-          </button>
           <button class="primary" data-action="add">
-            <i data-icon="plus"></i>添加源
+            <i data-icon="plus"></i>添加来源
           </button>
         </div>
+        <p class="library-help">自动选择时，按从上到下的顺序使用第一个可用译名。拖动左侧手柄可调整优先级。手动指定和智能推荐需单独选择。</p>
         <div id="libraries"></div>
       </section>
       <section id="logs" hidden></section>
@@ -199,6 +203,7 @@
       hidden
     />
     <div id="gameMenu" popover="auto" role="menu" aria-label="游戏操作"></div>
+    <div id="libraryMenu" popover="auto" role="menu" aria-label="译名库操作"></div>
     <div
       id="sourceOptions"
       popover="auto"

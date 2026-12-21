@@ -10,6 +10,7 @@ import {
   now,
   online,
   resolve,
+  sourceCandidate,
   storeFor,
   title,
   validId,
@@ -44,20 +45,20 @@ export async function previewNames(id, report, allowOriginal = false) {
   check(canQuery(state), "暂无可用的在线译名库");
   const entries = [];
   await lookup(id, "refresh", report, entries);
-  const { candidates, error } = previewRow(
+  const { candidates, error, choice } = previewRow(
     state,
     id,
     entries,
     {},
     allowOriginal,
   );
-  return { id, entries, candidates, error };
+  return { id, entries, candidates, error, smartKey: choice?.smartKey };
 }
 
 export function availableNames(id, allowOriginal = false) {
   editable(state, id, allowOriginal);
-  const row = resolve(state, id, state.games[id]?.original);
-  return { id, entries: [], candidates: row.candidates, error: row.error };
+  const { candidates, error, choice } = resolve(state, id, state.games[id]?.original);
+  return { id, entries: [], candidates, error, smartKey: choice?.smartKey };
 }
 
 export async function compareName(id, report) {
@@ -86,13 +87,13 @@ export async function applyNames(items, allowOriginal = false) {
   check(Array.isArray(items) && items.length, "请选择或填写译名");
   await write((s) => {
     const patch = { rules: {}, manual: {} };
-    for (const { id, entries, library, name } of items) {
+    for (const { id, entries, library, name, smartKey } of items) {
       editable(s, id, allowOriginal);
       const row = previewRow(s, id, entries, patch, allowOriginal);
       const updated_at = now();
       if (library) {
         check(
-          row.candidates.some((c) => c.library === library && c.name === name),
+          name && sourceCandidate(row.candidates, library, smartKey)?.name === name,
           "译名已变更，请重新查询。",
         );
       } else {
@@ -106,6 +107,7 @@ export async function applyNames(items, allowOriginal = false) {
       patch.rules[id] = {
         mode: "source",
         library: library || "manual",
+        ...(library === "smart" && { smartKey }),
         updated_at,
       };
     }

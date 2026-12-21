@@ -14,6 +14,10 @@ export async function testCatalogFilters(ui, api) {
     route.fulfill({ contentType: "text/html", body: "<body></body>" }),
   );
   await client.addInitScript(() => {
+    window.indexUpdates = [];
+    document.addEventListener("steam-zh:sort", (event) => {
+      window.indexUpdates.push(JSON.parse(event.detail).ids ?? "full");
+    });
     window.appStore = {
       allApps: [1, 8192, 2, 4, 1073741824].map((app_type, i) => ({
         appid: i === 4 ? 963006 : 963001 + i,
@@ -51,6 +55,11 @@ export async function testCatalogFilters(ui, api) {
     };
   });
   await client.goto("https://steamloopback.host/index.html");
+  await client.waitForFunction(() => indexUpdates.length >= 2);
+  assert.deepEqual(await client.evaluate(() => indexUpdates), [
+    "full",
+    ["963001", "963002", "963003", "963004"],
+  ]);
   await ui.bringToFront();
   await ui.reload();
   await ui.locator('[data-row="963004"]').waitFor();
@@ -122,7 +131,7 @@ export async function testCatalogFilters(ui, api) {
   await expectIds(5);
   assert.equal(
     await ui.locator("#rows td:nth-child(2) small").innerText(),
-    "963005 · 未知类型",
+    "AppID 963005",
   );
   for (const [i, t] of [1, 8192, 2, 4].entries()) {
     await pick(type, "type:" + t);
@@ -227,6 +236,11 @@ export async function testCatalogFilters(ui, api) {
   await ui.locator('[data-group="all"]').click();
   await ui.locator("#keyword").fill("96301");
   await ui.locator('[data-row="963013"]').waitFor();
+  await client.waitForFunction(() => indexUpdates.at(-1).includes("963013"));
+  // The wishlist changed 963005's original to "Store revisited" above.
+  assert.deepEqual(await client.evaluate(() => indexUpdates.slice(2)), [
+    ["963005", "963011", "963012", "963013"],
+  ]);
   await more.click();
   for (const [i, t] of [8, 32, 2048].entries()) {
     await pick(type, "type:" + t);

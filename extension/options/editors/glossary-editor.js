@@ -60,7 +60,7 @@ export function unifySeries({ rows, glossary }, modal, call) {
           item,
           i,
         ) => `<label class="record"><input type="checkbox" checked value="${i}">
-      <span>${esc(item.original)} · ${item.id}<br>${esc(item.before)} → <b>${esc(item.name)}</b></span></label>`,
+      <span>${esc(item.original)}（AppID ${item.id}）<br>${esc(item.before)} → <b>${esc(item.name)}</b></span></label>`,
       )
       .join("")}</div>`,
     "应用所选译名",

@@ -6,9 +6,11 @@ import { validateGameLinks } from "./shared/game-links.js";
 import { seriesName, validateGlossary } from "./shared/glossary.js";
 import { libraryIndex } from "./shared/search.js";
 import { fillAction, progress } from "./background/fill.js";
+import { invalidateSharedPrompt } from "./background/sources.js";
 import { availableNames, previewNames, applyNames } from "./background/translation.js";
 import {
   validatePref,
+  maxAiBatchSize,
   organizationData,
   providerPermission,
   check,
@@ -42,6 +44,8 @@ import {
   deleteGames,
   selectSource,
   saveLibrary,
+  libraryCache,
+  manageLibrary,
   importFile,
   importLibrary,
   snapshot,
@@ -93,6 +97,7 @@ async function query({ items, page }) {
       label: row.choice?.label,
       mode: row.mode,
       manualName: row.manualName,
+      hasSmart: row.candidates.some((c) => c.library === "smart"),
     };
     if (needsLookup(row, libs))
       lookup(id).then(
@@ -108,7 +113,11 @@ async function query({ items, page }) {
 
 async function configure(key, value) {
   value = validatePref(key, value);
-  await write((s) => ({ settings: { default: { ...s.prefs, [key]: value } } }), { action: "修改偏好设置" });
+  await write((s) => {
+    const patch = { settings: { default: { ...s.prefs, [key]: value } } };
+    if (key === "aiPrompt") invalidateSharedPrompt(s, patch);
+    return patch;
+  }, { action: "修改偏好设置" });
   if (key === "offline") cancel(true);
   const names = ["display", "nameTemplate", "replacements", "skip"].includes(
     key,
@@ -125,10 +134,12 @@ async function configure(key, value) {
 async function handle(m, sender) {
   await read();
   switch (m.type) {
-    case "prefs":
-      return state.prefs;
+    case "prefs": {
+      const { aiPrompt, aiBatchSize, aiConcurrency, ...displayPrefs } = state.prefs;
+      return displayPrefs;
+    }
     case "catalog":
-    case "libraryIndex":
+    case "libraryIndex": {
       check(
         sender.url?.startsWith("https://steamloopback.host/"),
         "仅游戏库可用",
@@ -144,6 +155,8 @@ async function handle(m, sender) {
       }
       if (!state.prefs.library) return;
       check(Array.isArray(m.items), "无效的游戏列表");
+      const renamed = [];
+      const patch = {};
       await write((s) => {
         if (!s.prefs.library) return {};
         const games = {};
@@ -154,6 +167,7 @@ async function handle(m, sender) {
           ownedAppIds.push(id);
           const name = title(original);
           const previous = s.games[id];
+          if (previous?.original !== name) renamed.push(id);
           let memberships = previous?.groups;
           if (groups !== undefined) {
             check(Array.isArray(groups), "无效的分组列表");
@@ -178,14 +192,21 @@ async function handle(m, sender) {
         }
         if (!ownedAppIds.length) return {};
         // Steam's allApps covers all local libraries, including shared games.
-        const patch = { settings: { ownedAppIds } };
+        const owned = s.settings.ownedAppIds;
+        if (
+          owned?.length !== ownedAppIds.length ||
+          ownedAppIds.some((id, i) => id !== owned[i])
+        )
+          patch.settings = { ownedAppIds };
         if (Object.keys(games).length) patch.games = games;
         return patch;
       }, { action: "更新 Steam 游戏库", automatic: true });
-      chrome.runtime
-        .sendMessage({ type: "changed", catalog: true })
-        .catch(() => {});
-      return;
+      if (patch.settings || patch.games)
+        chrome.runtime
+          .sendMessage({ type: "changed", catalog: true })
+          .catch(() => {});
+      return renamed;
+    }
     case "query":
       return query(m);
     case "edit":
@@ -264,11 +285,20 @@ async function handle(m, sender) {
     case "deleteGames":
       return deleteGames(m.ids);
     case "selectSource":
-      return selectSource(m.id, m.library);
+      return selectSource(m.id, m.library, m.smartKey);
     case "reorder":
       return reorderLibraries(m.ids);
     case "fillAll":
       return fillAction(m.action, m.ids);
+    case "previewNameBatch":
+      check(Array.isArray(m.ids) && m.ids.length <= maxAiBatchSize && m.ids.every(validId), "无效的预览批次");
+      return Promise.all(m.ids.map(async (id) => {
+        try {
+          return await previewNames(id);
+        } catch (error) {
+          return { id, candidates: [], entries: [], error: error.message };
+        }
+      }));
     case "previewNames":
       return previewNames(m.id, undefined, steamTranslation);
     case "availableNames":
@@ -282,7 +312,7 @@ async function handle(m, sender) {
     case "organize":
       await write(() => ({
         organization: { [m.id]: organizationData(m.id, m.value) },
-      }), { action: "修改别名与排序" });
+      }), { action: "修改别名和排序名" });
       notify([m.id]);
       return;
     case "set":
@@ -316,6 +346,13 @@ async function handle(m, sender) {
       return importLibrary(m.file, m.name, m.id);
     case "exportLibrary":
       return exportLibrary(state, m.id);
+    case "libraryCache":
+      return libraryCache(m.id);
+    case "copyLibrary":
+    case "clearCache":
+    case "generateLocal":
+    case "convertLocal":
+      return manageLibrary(m.type, m.id, m.revision);
     case "export":
       return exportFile(state, m.ids, m.delta);
     case "save": {

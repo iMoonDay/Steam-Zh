@@ -18,6 +18,7 @@ import {
   libraryEntries,
 } from "../../shared/model.js";
 import { state, write, record } from "../db.js";
+import { validSmartKey } from "../../shared/recommendations.js";
 import { transferFile } from "../../shared/transfer.js";
 import { validateGlossary } from "../../shared/glossary.js";
 import { configuredGameLinks, validateGameLinks } from "../../shared/game-links.js";
@@ -29,7 +30,7 @@ import {
   publishNameSettings,
 } from "../network.js";
 import { mirrorConfigs } from "../mirrors.js";
-import { sourceOptions, clearSource, manualPatch } from "../sources.js";
+import { sourceOptions, manualPatch, invalidateSharedPrompt } from "../sources.js";
 
 function subscription(l) {
   const {
@@ -76,16 +77,22 @@ function restoredSubscription(l, id, order) {
   };
 }
 function ruleData(v) {
+  if (v?.library === "smart") check(validSmartKey(v.smartKey), "智能推荐无效");
   if (v?.mode === "source") {
     check(
       typeof v.library === "string" && v.library.length > 0,
       "译名来源无效",
     );
-    return { mode: "source", library: v.library };
+    return {
+      mode: "source",
+      library: v.library,
+      ...(v.library === "smart" && { smartKey: v.smartKey }),
+    };
   }
   if (v?.mode === "original") return { mode: "original" };
   check(v && ["manual", "locked"].includes(v.mode), "个人规则无效");
   const rule = { mode: "locked", name: title(v.name) };
+  if (v.library === "smart") rule.smartKey = v.smartKey;
   for (const key of ["library", "origin", "label"])
     if (v[key] != null) rule[key] = title(v[key]);
   return rule;
@@ -187,12 +194,12 @@ function importOnline(s, patch, item, order) {
     !item.requiresKey &&
     (platform === "heybox" || (!changed && old.enabled));
   if (!changed && old.name === name && old.enabled === active) return old;
-  if (old && changed) clearSource(s, patch, old);
   const lib = {
     id,
     platform,
     name,
     enabled: active,
+    revision: crypto.randomUUID(),
     priority: old?.priority ?? 100,
     order: old?.order ?? order,
     entries: {},
@@ -222,7 +229,7 @@ export async function importLibraries(file) {
           !ids.has(id) &&
           (uuid.test(id) ||
             (online(item) && id === platform) ||
-            (local && (id === "manual" || id === "starter"))) &&
+            (local && (id === "manual" || id === "starter" || Object.hasOwn(providers, id)))) &&
           typeof enabled === "boolean" &&
           (local || online(item) || remoteLibrary(item)),
         "译名库标识重复或配置无效",
@@ -244,12 +251,12 @@ export async function importLibraries(file) {
           : item.entries;
       const entries = parseFile({ ...file, entries: values });
       const old = s.libs[id];
-      check(!old || old.platform === platform, "译名库类型冲突 · " + name);
+      check(!old || old.platform === platform, `译名库「${name}」与现有译名库的类型冲突`);
       const order = old?.order ?? Date.now() + ids.size;
       if (local) {
         for (const entry of Object.values(entries)) entry.locked = false;
         if (id === "manual") {
-          check(enabled && name === old.name, "手动指定词库配置无效");
+          check(enabled && name === old.name, "手动指定词典配置无效");
           Object.assign(patch, manualPatch(s, entries, false));
         } else {
           patch.libs[id] = {
@@ -394,6 +401,7 @@ export async function importSettings(file) {
         importOnline(s, patch, item, Date.now() + added);
       }
     }
+    invalidateSharedPrompt(s, patch);
     if (file.organization !== undefined) {
       check(
         file.organization &&
@@ -421,6 +429,7 @@ export async function importSettings(file) {
         l.id,
       ]),
     );
+    sources.set("smart", "smart");
     for (const [id, value] of Object.entries(file.rules)) {
       const rule = ruleData(value);
       if (rule.mode === "source" && !sources.has(rule.library)) continue;

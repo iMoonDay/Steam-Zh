@@ -12,6 +12,7 @@ import {
 } from "../shared/model.js";
 
 import { operationLogs } from "./operation-log.js";
+import { commitTitles } from "../shared/recommendations.js";
 import { createLogStore, findLogs, readLogTimes } from "./log-store.js";
 
 export const databaseVersion = 17;
@@ -307,6 +308,16 @@ function notifyLogs(logs) {
     .catch(() => {});
 }
 
+export function broadcastChanges(ids, removed = false) {
+  const message = { type: "changed", ids, removed };
+  chrome.tabs.query({}).then((tabs) => {
+    for (const tab of tabs)
+      if (tab.id != null)
+        chrome.tabs.sendMessage(tab.id, message).catch(() => {});
+  });
+  chrome.runtime.sendMessage(message).catch(() => {});
+}
+
 // Keep large caches shared. The resolver only reads them by key.
 function pendingState(patch) {
   const data = { ...state };
@@ -415,6 +426,7 @@ export function write(
       const ruleChanged = !(
         previous?.mode === rule?.mode &&
         previous?.name === rule?.name &&
+        previous?.smartKey === rule?.smartKey &&
         previous?.library === rule?.library
       );
       if (!manualChanged && !ruleChanged) continue;
@@ -438,9 +450,11 @@ export function write(
     }
     const keys = Object.keys(patch);
     if (!keys.length) return;
+    const related = new Set();
     const logs = operationLogs({ ...state, history }, next, patch, {
       action,
       automatic,
+      related,
     });
     await new Promise((resolve, reject) => {
       const tx = db.transaction([...keys, "operationLogs"], "readwrite");
@@ -460,6 +474,7 @@ export function write(
         reject(e);
       }
     });
+    commitTitles(state.games, next.games);
     for (const key of keys) {
       if (!hotStores.includes(key)) continue;
       for (const [id, value] of Object.entries(patch[key])) {
@@ -469,6 +484,10 @@ export function write(
     }
     state.prefs = { ...defaults, ...upgradePrefs(state.settings.default) };
     notifyLogs(logs);
+    for (const id of Object.keys(patch.games ?? {}))
+      if (state.rules[id]?.library === "smart") related.add(id);
+    const refresh = [...related].filter((id) => state.games[id]);
+    if (refresh.length) broadcastChanges(refresh);
   });
   tail = task.catch(() => {});
   return task;

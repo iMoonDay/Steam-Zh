@@ -16,12 +16,13 @@ export function gameWindow(body, selected) {
   let rows = [],
     positions = [0],
     heights = new WeakMap(),
-    width;
+    width, sortKey;
   let first = 0,
     last = 0;
   const buffer = 24;
   function offsets() {
-    const estimate = matchMedia("(max-width:910px)").matches ? 136 : 103;
+    const estimate = (matchMedia("(max-width:910px)").matches ? 100 : 66) +
+      (sortKey === "addedAt" || sortKey === "modifiedAt" ? 18 : 0);
     positions = [0];
     for (const row of rows)
       positions.push(positions.at(-1) + (heights.get(row) ?? estimate));
@@ -55,7 +56,7 @@ export function gameWindow(body, selected) {
     let next = body.firstElementChild;
     for (let i = first; i < last; i++) {
       const row = rows[i];
-      const html = rowHTML(row, selected.has(row.id));
+      const html = rowHTML(row, selected.has(row.id), sortKey);
       let tr = old.get(row.id);
       if (!tr || tr.sourceHTML !== html) {
         const temp = document.createElement("tbody");
@@ -110,7 +111,9 @@ export function gameWindow(body, selected) {
     get rows() {
       return rows;
     },
-    reset(next) {
+    reset(next, key) {
+      if (key !== sortKey) heights = new WeakMap();
+      sortKey = key;
       rows = next;
       table.setAttribute("aria-rowcount", rows.length + 1);
       offsets();
