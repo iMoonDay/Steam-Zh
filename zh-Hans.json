@@ -1,11 +1,11 @@
 {
   "概览": {
-    "译名": 1059,
+    "译名": 1710,
     "已锁定": 0
   },
   "version": 1,
   "locale": "zh-Hans",
-  "updated_at": "2026-12-17T18:18:23.591Z",
+  "updated_at": "2026-12-21T17:04:38.086Z",
   "entries": {
     "10": {
       "name": "反恐精英",
@@ -313,6 +313,24 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2620": {
+      "name": "使命召唤",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:32:26.076Z",
+      "locked": false
+    },
+    "2630": {
+      "name": "使命召唤2",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:32:26.150Z",
+      "locked": false
+    },
+    "2640": {
+      "name": "使命召唤：联合进攻",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:32:26.136Z",
+      "locked": false
+    },
     "3590": {
       "name": "植物大战僵尸：年度版",
       "source": "steam-buff",
@@ -329,6 +347,12 @@
       "name": "疯狂世界",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4000": {
+      "name": "盖瑞模组",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.090Z",
       "locked": false
     },
     "4270": {
@@ -367,6 +391,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "7940": {
+      "name": "使命召唤4：现代战争",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:32:31.511Z",
+      "locked": false
+    },
+    "8400": {
+      "name": "几何战争",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:32:26.155Z",
+      "locked": false
+    },
     "8680": {
       "name": "赛车07：皇冠假日版 试玩版专用服务器",
       "source": "steam-buff",
@@ -401,6 +437,12 @@
       "name": "生化奇兵：无限 传承版",
       "source": "heybox",
       "updated_at": "2026-12-14T01:47:03.345Z",
+      "locked": false
+    },
+    "10090": {
+      "name": "使命召唤：战争世界",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:32:26.268Z",
       "locked": false
     },
     "11200": {
@@ -511,6 +553,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "21000": {
+      "name": "乐高：蝙蝠侠",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.554Z",
+      "locked": false
+    },
+    "21130": {
+      "name": "乐高哈利波特：第1-4年",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.961Z",
+      "locked": false
+    },
     "21690": {
       "name": "生化危机5",
       "source": "steam-buff",
@@ -523,10 +577,52 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "24010": {
+      "name": "经典模拟列车2024",
+      "source": "heybox",
+      "updated_at": "2026-12-18T09:35:19.354Z",
+      "locked": false
+    },
     "26800": {
       "name": "时空幻境",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "32330": {
+      "name": "乐高印第安纳琼斯：最初冒险",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:57.089Z",
+      "locked": false
+    },
+    "32440": {
+      "name": "乐高星球大战：完整的传奇",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.585Z",
+      "locked": false
+    },
+    "32450": {
+      "name": "乐高印地安纳琼斯2：大冒险",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:57.142Z",
+      "locked": false
+    },
+    "32510": {
+      "name": "乐高星球大战3：克隆战争",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.961Z",
+      "locked": false
+    },
+    "33230": {
+      "name": "刺客信条2",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.306Z",
+      "locked": false
+    },
+    "33660": {
+      "name": "骰子对对碰",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:31.971Z",
       "locked": false
     },
     "34120": {
@@ -595,6 +691,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "42700": {
+      "name": "使命召唤：黑色行动",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:32:26.287Z",
+      "locked": false
+    },
     "42750": {
       "name": "使命召唤：现代战争3（2011） 专用服务器",
       "source": "steam-buff",
@@ -641,6 +743,12 @@
       "name": "地狱边境",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "48190": {
+      "name": "刺客信条：兄弟会",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.310Z",
       "locked": false
     },
     "49520": {
@@ -739,6 +847,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "108726": {
+      "name": "心灵杀手 收藏版 附加内容",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
     "108800": {
       "name": "孤岛危机2 加强版",
       "source": "steam-buff",
@@ -763,6 +877,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "202750": {
+      "name": "心灵杀手：美国噩梦",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:16:13.219Z",
+      "locked": false
+    },
     "203160": {
       "name": "古墓丽影 年度版",
       "source": "steam-buff",
@@ -779,6 +899,18 @@
       "name": "十字军之王2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "204120": {
+      "name": "乐高哈利波特：第5-7年",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:57.159Z",
+      "locked": false
+    },
+    "204360": {
+      "name": "城堡破坏者",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.861Z",
       "locked": false
     },
     "204450": {
@@ -805,6 +937,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "209160": {
+      "name": "使命召唤：幽灵",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:32:17.704Z",
+      "locked": false
+    },
     "210970": {
       "name": "见证者",
       "source": "steam-buff",
@@ -817,10 +955,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "213330": {
+      "name": "乐高蝙蝠侠2",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.697Z",
+      "locked": false
+    },
     "214340": {
       "name": "德波尼亚",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "214510": {
+      "name": "乐高：指环王",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.569Z",
       "locked": false
     },
     "215350": {
@@ -851,6 +1001,12 @@
       "name": "收获日2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "219990": {
+      "name": "恐怖黎明",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.701Z",
       "locked": false
     },
     "220070": {
@@ -1129,6 +1285,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "244210": {
+      "name": "神力科莎",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.554Z",
+      "locked": false
+    },
     "244310": {
       "name": "起源引擎 SDK 2013 基础版 专用服务器",
       "source": "steam-buff",
@@ -1159,6 +1321,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "249130": {
+      "name": "乐高漫威超级英雄",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:13.629Z",
+      "locked": false
+    },
     "250900": {
       "name": "以撒的结合：重生",
       "source": "steam-buff",
@@ -1175,6 +1343,12 @@
       "name": "七日杀",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "252490": {
+      "name": "腐蚀",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.336Z",
       "locked": false
     },
     "254430": {
@@ -1201,10 +1375,40 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "256320": {
+      "name": "乐高：漫威超级英雄DLC：超级包",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:31.132Z",
+      "locked": false
+    },
+    "256321": {
+      "name": "乐高：漫威超级英雄：阿斯加德包",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:31.139Z",
+      "locked": false
+    },
     "258680": {
       "name": "骑士精神：无敌勇士 专用服务器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "259251": {
+      "name": "使命召唤：幽灵 毁灭",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:32:25.237Z",
+      "locked": false
+    },
+    "259252": {
+      "name": "使命召唤：幽灵 入侵",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:32:25.237Z",
+      "locked": false
+    },
+    "259253": {
+      "name": "使命召唤：幽灵 复仇女神",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:32:25.237Z",
       "locked": false
     },
     "260230": {
@@ -1279,16 +1483,46 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "267530": {
+      "name": "乐高大电影",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:57.070Z",
+      "locked": false
+    },
     "268050": {
       "name": "恶灵附身",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "268560": {
+      "name": "心灵杀手 额外资料",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
     "268910": {
       "name": "茶杯头",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "270880": {
+      "name": "美洲卡车模拟",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:33.927Z",
+      "locked": false
+    },
+    "272710": {
+      "name": "乐高大电影：游戏版 狂野西部 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "273300": {
+      "name": "逃生：告密者 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:29:28.998Z",
       "locked": false
     },
     "274190": {
@@ -1301,6 +1535,12 @@
       "name": "无人深空",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "281340": {
+      "name": "使命召唤：幽灵 马卡洛夫传奇包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:32:25.237Z",
       "locked": false
     },
     "281990": {
@@ -1319,6 +1559,18 @@
       "name": "100%鲜橙汁",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "284160": {
+      "name": "车祸模拟器",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:44.449Z",
+      "locked": false
+    },
+    "285160": {
+      "name": "乐高：霍比特人",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.832Z",
       "locked": false
     },
     "285710": {
@@ -1375,6 +1627,24 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "292710": {
+      "name": "乐高霍比特人 大块头与小不点角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "292711": {
+      "name": "乐高霍比特人 支线任务角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "292712": {
+      "name": "乐高霍比特人 战斗包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
     "294100": {
       "name": "边缘世界",
       "source": "steam-buff",
@@ -1385,6 +1655,12 @@
       "name": "七日杀 专用服务器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "295437": {
+      "name": "使命召唤：幽灵 宇航员特殊角色",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:32:25.237Z",
       "locked": false
     },
     "297130": {
@@ -1435,10 +1711,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "306130": {
+      "name": "上古卷轴 Online",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.416Z",
+      "locked": false
+    },
     "307400": {
       "name": "神界：原罪 编辑器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "307590": {
+      "name": "马戏竞技场",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:51:41.449Z",
+      "locked": false
+    },
+    "308420": {
+      "name": "通灵塔",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:30.191Z",
       "locked": false
     },
     "308600": {
@@ -1459,6 +1753,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "311770": {
+      "name": "乐高加勒比海盗：亡灵宝藏",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:57.007Z",
+      "locked": false
+    },
     "312070": {
       "name": "黑暗地平线：机械军团 专用服务器",
       "source": "steam-buff",
@@ -1475,6 +1775,12 @@
       "name": "英雄连2 工具",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "313690": {
+      "name": "乐高蝙蝠侠3：哥谭之上",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.894Z",
       "locked": false
     },
     "316480": {
@@ -1525,6 +1831,54 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "327170": {
+      "name": "乐高蝙蝠侠3：飞跃哥谭市 钢铁之躯扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "327171": {
+      "name": "乐高蝙蝠侠3：飞跃哥谭市 蝙蝠侠75周年纪念扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "327172": {
+      "name": "乐高蝙蝠侠3：飞跃哥谭市 黑暗骑士扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "327173": {
+      "name": "乐高蝙蝠侠3：飞跃哥谭市 未来蝙蝠侠 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "327174": {
+      "name": "乐高蝙蝠侠3：飞跃哥谭市 彩虹角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "327175": {
+      "name": "乐高蝙蝠侠3：飞跃哥谭市 绿箭侠 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "327176": {
+      "name": "乐高蝙蝠侠3：飞跃哥谭市 自杀小队 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "327177": {
+      "name": "乐高蝙蝠侠3：飞跃哥谭市 比扎罗 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
     "329050": {
       "name": "鬼泣4 特别版",
       "source": "steam-buff",
@@ -1537,6 +1891,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "330860": {
+      "name": "乐高蝙蝠侠3：飞跃哥谭市 季票",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
     "332850": {
       "name": "火焰冲击 专用服务器",
       "source": "steam-buff",
@@ -1547,6 +1907,12 @@
       "name": "黑暗欺骗",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "334940": {
+      "name": "Yoku的小岛之旅",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:51:41.451Z",
       "locked": false
     },
     "335300": {
@@ -1583,6 +1949,12 @@
       "name": "福尔摩斯：恶魔之女",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "352400": {
+      "name": "乐高侏罗纪世界",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.699Z",
       "locked": false
     },
     "356190": {
@@ -1657,6 +2029,24 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "367870": {
+      "name": "乐高侏罗纪世界：侏罗纪世界 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "367871": {
+      "name": "乐高侏罗纪世界：侏罗纪公园三部曲 扩展包1",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "367872": {
+      "name": "乐高侏罗纪世界：侏罗纪公园三部曲 扩展包2",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
     "368000": {
       "name": "100英尺机器人高尔夫",
       "source": "heybox",
@@ -1673,6 +2063,12 @@
       "name": "王国",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "368260": {
+      "name": "漫威暗夜之子",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:29.422Z",
       "locked": false
     },
     "368360": {
@@ -1733,6 +2129,12 @@
       "name": "侠客风云传",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "379430": {
+      "name": "天国：拯救",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.209Z",
       "locked": false
     },
     "379720": {
@@ -1831,6 +2233,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "392160": {
+      "name": "X4：基石",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.494Z",
+      "locked": false
+    },
     "393420": {
       "name": "伤害世界",
       "source": "steam-buff",
@@ -1877,6 +2285,12 @@
       "name": "伤害世界 专用服务器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "405310": {
+      "name": "乐高复仇者联盟",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:31.170Z",
       "locked": false
     },
     "405640": {
@@ -1939,6 +2353,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "418220": {
+      "name": "乐高漫威复仇者联盟：探险家 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:39.579Z",
+      "locked": false
+    },
+    "418221": {
+      "name": "乐高漫威复仇者联盟：复仇者探险家 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
     "418240": {
       "name": "影子战术：将军之刃",
       "source": "steam-buff",
@@ -1951,10 +2377,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "420530": {
+      "name": "一次机会",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.278Z",
+      "locked": false
+    },
     "421800": {
       "name": "SCS 创意工坊上传工具",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "422480": {
+      "name": "乐高漫威复仇者联盟：雷霆特工队 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
       "locked": false
     },
     "423580": {
@@ -1975,6 +2413,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "426860": {
+      "name": "乐高漫威复仇者联盟 季票",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
     "428790": {
       "name": "神界：原罪 加强版编辑器",
       "source": "steam-buff",
@@ -1985,6 +2429,12 @@
       "name": "太空旅人：第一章",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "431240": {
+      "name": "友尽高尔夫",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:51:09.317Z",
       "locked": false
     },
     "431960": {
@@ -2011,10 +2461,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "438640": {
+      "name": "乐高星球大战：原力觉醒",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:57.021Z",
+      "locked": false
+    },
     "439250": {
       "name": "太空旅人：第三章",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "439500": {
+      "name": "乐高漫威复仇者联盟：邪恶主宰 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
+    "439501": {
+      "name": "乐高漫威复仇者联盟：经典惊奇队长 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
       "locked": false
     },
     "439700": {
@@ -2053,6 +2521,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "446520": {
+      "name": "乐高漫威复仇者联盟：美国队长3 内战 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
     "447040": {
       "name": "看门狗2",
       "source": "steam-buff",
@@ -2063,6 +2537,42 @@
       "name": "水晶危机",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "448510": {
+      "name": "胡闹厨房",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:15:24.443Z",
+      "locked": false
+    },
+    "449390": {
+      "name": "乐高漫威复仇者联盟：经典黑豹 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "449391": {
+      "name": "乐高漫威复仇者联盟：全新全异奇异博士 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
+    "449392": {
+      "name": "乐高漫威复仇者联盟：神盾局特工 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
+    "449393": {
+      "name": "乐高漫威复仇者联盟：蚁人 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
+    "449394": {
+      "name": "乐高漫威复仇者联盟：蜘蛛侠 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
       "locked": false
     },
     "451340": {
@@ -2081,6 +2591,12 @@
       "name": "蘑菇大战2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "459820": {
+      "name": "怦怦心动",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:52:31.763Z",
       "locked": false
     },
     "460790": {
@@ -2141,6 +2657,12 @@
       "name": "九张羊皮纸",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "473460": {
+      "name": "回忆忘却之匣",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.124Z",
       "locked": false
     },
     "474960": {
@@ -2245,6 +2767,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "518790": {
+      "name": "猎人：荒野的召唤",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.437Z",
+      "locked": false
+    },
+    "522470": {
+      "name": "达芬奇密室",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:07:46.844Z",
+      "locked": false
+    },
     "524220": {
       "name": "尼尔：机械纪元",
       "source": "steam-buff",
@@ -2275,6 +2809,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "530060": {
+      "name": "胡闹厨房：失落的美食",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
     "533540": {
       "name": "魔物少女",
       "source": "steam-buff",
@@ -2297,6 +2837,12 @@
       "name": "劳拉GO",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "541570": {
+      "name": "俏皮脸",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:38.658Z",
       "locked": false
     },
     "543870": {
@@ -2323,6 +2869,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "553640": {
+      "name": "艾希",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:55.089Z",
+      "locked": false
+    },
     "553850": {
       "name": "绝地潜兵2",
       "source": "steam-buff",
@@ -2341,6 +2893,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "556830": {
+      "name": "宝石战纪",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
+    "557600": {
+      "name": "画中世界",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:55.248Z",
+      "locked": false
+    },
     "558870": {
       "name": "顽皮俱乐部",
       "source": "steam-buff",
@@ -2351,6 +2915,12 @@
       "name": "异形丛生：虫启天降",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "567990": {
+      "name": "怪脸萨利 季票",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
       "locked": false
     },
     "568880": {
@@ -2387,6 +2957,18 @@
       "name": "绝地求生",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "578330": {
+      "name": "乐高都市：卧底风云",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:13:27.105Z",
+      "locked": false
+    },
+    "579110": {
+      "name": "国际宇宙计划",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:51:51.962Z",
       "locked": false
     },
     "582010": {
@@ -2429,6 +3011,12 @@
       "name": "陷阵之志",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "592780": {
+      "name": "砰砰战车",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
       "locked": false
     },
     "593000": {
@@ -2503,6 +3091,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "608370": {
+      "name": "鼓动人生",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
+    "612880": {
+      "name": "德军总部2：新巨像",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:16:47.744Z",
+      "locked": false
+    },
     "613220": {
       "name": "Steam 360 全景影片播放器",
       "source": "steam-buff",
@@ -2543,6 +3143,12 @@
       "name": "节奏光剑VR",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "621830": {
+      "name": "WRC 7 FIA世界拉力锦标赛",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.132Z",
       "locked": false
     },
     "622590": {
@@ -2623,6 +3229,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "641000": {
+      "name": "乐高世界：经典太空 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
     "641990": {
       "name": "脱逃者2",
       "source": "steam-buff",
@@ -2653,6 +3265,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "645470": {
+      "name": "圆木游戏！",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:51:27.774Z",
+      "locked": false
+    },
     "645630": {
       "name": "汽车修理工模拟2018",
       "source": "steam-buff",
@@ -2671,6 +3289,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "647830": {
+      "name": "乐高漫威超级英雄2",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.566Z",
+      "locked": false
+    },
     "648390": {
       "name": "玛丽的房间",
       "source": "steam-buff",
@@ -2687,6 +3311,12 @@
       "name": "斩它 终极",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "657090": {
+      "name": "机甲核心",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:47.178Z",
       "locked": false
     },
     "663670": {
@@ -2725,6 +3355,12 @@
       "updated_at": "2026-12-17T17:56:50.996Z",
       "locked": false
     },
+    "669480": {
+      "name": "梦陨新章 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
     "671800": {
       "name": "尸海逃生",
       "source": "steam-buff",
@@ -2747,6 +3383,12 @@
       "name": "我们也在这里",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "678720": {
+      "name": "喵咪斗恶龙：试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
       "locked": false
     },
     "680360": {
@@ -2773,6 +3415,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "686060": {
+      "name": "喵喵的结合",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:36:33.225Z",
+      "locked": false
+    },
+    "686810": {
+      "name": "人间地狱",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:16.741Z",
+      "locked": false
+    },
     "687490": {
       "name": "问答金库：超级英雄",
       "source": "steam-buff",
@@ -2783,6 +3437,12 @@
       "name": "三位一体4：梦魇王子",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "698670": {
+      "name": "蔑视",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:55.101Z",
       "locked": false
     },
     "698780": {
@@ -2851,6 +3511,78 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "718670": {
+      "name": "密教模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.973Z",
+      "locked": false
+    },
+    "720680": {
+      "name": "乐高漫威超级英雄2 季票",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "720690": {
+      "name": "乐高漫威超级英雄2：经典银河护卫队",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
+    "720700": {
+      "name": "乐高漫威超级英雄2：阿特拉斯特工队",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
+    "720710": {
+      "name": "乐高漫威超级英雄2：穿越时空 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
+    "720740": {
+      "name": "乐高漫威超级英雄2：冠军小队 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:09.023Z",
+      "locked": false
+    },
+    "720750": {
+      "name": "乐高漫威超级英雄2：黑豹 电影角色与关卡包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "720760": {
+      "name": "乐高漫威超级英雄2：斗篷与匕首",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "720770": {
+      "name": "乐高漫威超级英雄2：离家童盟",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "720780": {
+      "name": "乐高漫威超级英雄2：复仇者联盟3 无限战争 电影关卡包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "720790": {
+      "name": "乐高漫威超级英雄2：蚁人2 黄蜂女现身 角色与关卡包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "720800": {
+      "name": "乐高漫威超级英雄2：银河护卫队2",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
     "727850": {
       "name": "上古重生",
       "source": "steam-buff",
@@ -2881,6 +3613,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "736190": {
+      "name": "中国式家长",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.294Z",
+      "locked": false
+    },
     "739630": {
       "name": "恐鬼症",
       "source": "steam-buff",
@@ -2893,10 +3631,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "741670": {
+      "name": "易红",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
     "744900": {
       "name": "死亡边境2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "746560": {
+      "name": "机关大师",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
       "locked": false
     },
     "748430": {
@@ -2977,6 +3727,12 @@
       "updated_at": "2026-12-17T14:41:41.568Z",
       "locked": false
     },
+    "772470": {
+      "name": "智商测试量表 8合1套装",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
     "774171": {
       "name": "喵斯快跑",
       "source": "steam-buff",
@@ -3037,6 +3793,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "794540": {
+      "name": "霓虹下的出租车",
+      "source": "heybox",
+      "updated_at": "2026-12-20T03:11:02.018Z",
+      "locked": false
+    },
     "805360": {
       "name": "问答金库：棒球",
       "source": "steam-buff",
@@ -3059,6 +3821,12 @@
       "name": "问答金库：篮球",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "809230": {
+      "name": "统一指挥2",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:16.332Z",
       "locked": false
     },
     "809880": {
@@ -3091,6 +3859,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "818320": {
+      "name": "乐高：超人",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.821Z",
+      "locked": false
+    },
+    "818330": {
+      "name": "乐高超人总动员：帕尔一家度假 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
     "821250": {
       "name": "浮游世界",
       "source": "steam-buff",
@@ -3103,6 +3883,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "824270": {
+      "name": "FPS枪法模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:23:10.210Z",
+      "locked": false
+    },
     "824360": {
       "name": "方块方舟 专用服务器",
       "source": "steam-buff",
@@ -3113,6 +3899,12 @@
       "name": "寂静的风",
       "source": "heybox",
       "updated_at": "2026-12-14T12:04:10.193Z",
+      "locked": false
+    },
+    "829110": {
+      "name": "乐高：DC超级反派",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:56.883Z",
       "locked": false
     },
     "834740": {
@@ -3157,6 +3949,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "856990": {
+      "name": "漫漫长路",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.783Z",
+      "locked": false
+    },
     "859280": {
       "name": "拯救大魔王：重生",
       "source": "steam-buff",
@@ -3193,6 +3991,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "870270": {
+      "name": "乐高：DC超级反派DLC季票",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:34:31.378Z",
+      "locked": false
+    },
     "870780": {
       "name": "控制：终极合辑",
       "source": "steam-buff",
@@ -3215,6 +4019,12 @@
       "name": "碧蓝幻想：Relink",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "881320": {
+      "name": "乐高大电影2",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:57.200Z",
       "locked": false
     },
     "883680": {
@@ -3265,6 +4075,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "920210": {
+      "name": "乐高星球大战：天行者传奇",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:13.657Z",
+      "locked": false
+    },
+    "924970": {
+      "name": "喋血复仇",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:35:28.114Z",
+      "locked": false
+    },
     "926390": {
       "name": "感染避难所",
       "source": "steam-buff",
@@ -3275,6 +4097,12 @@
       "name": "沉默的旋律",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "934700": {
+      "name": "死亡岛2",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.240Z",
       "locked": false
     },
     "935270": {
@@ -3295,6 +4123,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "939400": {
+      "name": "拣爱",
+      "source": "manual",
+      "updated_at": "2026-12-18T18:38:27.856Z",
+      "locked": false
+    },
     "944490": {
       "name": "咆哮机甲 专用服务器",
       "source": "steam-buff",
@@ -3305,6 +4139,12 @@
       "name": "我们之间",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "949230": {
+      "name": "都市：天际线2",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.221Z",
       "locked": false
     },
     "952060": {
@@ -3325,10 +4165,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "958320": {
+      "name": "遥远的前线：诺曼底",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
     "959080": {
       "name": "未成战士：序幕",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "960090": {
+      "name": "气球塔防6",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.424Z",
+      "locked": false
+    },
+    "960170": {
+      "name": "DJMAX：致敬V",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:03:54.905Z",
       "locked": false
     },
     "962130": {
@@ -3355,10 +4213,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "970830": {
+      "name": "纳赫鲁博王国地下城：混沌护符",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:59:20.671Z",
+      "locked": false
+    },
     "970960": {
       "name": "义军",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "971690": {
+      "name": "蛋糕狂欢",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.830Z",
+      "locked": false
+    },
+    "972660": {
+      "name": "灵魂摆渡人",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.685Z",
       "locked": false
     },
     "973760": {
@@ -3373,10 +4249,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "976310": {
+      "name": "真人快打11",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.698Z",
+      "locked": false
+    },
     "977400": {
       "name": "细胞奇点：进化永无止境",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "977950": {
+      "name": "冰与火之舞",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.869Z",
       "locked": false
     },
     "979690": {
@@ -3439,16 +4327,34 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "997010": {
+      "name": "警察模拟器：巡警",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.442Z",
+      "locked": false
+    },
     "997070": {
       "name": "漫威复仇者 终极版",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "997950": {
+      "name": "折叠边缘",
+      "source": "manual",
+      "updated_at": "2026-12-18T20:35:05.452Z",
+      "locked": false
+    },
     "1003480": {
       "name": "森林冰火人：元素",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1006210": {
+      "name": "遥远的前线：诺曼底 豪华通行证",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
       "locked": false
     },
     "1008710": {
@@ -3505,6 +4411,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1029690": {
+      "name": "狙击精英5",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.174Z",
+      "locked": false
+    },
     "1030300": {
       "name": "空洞骑士：丝之歌",
       "source": "steam-buff",
@@ -3529,6 +4441,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1049590": {
+      "name": "永恒轮回",
+      "source": "heybox",
+      "updated_at": "2026-12-21T17:00:32.630Z",
+      "locked": false
+    },
+    "1051310": {
+      "name": "纸人：第一章",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:33.777Z",
+      "locked": false
+    },
     "1052070": {
       "name": "燃烧的日光",
       "source": "steam-buff",
@@ -3545,6 +4469,12 @@
       "name": "终极拉扯",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1054490": {
+      "name": "展翅翱翔",
+      "source": "heybox",
+      "updated_at": "2026-12-18T05:33:26.522Z",
       "locked": false
     },
     "1057090": {
@@ -3583,6 +4513,24 @@
       "updated_at": "2026-12-15T16:56:28.923Z",
       "locked": false
     },
+    "1065030": {
+      "name": "模拟家装修",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.559Z",
+      "locked": false
+    },
+    "1065740": {
+      "name": "收债人",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.335Z",
+      "locked": false
+    },
+    "1070020": {
+      "name": "我的纸片人女友",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:33.775Z",
+      "locked": false
+    },
     "1070580": {
       "name": "漂移86",
       "source": "steam-buff",
@@ -3595,10 +4543,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1073490": {
+      "name": "全职怪物",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:46.388Z",
+      "locked": false
+    },
     "1076280": {
       "name": "木偶对决",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1077600": {
+      "name": "音乐拳击：正合我拍！",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
+    "1078960": {
+      "name": "尼诺的异世界物语：光与影与各自的信仰",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
       "locked": false
     },
     "1089810": {
@@ -3613,10 +4579,34 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1093880": {
+      "name": "酷鱼动态壁纸",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.463Z",
+      "locked": false
+    },
     "1101450": {
       "name": "猫咪小姐",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1102130": {
+      "name": "弗洛伦丝",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
+    "1105500": {
+      "name": "人中之龙4 重制版",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:16:51.016Z",
+      "locked": false
+    },
+    "1105510": {
+      "name": "人中之龙5 重制版",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:16:51.075Z",
       "locked": false
     },
     "1109410": {
@@ -3629,6 +4619,12 @@
       "name": "未转变者 专用服务器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1122340": {
+      "name": "主厨人生:餐厅模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:55.111Z",
       "locked": false
     },
     "1126290": {
@@ -3667,6 +4663,24 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1139980": {
+      "name": "旅者之憩",
+      "source": "heybox",
+      "updated_at": "2026-12-19T15:05:38.425Z",
+      "locked": false
+    },
+    "1142710": {
+      "name": "全面战争：战锤3",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.083Z",
+      "locked": false
+    },
+    "1144200": {
+      "name": "严阵以待",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.035Z",
+      "locked": false
+    },
     "1145350": {
       "name": "哈迪斯2",
       "source": "steam-buff",
@@ -3679,10 +4693,34 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1146230": {
+      "name": "魔域地牢",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:48.057Z",
+      "locked": false
+    },
     "1147560": {
       "name": "小骨：英雄杀手",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1149460": {
+      "name": "翼星求生 ICARUS",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.277Z",
+      "locked": false
+    },
+    "1151080": {
+      "name": "守护者传奇：序章",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
+    "1151340": {
+      "name": "辐射76",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:06.041Z",
       "locked": false
     },
     "1151640": {
@@ -3691,16 +4729,46 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1154160": {
+      "name": "谜团",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
     "1154810": {
       "name": "实习生大闹公司",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1158000": {
+      "name": "我的兽耳后宫",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.775Z",
+      "locked": false
+    },
+    "1158310": {
+      "name": "十字军之王3",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.347Z",
+      "locked": false
+    },
+    "1159560": {
+      "name": "通灵塔2",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:30.124Z",
+      "locked": false
+    },
     "1159660": {
       "name": "萌时代",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1160460": {
+      "name": "驱魔师",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:07:47.699Z",
       "locked": false
     },
     "1161360": {
@@ -3763,6 +4831,30 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1172620": {
+      "name": "盗贼之海",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:33.903Z",
+      "locked": false
+    },
+    "1172710": {
+      "name": "沙丘：觉醒",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.278Z",
+      "locked": false
+    },
+    "1174180": {
+      "name": "荒野大镖客：救赎2",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:11:45.941Z",
+      "locked": false
+    },
+    "1177980": {
+      "name": "小猫咪大城市",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:51:09.311Z",
+      "locked": false
+    },
     "1178050": {
       "name": "狐之旅路",
       "source": "steam-buff",
@@ -3799,10 +4891,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1184370": {
+      "name": "开拓者：正义之怒",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.670Z",
+      "locked": false
+    },
     "1186400": {
       "name": "西部甜心",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1190000": {
+      "name": "汽车机械师模拟器2021",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.017Z",
       "locked": false
     },
     "1196590": {
@@ -3829,6 +4933,24 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1204130": {
+      "name": "死亡细胞：坏种",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:45:03.062Z",
+      "locked": false
+    },
+    "1205520": {
+      "name": "隐迹渐现",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:55.276Z",
+      "locked": false
+    },
+    "1206330": {
+      "name": "弗洛伦丝 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
     "1206610": {
       "name": "橡胶强盗",
       "source": "steam-buff",
@@ -3851,6 +4973,12 @@
       "name": "奥利与波利：户外庄园",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1219261": {
+      "name": "灵魂筹码：王权不朽",
+      "source": "manual",
+      "updated_at": "2026-12-18T18:40:05.418Z",
       "locked": false
     },
     "1222670": {
@@ -3877,10 +5005,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1233570": {
+      "name": "镜之边缘：催化剂",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:13:44.049Z",
+      "locked": false
+    },
+    "1234400": {
+      "name": "妙手搭档",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:52:18.160Z",
+      "locked": false
+    },
     "1236300": {
       "name": "生化危机：对抗",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1238810": {
+      "name": "战地风云5",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.427Z",
       "locked": false
     },
     "1239260": {
@@ -3919,6 +5065,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1253860": {
+      "name": "意识迷宫：克苏鲁卡牌",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.682Z",
+      "locked": false
+    },
     "1259980": {
       "name": "极速骑行4",
       "source": "steam-buff",
@@ -3949,6 +5101,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1267540": {
+      "name": "WRC 9 FIA世界拉力锦标赛",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.347Z",
+      "locked": false
+    },
+    "1267910": {
+      "name": "梅尔沃放置",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:55.395Z",
+      "locked": false
+    },
     "1269500": {
       "name": "克劳沃特：失落的殖民地",
       "source": "steam-buff",
@@ -3973,6 +5137,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1282540": {
+      "name": "功夫传说",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.640Z",
+      "locked": false
+    },
     "1283220": {
       "name": "Devolver 乐园展会",
       "source": "steam-buff",
@@ -3985,16 +5155,40 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1285190": {
+      "name": "无主之地4",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.483Z",
+      "locked": false
+    },
     "1289310": {
       "name": "地狱把妹王",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1293440": {
+      "name": "黑暗文艺复兴",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.335Z",
+      "locked": false
+    },
     "1293830": {
       "name": "极限竞速：地平线4",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1294060": {
+      "name": "铁道少女:梦想轨迹 2.0",
+      "source": "manual",
+      "updated_at": "2026-12-18T18:40:18.403Z",
+      "locked": false
+    },
+    "1296610": {
+      "name": "哥布林弹球",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.299Z",
       "locked": false
     },
     "1296830": {
@@ -4027,6 +5221,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1324780": {
+      "name": "易红2",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:10.253Z",
+      "locked": false
+    },
     "1325200": {
       "name": "仁王2 完全版",
       "source": "steam-buff",
@@ -4045,16 +5245,34 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1329410": {
+      "name": "雀魂麻将",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:44:48.413Z",
+      "locked": false
+    },
     "1332010": {
       "name": "迷失",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1332720": {
+      "name": "小偷模拟器2",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.508Z",
+      "locked": false
+    },
     "1333350": {
       "name": "天使军团",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1334040": {
+      "name": "纸人2",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:33.784Z",
       "locked": false
     },
     "1335200": {
@@ -4081,16 +5299,64 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1348510": {
+      "name": "问道仙途",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.613Z",
+      "locked": false
+    },
     "1350650": {
       "name": "新生也疯狂：第1季",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1353941": {
+      "name": "乐高星球大战：天行者传奇 经典角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "1353942": {
+      "name": "乐高星球大战：曼达洛人第1季 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "1353943": {
+      "name": "乐高星球大战：曼达洛人第2季 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "1353944": {
+      "name": "乐高星球大战外传：侠盗一号 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "1353945": {
+      "name": "乐高星球大战外传：游侠索罗 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "1353946": {
+      "name": "乐高星球大战：天行者传奇 士兵角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
     "1354950": {
       "name": "淘金热 创意工坊工具",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1361210": {
+      "name": "战锤40K：暗潮",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.374Z",
       "locked": false
     },
     "1364780": {
@@ -4105,10 +5371,28 @@
       "updated_at": "2026-12-14T21:10:32.102Z",
       "locked": false
     },
+    "1368740": {
+      "name": "终点咖啡馆 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
     "1369320": {
       "name": "虚拟小屋",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1372280": {
+      "name": "月姬格斗：TYPE LUMINA",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.590Z",
+      "locked": false
+    },
+    "1376680": {
+      "name": "纸人 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
       "locked": false
     },
     "1383500": {
@@ -4135,6 +5419,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1388590": {
+      "name": "人中之龙6 生命诗篇",
+      "source": "manual",
+      "updated_at": "2026-12-18T18:37:37.610Z",
+      "locked": false
+    },
     "1393600": {
       "name": "骑马与砍杀2：霸主 模组开发工具包",
       "source": "steam-buff",
@@ -4151,6 +5441,24 @@
       "name": "反物质维度",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1403620": {
+      "name": "纳赫鲁博王国地下城",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:47.835Z",
+      "locked": false
+    },
+    "1407200": {
+      "name": "坦克世界",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.548Z",
+      "locked": false
+    },
+    "1414630": {
+      "name": "乐高星球大战：残次品小队 角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
       "locked": false
     },
     "1422450": {
@@ -4201,6 +5509,30 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1449850": {
+      "name": "游戏王：大师决斗",
+      "source": "heybox",
+      "updated_at": "2026-12-18T09:35:28.487Z",
+      "locked": false
+    },
+    "1451460": {
+      "name": "死亡细胞：致命坠落",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
+    "1451940": {
+      "name": "主播女孩重度依赖",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.048Z",
+      "locked": false
+    },
+    "1453650": {
+      "name": "Paper Dolls 2 Escape 逃出生天",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.699Z",
+      "locked": false
+    },
     "1456200": {
       "name": "初始漂移：在线",
       "source": "steam-buff",
@@ -4231,6 +5563,24 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1462810": {
+      "name": "WRC 10 FIA世界拉力锦标赛",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.558Z",
+      "locked": false
+    },
+    "1465890": {
+      "name": "武林志2",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.352Z",
+      "locked": false
+    },
+    "1466860": {
+      "name": "帝国时代 4：周年纪念版",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.550Z",
+      "locked": false
+    },
     "1469250": {
       "name": "橡胶强盗：圣诞序章",
       "source": "steam-buff",
@@ -4249,10 +5599,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1477780": {
+      "name": "钢铁之师2：对决#3 里米尼战役",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.335Z",
+      "locked": false
+    },
     "1478500": {
       "name": "大步走",
       "source": "heybox",
       "updated_at": "2026-12-14T14:35:05.978Z",
+      "locked": false
+    },
+    "1478720": {
+      "name": "如龙6：生命诗篇 帮派创造者卡牌组合包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
       "locked": false
     },
     "1482840": {
@@ -4267,10 +5629,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1496120": {
+      "name": "幻想家",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
+    "1496140": {
+      "name": "幻想家 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
     "1496350": {
       "name": "仓鼠逻辑3D",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1498130": {
+      "name": "坦克小队",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:16.223Z",
       "locked": false
     },
     "1502660": {
@@ -4303,6 +5683,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1517290": {
+      "name": "战地风云2042",
+      "source": "manual",
+      "updated_at": "2026-12-18T18:40:27.318Z",
+      "locked": false
+    },
     "1526490": {
       "name": "恐惧之间",
       "source": "steam-buff",
@@ -4319,6 +5705,36 @@
       "name": "霓虹白客",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1537480": {
+      "name": "玉言·离光",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.359Z",
+      "locked": false
+    },
+    "1538550": {
+      "name": "乐高旅行者",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
+    "1544360": {
+      "name": "LEGO建造者之旅",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:20.156Z",
+      "locked": false
+    },
+    "1547000": {
+      "name": "侠盗猎车手：圣安地列斯 最终版",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.178Z",
+      "locked": false
+    },
+    "1551360": {
+      "name": "极限竞速：地平线 5",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:11:45.928Z",
       "locked": false
     },
     "1568400": {
@@ -4339,10 +5755,40 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1573550": {
+      "name": "LEGO®天际线",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:19.981Z",
+      "locked": false
+    },
+    "1578280": {
+      "name": "纸上谈兵模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.576Z",
+      "locked": false
+    },
+    "1579280": {
+      "name": "最后的工人",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
     "1579380": {
       "name": "影子战术：爱子的选择",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1580050": {
+      "name": "死亡细胞：王后与海",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:45:04.069Z",
+      "locked": false
+    },
+    "1584090": {
+      "name": "东方夜雀食堂",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.721Z",
       "locked": false
     },
     "1590840": {
@@ -4399,6 +5845,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1627570": {
+      "name": "勇敢小骑士",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:13:41.688Z",
+      "locked": false
+    },
     "1627720": {
       "name": "匹诺曹的谎言",
       "source": "steam-buff",
@@ -4417,10 +5869,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1633910": {
+      "name": "纳赫鲁博王国地下城 季票",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
     "1637320": {
       "name": "穹顶守护者",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1637460": {
+      "name": "坦克狂途 TankRat",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:37:16.565Z",
+      "locked": false
+    },
+    "1643320": {
+      "name": "潜行者2：切尔诺贝利之心",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.528Z",
       "locked": false
     },
     "1647160": {
@@ -4429,10 +5899,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1648532": {
+      "name": "翼星求生：未知区域",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:18:03.597Z",
+      "locked": false
+    },
+    "1648533": {
+      "name": "翼星求生：危险地平线 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:18:13.207Z",
+      "locked": false
+    },
     "1653970": {
       "name": "拼图梦",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1659040": {
+      "name": "杀手：暗杀世界",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.577Z",
       "locked": false
     },
     "1659420": {
@@ -4451,6 +5939,12 @@
       "name": "放置怪物边境",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1668690": {
+      "name": "斗技场的阿利娜",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.908Z",
       "locked": false
     },
     "1669490": {
@@ -4487,6 +5981,12 @@
       "name": "第七号列车",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1712442": {
+      "name": "奇异博士捍卫者皮肤",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:44:36.300Z",
       "locked": false
     },
     "1714040": {
@@ -4537,10 +6037,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1731460": {
+      "name": "乐高大乱斗",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:20.304Z",
+      "locked": false
+    },
+    "1735950": {
+      "name": "纸嫁衣",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.241Z",
+      "locked": false
+    },
     "1737100": {
       "name": "纳迪亚之宝",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1737870": {
+      "name": "蕾卡的移动工坊",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:18.945Z",
       "locked": false
     },
     "1741160": {
@@ -4633,10 +6151,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1807100": {
+      "name": "矩阵破冰者 Demo",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.009Z",
+      "locked": false
+    },
     "1808500": {
       "name": "弧光猎人",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1815570": {
+      "name": "王牌与冒险",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.159Z",
       "locked": false
     },
     "1817070": {
@@ -4669,6 +6199,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1851320": {
+      "name": "人中怪物",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.316Z",
+      "locked": false
+    },
     "1851610": {
       "name": "双萌同行：齐心协力",
       "source": "steam-buff",
@@ -4687,6 +6223,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1865780": {
+      "name": "杀戮尖塔：崩坠 同人扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
+    "1867240": {
+      "name": "战狗",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.832Z",
+      "locked": false
+    },
     "1868140": {
       "name": "潜水员戴夫",
       "source": "steam-buff",
@@ -4699,10 +6247,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1880160": {
+      "name": "元卡牌",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.431Z",
+      "locked": false
+    },
     "1888160": {
       "name": "机战佣兵6 境界天火",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1888350": {
+      "name": "易红2：斯大林格勒",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
       "locked": false
     },
     "1888930": {
@@ -4717,16 +6277,40 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1895880": {
+      "name": "瑞奇与叮当 时空跳转",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:37:16.493Z",
+      "locked": false
+    },
+    "1898290": {
+      "name": "乐高：积木传说",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:20.135Z",
+      "locked": false
+    },
     "1904820": {
       "name": "监狱生活",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1905640": {
+      "name": "OBS Studio 测试版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T12:18:07.539Z",
+      "locked": false
+    },
     "1911390": {
       "name": "骑士陨落：无畏之旅",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1915780": {
+      "name": "藤域传说",
+      "source": "manual",
+      "updated_at": "2026-12-18T20:39:14.111Z",
       "locked": false
     },
     "1916890": {
@@ -4742,16 +6326,52 @@
       "locked": false,
       "confidence": 0.97
     },
+    "1922631": {
+      "name": "漫威暗夜之子 - 善人、坏种与不死之身",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:44:36.296Z",
+      "locked": false
+    },
+    "1922632": {
+      "name": "漫威暗夜之子 - 邪恶救赎",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:44:36.491Z",
+      "locked": false
+    },
+    "1922633": {
+      "name": "漫威暗夜之子 - 异血之渴",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:44:36.457Z",
+      "locked": false
+    },
+    "1922634": {
+      "name": "漫威暗夜之子 - 嗜血风暴",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:44:36.287Z",
+      "locked": false
+    },
     "1938090": {
       "name": "使命召唤",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1939560": {
+      "name": "镇邪",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.829Z",
+      "locked": false
+    },
     "1940340": {
       "name": "暗黑地牢2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1941590": {
+      "name": "乐高星球大战：天行者传奇 角色合集1",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
       "locked": false
     },
     "1942280": {
@@ -4778,6 +6398,24 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1952656": {
+      "name": "像素拼图终极版：缤纷色彩 拼图包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
+    "1953600": {
+      "name": "选举小镇",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
+    "1958171": {
+      "name": "DJMAX RESPECT V：TECHNIKA TUNE & Q 曲包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
     "1958600": {
       "name": "巴罗F22",
       "source": "steam-buff",
@@ -4788,6 +6426,12 @@
       "name": "六角工厂",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1962663": {
+      "name": "使命召唤®：战争地带™",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.648Z",
       "locked": false
     },
     "1962700": {
@@ -4802,6 +6446,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1969370": {
+      "name": "乐高派对！",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
     "1970580": {
       "name": "背包英雄",
       "source": "steam-buff",
@@ -4812,6 +6462,12 @@
       "name": "边狱巴士公司",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "1973800": {
+      "name": "出发吧冒险家",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.591Z",
       "locked": false
     },
     "1977530": {
@@ -4838,10 +6494,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "1995690": {
+      "name": "翼星求生：冥河 地图扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:18:13.207Z",
+      "locked": false
+    },
+    "1998660": {
+      "name": "三国群英之兵临天下",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:48.493Z",
+      "locked": false
+    },
     "2000040": {
       "name": "太空威胁",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2005160": {
+      "name": "纳赫鲁博王国地下城大师",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:59:07.338Z",
       "locked": false
     },
     "2009240": {
@@ -4860,6 +6534,12 @@
       "name": "FPS 国际象棋",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2050590": {
+      "name": "发糖模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.573Z",
       "locked": false
     },
     "2050650": {
@@ -4898,10 +6578,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2073250": {
+      "name": "节奏裂隙",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:55.270Z",
+      "locked": false
+    },
+    "2074340": {
+      "name": "漫威暗夜之子 季票",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
     "2074920": {
       "name": "第一后裔",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2075800": {
+      "name": "星球大战 零号连队™",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.729Z",
       "locked": false
     },
     "2076040": {
@@ -4916,10 +6614,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2097570": {
+      "name": "星之侵略者",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.296Z",
+      "locked": false
+    },
     "2098350": {
       "name": "逃生回忆录：迷你故事",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2113040": {
+      "name": "夺牌狂飙",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.496Z",
+      "locked": false
+    },
+    "2113050": {
+      "name": "夺牌狂飙：序章",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.961Z",
       "locked": false
     },
     "2119740": {
@@ -4946,10 +6662,52 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2138330": {
+      "name": "《赛博朋克 2077：往日之影》",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.326Z",
+      "locked": false
+    },
     "2138710": {
       "name": "师父",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2141730": {
+      "name": "后室：一起逃离",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:35:28.102Z",
+      "locked": false
+    },
+    "2147170": {
+      "name": "乐高积木传说 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
+    "2150632": {
+      "name": "乐高星球大战：天行者传奇 波巴·费特之书角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "2150633": {
+      "name": "乐高星球大战：天行者传奇 欧比旺·克诺比角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "2150634": {
+      "name": "乐高星球大战：天行者传奇 克隆人战争角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "2150635": {
+      "name": "乐高星球大战：天行者传奇 安多尔角色包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:35.383Z",
       "locked": false
     },
     "2153350": {
@@ -4958,10 +6716,70 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2161700": {
+      "name": "女神异闻录３ Reload",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.874Z",
+      "locked": false
+    },
     "2171690": {
       "name": "握手手",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2175260": {
+      "name": "密室逃脱模拟器：狂野西部 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:34:35.452Z",
+      "locked": false
+    },
+    "2183900": {
+      "name": "战锤40K：星际战士2",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.056Z",
+      "locked": false
+    },
+    "2185060": {
+      "name": "双点博物馆",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.248Z",
+      "locked": false
+    },
+    "2186680": {
+      "name": "战锤40K：行商浪人",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.049Z",
+      "locked": false
+    },
+    "2194990": {
+      "name": "乐高星球大战：天行者传奇 角色合集2",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.288Z",
+      "locked": false
+    },
+    "2194991": {
+      "name": "乐高星球大战：天行者传奇 角色合集1与2",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:34:45.668Z",
+      "locked": false
+    },
+    "2208920": {
+      "name": "刺客信条：英灵殿",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.078Z",
+      "locked": false
+    },
+    "2213640": {
+      "name": "暗影低语",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:37:57.337Z",
+      "locked": false
+    },
+    "2215200": {
+      "name": "乐高®蝙蝠侠™：黑暗骑士之遗",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:13.643Z",
       "locked": false
     },
     "2215430": {
@@ -4994,10 +6812,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2230180": {
+      "name": "逃离梦境",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
     "2239150": {
       "name": "王权陨落",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2244130": {
+      "name": "鼠托邦",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:05.987Z",
       "locked": false
     },
     "2245910": {
@@ -5042,6 +6872,18 @@
       "updated_at": "2026-12-15T16:56:32.703Z",
       "locked": false
     },
+    "2271220": {
+      "name": "琪琪 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:53:05.689Z",
+      "locked": false
+    },
+    "2272360": {
+      "name": "战锤40K：战争黎明 IV",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.186Z",
+      "locked": false
+    },
     "2273550": {
       "name": "邮差鼠",
       "source": "steam-buff",
@@ -5060,6 +6902,18 @@
       "updated_at": "2026-12-16T19:27:36.424Z",
       "locked": false
     },
+    "2286770": {
+      "name": "纸嫁衣4红丝缠",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.688Z",
+      "locked": false
+    },
+    "2288340": {
+      "name": "空战奇兵8 希孚之翼",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.412Z",
+      "locked": false
+    },
     "2289230": {
       "name": "青蛙求生",
       "source": "steam-buff",
@@ -5072,10 +6926,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2290180": {
+      "name": "极限国度",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.424Z",
+      "locked": false
+    },
     "2296990": {
       "name": "我们曾到此探险：友谊考验",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2300370": {
+      "name": "天羽传奇Online",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.188Z",
       "locked": false
     },
     "2302850": {
@@ -5090,10 +6956,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2307550": {
+      "name": "极乐餐馆",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.474Z",
+      "locked": false
+    },
     "2313250": {
       "name": "隐藏在巴黎的猫",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2317930": {
+      "name": "易红2：诺曼底",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
+    "2322010": {
+      "name": "战神：诸神黄昏",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.713Z",
       "locked": false
     },
     "2325290": {
@@ -5102,10 +6986,52 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2328320": {
+      "name": "逃生：试炼 试剂新手包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:29:28.998Z",
+      "locked": false
+    },
+    "2330870": {
+      "name": "CD 2：陷阱大师",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.688Z",
+      "locked": false
+    },
+    "2344520": {
+      "name": "暗黑破坏神 4",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.025Z",
+      "locked": false
+    },
+    "2347410": {
+      "name": "凤凰计划",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.335Z",
+      "locked": false
+    },
+    "2351000": {
+      "name": "最后的工人 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
     "2357570": {
       "name": "守望先锋",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2361320": {
+      "name": "电子祭祖",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.999Z",
+      "locked": false
+    },
+    "2361460": {
+      "name": "玩具郡",
+      "source": "heybox",
+      "updated_at": "2026-12-19T07:11:30.978Z",
       "locked": false
     },
     "2371090": {
@@ -5120,16 +7046,64 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2374190": {
+      "name": "尼克德里克：魔法世界 导演剪辑版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:38:22.431Z",
+      "locked": false
+    },
+    "2375550": {
+      "name": "人中之龙7外传 无名之龙",
+      "source": "heybox",
+      "updated_at": "2026-12-18T14:54:11.429Z",
+      "locked": false
+    },
+    "2376681": {
+      "name": "LEGO® 欢乐包",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:20.597Z",
+      "locked": false
+    },
+    "2376683": {
+      "name": "LEGO® 索尼克皮肤",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:20.695Z",
+      "locked": false
+    },
     "2379780": {
       "name": "小丑牌",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2383770": {
+      "name": "我委托了一些老鼠",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:03.150Z",
+      "locked": false
+    },
+    "2390420": {
+      "name": "成为游戏",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
     "2394010": {
       "name": "幻兽帕鲁 专用服务器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2399830": {
+      "name": "方舟：生存飞升",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:15:24.472Z",
+      "locked": false
+    },
+    "2406770": {
+      "name": "致命视角",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:50:01.367Z",
       "locked": false
     },
     "2407150": {
@@ -5144,10 +7118,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2411680": {
+      "name": "喋血复仇2",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:35:28.109Z",
+      "locked": false
+    },
+    "2419810": {
+      "name": "密室逃脱模拟器：魔法 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:34:35.452Z",
+      "locked": false
+    },
     "2427700": {
       "name": "背包乱斗：福西法的宝藏",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2428810": {
+      "name": "LEGO® 地平线大冒险",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:19.969Z",
       "locked": false
     },
     "2429020": {
@@ -5156,16 +7148,40 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2442460": {
+      "name": "深空梦里人2：逐星之旅",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.987Z",
+      "locked": false
+    },
     "2448250": {
       "name": "战锤：末世鼠疫2 模组工具资源",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2459560": {
+      "name": "弹珠魔塔",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.477Z",
+      "locked": false
+    },
     "2465200": {
       "name": "森林之子 专用服务器",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2470480": {
+      "name": "弹珠魔塔 试玩版",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.820Z",
+      "locked": false
+    },
+    "2475460": {
+      "name": "紧急救援行动！",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
       "locked": false
     },
     "2475550": {
@@ -5178,6 +7194,12 @@
       "name": "地狱扳机",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2483190": {
+      "name": "极限竞速：地平线 6",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:15:23.676Z",
       "locked": false
     },
     "2484180": {
@@ -5196,6 +7218,30 @@
       "name": "鼠宝小镇",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2492040": {
+      "name": "饿狼传说：city of the wolves",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.711Z",
+      "locked": false
+    },
+    "2495690": {
+      "name": "咸鱼喵喵 Artbook",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.442Z",
+      "locked": false
+    },
+    "2501390": {
+      "name": "末日公会 Apocalypse Guild",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:47.929Z",
+      "locked": false
+    },
+    "2509780": {
+      "name": "汉武大帝传-国士无双礼包(非必须购买项)",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:21.864Z",
       "locked": false
     },
     "2513440": {
@@ -5222,10 +7268,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2531940": {
+      "name": "迷失之径",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.329Z",
+      "locked": false
+    },
+    "2537590": {
+      "name": "微软飞行模拟2024",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.546Z",
+      "locked": false
+    },
     "2540100": {
       "name": "犯罪现场清洁工：序章",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2545880": {
+      "name": "历史名城：佛罗伦萨",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:55.826Z",
       "locked": false
     },
     "2547140": {
@@ -5246,10 +7310,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2568000": {
+      "name": "漫游后室 Roaming Backrooms",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:35:26.641Z",
+      "locked": false
+    },
+    "2584270": {
+      "name": "《致命躯壳 II》",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.800Z",
+      "locked": false
+    },
     "2590150": {
       "name": "一鹅当先",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2592160": {
+      "name": "超英派遣中心",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:20.763Z",
       "locked": false
     },
     "2594640": {
@@ -5258,10 +7340,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2617770": {
+      "name": "易红2：阿登战役1940与1944",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
     "2638890": {
       "name": "鬼武者：剑之道",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2644890": {
+      "name": "密室逃脱模拟器：玛雅 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:34:35.452Z",
       "locked": false
     },
     "2646460": {
@@ -5270,10 +7364,28 @@
       "updated_at": "2026-12-15T16:56:28.453Z",
       "locked": false
     },
+    "2651280": {
+      "name": "漫威蜘蛛侠2",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.539Z",
+      "locked": false
+    },
+    "2659000": {
+      "name": "纳赫鲁博王国地下城主 官方原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
+      "locked": false
+    },
     "2661300": {
       "name": "禁闭求生2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2668510": {
+      "name": "荒野大镖客：救赎",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:33.913Z",
       "locked": false
     },
     "2676230": {
@@ -5294,10 +7406,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2686630": {
+      "name": "篝火与风帆",
+      "source": "heybox",
+      "updated_at": "2026-12-20T12:38:16.044Z",
+      "locked": false
+    },
     "2694490": {
       "name": "流放之路2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2698420": {
+      "name": "重建你的岛屿",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:33:05.354Z",
+      "locked": false
+    },
+    "2702920": {
+      "name": "温馨逃脱",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:52.195Z",
       "locked": false
     },
     "2707930": {
@@ -5316,6 +7446,12 @@
       "name": "冰雪列车",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2737030": {
+      "name": "碎境村",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
       "locked": false
     },
     "2737070": {
@@ -5348,6 +7484,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2757350": {
+      "name": "谍影成双",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:18:46.285Z",
+      "locked": false
+    },
     "2763740": {
       "name": "旋转放置",
       "source": "steam-buff",
@@ -5366,16 +7508,52 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2784900": {
+      "name": "盐与亵渎",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
     "2787320": {
       "name": "狂野星球复仇记",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2790990": {
+      "name": "翼星求生：舒适家居 内容包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:18:13.207Z",
+      "locked": false
+    },
+    "2791000": {
+      "name": "翼星求生：田园家园 内容包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:18:13.207Z",
+      "locked": false
+    },
+    "2791030": {
+      "name": "后室重生Backrooms Rebirth",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:35:26.732Z",
+      "locked": false
+    },
     "2792610": {
       "name": "火柴人杀僵尸",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2807960": {
+      "name": "战地风云6",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:27:29.576Z",
+      "locked": false
+    },
+    "2819030": {
+      "name": "诡拓",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.255Z",
       "locked": false
     },
     "2822390": {
@@ -5390,10 +7568,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2824860": {
+      "name": "我委托了一些老鼠5",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:03.172Z",
+      "locked": false
+    },
     "2825530": {
       "name": "旁观者：列车长",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2854310": {
+      "name": "三国望神州",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.964Z",
       "locked": false
     },
     "2861080": {
@@ -5402,10 +7592,22 @@
       "updated_at": "2026-12-15T16:56:34.575Z",
       "locked": false
     },
+    "2861300": {
+      "name": "合成骑士：阿哈乐队《带上我》",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
     "2868840": {
       "name": "杀戮尖塔2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2868950": {
+      "name": "乱斗先锋",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:48.823Z",
       "locked": false
     },
     "2870790": {
@@ -5414,16 +7616,46 @@
       "updated_at": "2026-12-15T16:56:28.829Z",
       "locked": false
     },
+    "2870920": {
+      "name": "鼠鼠餐厅",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:05.995Z",
+      "locked": false
+    },
+    "2871440": {
+      "name": "鼠织小家",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:24:30.041Z",
+      "locked": false
+    },
     "2879490": {
       "name": "秀出你的楼梯：经典版",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2881020": {
+      "name": "旧日小角色",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.438Z",
+      "locked": false
+    },
+    "2881650": {
+      "name": "前方高能",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:37:26.670Z",
+      "locked": false
+    },
     "2895120": {
       "name": "梦中鱼",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2897610": {
+      "name": "鸡蛋历险记 Egging On",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:12.707Z",
       "locked": false
     },
     "2909400": {
@@ -5438,16 +7670,40 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2922760": {
+      "name": "捏鼠妙妙屋",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.369Z",
+      "locked": false
+    },
     "2923300": {
       "name": "香蕉",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2923820": {
+      "name": "翼星求生：宠物伙伴 内容包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:18:13.207Z",
+      "locked": false
+    },
+    "2923830": {
+      "name": "翼星求生：斑马救援任务",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:18:13.207Z",
+      "locked": false
+    },
     "2928280": {
       "name": "犯罪模拟器：游乐场",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2933930": {
+      "name": "方块地牢",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
       "locked": false
     },
     "2934770": {
@@ -5474,10 +7730,46 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "2948310": {
+      "name": "达芬奇的密室 VR版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
+    "2950340": {
+      "name": "乐高哈利·波特 合集",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:16.946Z",
+      "locked": false
+    },
     "2952470": {
       "name": "老鼠历险记",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "2959000": {
+      "name": "光之勇者",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.574Z",
+      "locked": false
+    },
+    "2971640": {
+      "name": "乐高地平线大冒险 数字豪华版升级包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
+    "2982610": {
+      "name": "石之战",
+      "source": "heybox",
+      "updated_at": "2026-12-20T05:57:53.216Z",
+      "locked": false
+    },
+    "2988580": {
+      "name": "人中之龙０ 誓约的场所 导演剪辑版",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:16:51.004Z",
       "locked": false
     },
     "2990600": {
@@ -5486,10 +7778,34 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3007890": {
+      "name": "斩杀随机之神",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
+    "3008130": {
+      "name": "消逝的光芒：困兽",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.702Z",
+      "locked": false
+    },
+    "3010850": {
+      "name": "战争机器：E-Day",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:08.528Z",
+      "locked": false
+    },
     "3011560": {
       "name": "爱欲之都 开篇季：初启",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3015760": {
+      "name": "严阵以待：入室侵袭",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:31.489Z",
       "locked": false
     },
     "3027490": {
@@ -5498,10 +7814,34 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3029990": {
+      "name": "学妹、学姐、少妇还有教导主任爱上我！",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
+    "3030370": {
+      "name": "逃生：试炼 异域风情包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:29:28.998Z",
+      "locked": false
+    },
+    "3031290": {
+      "name": "斩杀随机之神 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
     "3054690": {
       "name": "北欧：血誓",
       "source": "heybox",
       "updated_at": "2026-12-17T13:35:07.641Z",
+      "locked": false
+    },
+    "3060830": {
+      "name": "降临之地",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.437Z",
       "locked": false
     },
     "3061810": {
@@ -5522,6 +7862,18 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3065800": {
+      "name": "失落星船：马拉松",
+      "source": "heybox",
+      "updated_at": "2026-12-18T16:09:11.080Z",
+      "locked": false
+    },
+    "3069800": {
+      "name": "森林垃圾场",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
     "3072440": {
       "name": "无限重生",
       "source": "steam-buff",
@@ -5532,6 +7884,24 @@
       "name": "记忆术",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3081240": {
+      "name": "少女怪奇事件簿:永生",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:07:46.682Z",
+      "locked": false
+    },
+    "3089910": {
+      "name": "严阵以待 官方原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:31.489Z",
+      "locked": false
+    },
+    "3094560": {
+      "name": "OMEGA 卡牌冒险",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:46.900Z",
       "locked": false
     },
     "3097200": {
@@ -5546,10 +7916,46 @@
       "updated_at": "2026-12-17T13:36:25.718Z",
       "locked": false
     },
+    "3097560": {
+      "name": "骗子酒吧",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.339Z",
+      "locked": false
+    },
+    "3098150": {
+      "name": "喵砖地下城",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.927Z",
+      "locked": false
+    },
+    "3105440": {
+      "name": "魔法门之英雄无敌：上古纪元",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:16.729Z",
+      "locked": false
+    },
+    "3113010": {
+      "name": "万仙牌",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.291Z",
+      "locked": false
+    },
     "3113670": {
       "name": "酒保",
       "source": "manual",
       "updated_at": "2026-12-17T18:01:57.476Z",
+      "locked": false
+    },
+    "3117820": {
+      "name": "苏丹的游戏",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:37:59.163Z",
+      "locked": false
+    },
+    "3119970": {
+      "name": "恋爱是场轻度肉鸽游戏",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
       "locked": false
     },
     "3121110": {
@@ -5562,6 +7968,12 @@
       "name": "遥遥西土",
       "source": "heybox",
       "updated_at": "2026-12-15T16:56:28.720Z",
+      "locked": false
+    },
+    "3126590": {
+      "name": "阴阳错",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.255Z",
       "locked": false
     },
     "3134140": {
@@ -5594,10 +8006,34 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3139190": {
+      "name": "森林垃圾场：序章",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
     "3144950": {
       "name": "宠物之地",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3156770": {
+      "name": "巫火",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:13.704Z",
+      "locked": false
+    },
+    "3161310": {
+      "name": "Hela：鼠鼠奇旅",
+      "source": "heybox",
+      "updated_at": "2026-12-18T14:51:14.075Z",
+      "locked": false
+    },
+    "3174120": {
+      "name": "严阵以待：黑暗水域",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:31.489Z",
       "locked": false
     },
     "3180310": {
@@ -5636,6 +8072,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3199280": {
+      "name": "苏苏'99",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:37:57.336Z",
+      "locked": false
+    },
     "3205560": {
       "name": "扬肯 UP",
       "source": "steam-buff",
@@ -5666,10 +8108,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3230190": {
+      "name": "望夕桂不想学习",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.140Z",
+      "locked": false
+    },
     "3240220": {
       "name": "侠盗猎车手 V 增强版",
       "source": "heybox",
       "updated_at": "2026-12-17T13:34:41.973Z",
+      "locked": false
+    },
+    "3241110": {
+      "name": "封神传",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:26.813Z",
       "locked": false
     },
     "3241660": {
@@ -5678,10 +8132,46 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3259780": {
+      "name": "最终幻想 共鸣",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.411Z",
+      "locked": false
+    },
+    "3262580": {
+      "name": "酒馆21点 Blackjack Tavern",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.538Z",
+      "locked": false
+    },
+    "3263280": {
+      "name": "零号机的卡牌尖塔",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.838Z",
+      "locked": false
+    },
+    "3263320": {
+      "name": "一起搬玻璃",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
+    "3265370": {
+      "name": "莫斯科幽灵",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
     "3277530": {
       "name": "永世",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3294880": {
+      "name": "不安之事",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
       "locked": false
     },
     "3298520": {
@@ -5690,10 +8180,52 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3307910": {
+      "name": "逃生：试炼 邪恶之夜包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:29:28.998Z",
+      "locked": false
+    },
     "3314580": {
       "name": "垃圾日",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3315290": {
+      "name": "翼星求生：巨兽狩猎 战役",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:18:13.207Z",
+      "locked": false
+    },
+    "3315540": {
+      "name": "十字军之王3：中世纪古迹 创作者包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
+    "3315590": {
+      "name": "十字军之王3：王国之歌",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
+    "3319150": {
+      "name": "猫抓老鼠:黑白世界",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:03.173Z",
+      "locked": false
+    },
+    "3319700": {
+      "name": "新世界：暗影成双",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:18:46.290Z",
+      "locked": false
+    },
+    "3324060": {
+      "name": "找猫点点乐",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
       "locked": false
     },
     "3329840": {
@@ -5706,6 +8238,12 @@
       "name": "奔跑吧，恐龙",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3343940": {
+      "name": "拉杆战士:弓箭与魔法",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:46.577Z",
       "locked": false
     },
     "3345670": {
@@ -5738,10 +8276,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3371510": {
+      "name": "轮盘英雄",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.835Z",
+      "locked": false
+    },
     "3393620": {
       "name": "并肩同行",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3394250": {
+      "name": "二重奏",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.335Z",
+      "locked": false
+    },
+    "3399780": {
+      "name": "镇邪Ⅱ",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.233Z",
       "locked": false
     },
     "3399980": {
@@ -5750,10 +8306,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3405340": {
+      "name": "超级猛击",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:44.449Z",
+      "locked": false
+    },
     "3410180": {
       "name": "掠夺传奇",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3431310": {
+      "name": "螺母争霸",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T11:12:02.126Z",
       "locked": false
     },
     "3436790": {
@@ -5768,10 +8336,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3449860": {
+      "name": "卡牌地牢 - 左右开弓",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:47.288Z",
+      "locked": false
+    },
     "3451980": {
       "name": "残魂",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3457200": {
+      "name": "魔女弹珠机",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
       "locked": false
     },
     "3472550": {
@@ -5792,6 +8372,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3499380": {
+      "name": "易红2：淞沪会战与南京保卫战",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
     "3502050": {
       "name": "水之梦 原声带",
       "source": "steam-buff",
@@ -5810,10 +8396,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3516060": {
+      "name": "合成骑士：杰克·哈洛《爱我》",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
     "3517110": {
       "name": "Y之神",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3518320": {
+      "name": "逃生：试炼 甜蜜解脱包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:29:28.998Z",
+      "locked": false
+    },
+    "3521010": {
+      "name": "方格角斗士",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
       "locked": false
     },
     "3522760": {
@@ -5822,16 +8426,46 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3526200": {
+      "name": "ZIRQUITZ 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
     "3526710": {
       "name": "万物皆可蟹：动物进化",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3528450": {
+      "name": "纸房子",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.005Z",
+      "locked": false
+    },
+    "3531720": {
+      "name": "艾尔登法环 黑夜君临 见弃空洞者",
+      "source": "heybox",
+      "updated_at": "2026-12-19T11:10:47.758Z",
+      "locked": false
+    },
     "3534240": {
       "name": "不思议物语：寒路",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3535670": {
+      "name": "莫斯科幽灵 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:57:54.224Z",
+      "locked": false
+    },
+    "3548520": {
+      "name": "汪!巫!录!",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:47.067Z",
       "locked": false
     },
     "3550490": {
@@ -5846,6 +8480,24 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3558440": {
+      "name": "奇喵派对 美术设定集",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "3558450": {
+      "name": "奇喵派对 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "3564740": {
+      "name": "燕云十六声",
+      "source": "heybox",
+      "updated_at": "2026-12-18T16:36:08.951Z",
+      "locked": false
+    },
     "3580340": {
       "name": "废土履迹",
       "source": "steam-buff",
@@ -5856,6 +8508,12 @@
       "name": "恐惧揭秘：休假日",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3591430": {
+      "name": "诺诺与索索",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
       "locked": false
     },
     "3594170": {
@@ -5870,10 +8528,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3617800": {
+      "name": "伊娜娅：诸神陨落之后 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
     "3625550": {
       "name": "马尼科斯闹鬼酒店",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3636770": {
+      "name": "湖之仆从",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.536Z",
       "locked": false
     },
     "3644200": {
@@ -5886,6 +8556,36 @@
       "name": "糖果店模拟器：甜蜜开局",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3648530": {
+      "name": "金币战争",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:44.412Z",
+      "locked": false
+    },
+    "3654070": {
+      "name": "纸鸢-数字设定集（简体中文版）",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.358Z",
+      "locked": false
+    },
+    "3654280": {
+      "name": "狂野星球复仇记：宇宙收藏家升级版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:39:27.222Z",
+      "locked": false
+    },
+    "3669200": {
+      "name": "裂隙远征",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.271Z",
+      "locked": false
+    },
+    "3669870": {
+      "name": "控制：共振",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.710Z",
       "locked": false
     },
     "3672970": {
@@ -5906,10 +8606,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3689940": {
+      "name": "乐高派对！ 预购奖励",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
     "3694480": {
       "name": "一款喂养黑洞的游戏",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3700790": {
+      "name": "末班车",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.657Z",
       "locked": false
     },
     "3703350": {
@@ -5924,10 +8636,34 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3717330": {
+      "name": "人中之龙 极",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:16:47.745Z",
+      "locked": false
+    },
+    "3717340": {
+      "name": "人中之龙 极２",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:16:50.984Z",
+      "locked": false
+    },
+    "3722330": {
+      "name": "午夜轮班",
+      "source": "heybox",
+      "updated_at": "2026-12-20T12:38:27.589Z",
+      "locked": false
+    },
     "3723610": {
       "name": "共赴遗忘之地 第一章",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3724730": {
+      "name": "狗狗女巫 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
       "locked": false
     },
     "3745040": {
@@ -5940,6 +8676,24 @@
       "name": "米卡之战 S3",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3751260": {
+      "name": "黎明行者之血",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.913Z",
+      "locked": false
+    },
+    "3751950": {
+      "name": "刺客信条:黑旗 记忆重置",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:34.689Z",
+      "locked": false
+    },
+    "3755950": {
+      "name": "你甩不掉我",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
       "locked": false
     },
     "3760230": {
@@ -5960,10 +8714,34 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3797790": {
+      "name": "地渊珠宝匠",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:33.890Z",
+      "locked": false
+    },
     "3798600": {
       "name": "艾米独自捉鬼",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3805230": {
+      "name": "逃生：试炼 瓷偶观察者包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:29:28.998Z",
+      "locked": false
+    },
+    "3805460": {
+      "name": "驱邪练习生",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.545Z",
+      "locked": false
+    },
+    "3808380": {
+      "name": "找出外星人 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
       "locked": false
     },
     "3808690": {
@@ -6014,10 +8792,28 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3834580": {
+      "name": "迷路的小猫",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:53:05.689Z",
+      "locked": false
+    },
     "3834890": {
       "name": "朋克女孩",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3839000": {
+      "name": "黄金赌局",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "3849280": {
+      "name": "罪之残响：消除罪格",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:48.014Z",
       "locked": false
     },
     "3855280": {
@@ -6038,10 +8834,40 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3865320": {
+      "name": "小角色",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.378Z",
+      "locked": false
+    },
+    "3868310": {
+      "name": "老婆随手扔了我多年珍藏卡牌（我反手买下整个垃圾场）⭐",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:03.690Z",
+      "locked": false
+    },
+    "3873470": {
+      "name": "锁妖塔",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "3874140": {
+      "name": "狂野星球复仇记 试玩版 / Revenge of the Savage Planet Demo",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:39:24.306Z",
+      "locked": false
+    },
     "3874440": {
       "name": "电线与胡须",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3880140": {
+      "name": "前进 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
       "locked": false
     },
     "3880680": {
@@ -6056,10 +8882,34 @@
       "updated_at": "2026-12-17T13:35:27.416Z",
       "locked": false
     },
+    "3884840": {
+      "name": "墨西哥低语：新妇之夜",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:37:57.337Z",
+      "locked": false
+    },
+    "3885240": {
+      "name": "HEGGO/鸡蛋英雄",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:46.043Z",
+      "locked": false
+    },
+    "3898930": {
+      "name": "命运牌手 Fatecard Wielder",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.084Z",
+      "locked": false
+    },
     "3903190": {
       "name": "只属于「她与花」的往日",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3906920": {
+      "name": "异世界厨房:女子高中生的美食餐厅",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.889Z",
       "locked": false
     },
     "3913380": {
@@ -6074,10 +8924,118 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3929330": {
+      "name": "释厄传",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:48.307Z",
+      "locked": false
+    },
     "3929540": {
       "name": "放风筝",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3932890": {
+      "name": "逃离塔科夫",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:11:45.953Z",
+      "locked": false
+    },
+    "3935660": {
+      "name": "鬼武者 Way of the Sword 刀装【竹与熊猫】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.066Z",
+      "locked": false
+    },
+    "3935670": {
+      "name": "鬼武者 Way of the Sword 刀装【櫂之木刀】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.032Z",
+      "locked": false
+    },
+    "3935680": {
+      "name": "鬼武者 Way of the Sword 刀装【雷斩】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.090Z",
+      "locked": false
+    },
+    "3935710": {
+      "name": "鬼武者 Way of the Sword 刀装【炎龙】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.061Z",
+      "locked": false
+    },
+    "3935720": {
+      "name": "鬼武者 Way of the Sword 羽织【业火】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.413Z",
+      "locked": false
+    },
+    "3935740": {
+      "name": "鬼武者 Way of the Sword 宫本武藏的装束【赤具足】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.140Z",
+      "locked": false
+    },
+    "3935750": {
+      "name": "鬼武者 Way of the Sword 宫本武藏的装束【鬼之大铠】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:47.790Z",
+      "locked": false
+    },
+    "3935770": {
+      "name": "鬼武者 Way of the Sword 出云阿国的装束【华之舞】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.205Z",
+      "locked": false
+    },
+    "3935780": {
+      "name": "鬼武者 Way of the Sword 出云阿国的装束【金鱼之舞】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.239Z",
+      "locked": false
+    },
+    "3935790": {
+      "name": "鬼武者 Way of the Sword 出云阿国的装束【鬼之舞】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.411Z",
+      "locked": false
+    },
+    "3935810": {
+      "name": "鬼武者 Way of the Sword 出云阿国的装束【蓬之舞】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:47.850Z",
+      "locked": false
+    },
+    "3935850": {
+      "name": "鬼武者 Way of the Sword 鬼之佳人的装束【阳之慧】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:47.850Z",
+      "locked": false
+    },
+    "3935920": {
+      "name": "鬼武者 Way of the Sword 材料箱【供品・壹】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:47.850Z",
+      "locked": false
+    },
+    "3935970": {
+      "name": "鬼武者 Way of the Sword 材料箱【能力强化・壹】",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:47.977Z",
+      "locked": false
+    },
+    "3936020": {
+      "name": "鬼武者 Way of the Sword “游戏内迷你数字原声带”",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:48.185Z",
+      "locked": false
+    },
+    "3937470": {
+      "name": "俏皮脸2",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
       "locked": false
     },
     "3942640": {
@@ -6086,10 +9044,58 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3948120": {
+      "name": "刮个爽",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:55.132Z",
+      "locked": false
+    },
+    "3951810": {
+      "name": "老千牌桌 / Cheater's Table",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:03.827Z",
+      "locked": false
+    },
+    "3958110": {
+      "name": "乐高旅行者 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
+    "3959840": {
+      "name": "无尽回环",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.044Z",
+      "locked": false
+    },
+    "3966510": {
+      "name": "喂龙高手",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:47.023Z",
+      "locked": false
+    },
+    "3972570": {
+      "name": "密室逃脱模拟器：间谍 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:34:35.452Z",
+      "locked": false
+    },
     "3972930": {
       "name": "末日战姬",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "3974650": {
+      "name": "鬼武者 Way of the Sword DEMO",
+      "source": "heybox",
+      "updated_at": "2026-12-19T16:46:47.691Z",
+      "locked": false
+    },
+    "3978160": {
+      "name": "下一站江湖Ⅱ-纯玩法DLC（免费）《侠骨柔情》",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.608Z",
       "locked": false
     },
     "3983390": {
@@ -6104,10 +9110,40 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "3986890": {
+      "name": "狂野星球复仇记：混音模式",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:39:27.222Z",
+      "locked": false
+    },
+    "4000980": {
+      "name": "第零封情书",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.431Z",
+      "locked": false
+    },
     "4003960": {
       "name": "仁王３ 天草大乱",
       "source": "heybox",
       "updated_at": "2026-12-17T13:34:41.037Z",
+      "locked": false
+    },
+    "4004820": {
+      "name": "自由足球2",
+      "source": "heybox",
+      "updated_at": "2026-12-21T17:00:32.556Z",
+      "locked": false
+    },
+    "4019220": {
+      "name": "针影裁梦",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.407Z",
+      "locked": false
+    },
+    "4022170": {
+      "name": "山丘上的宅邸",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.335Z",
       "locked": false
     },
     "4024600": {
@@ -6116,10 +9152,22 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4026700": {
+      "name": "乐高派对！ 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
     "4066790": {
       "name": "后室豪华版2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4071650": {
+      "name": "惊魂直播列车",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:37:26.649Z",
       "locked": false
     },
     "4072670": {
@@ -6128,10 +9176,70 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4078430": {
+      "name": "星球大战：银河赛车手™",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.266Z",
+      "locked": false
+    },
+    "4080220": {
+      "name": "EA SPORTS FC 27",
+      "source": "manual",
+      "updated_at": "2026-12-18T21:45:40.899Z",
+      "locked": false
+    },
+    "4093550": {
+      "name": "熵减协议",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:48.124Z",
+      "locked": false
+    },
+    "4096380": {
+      "name": "随心造屋",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:26.813Z",
+      "locked": false
+    },
+    "4110940": {
+      "name": "双人成行 - 原声音乐",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:48:42.238Z",
+      "locked": false
+    },
     "4122860": {
       "name": "ZATO：我爱这个世界以及其中的一切",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4126040": {
+      "name": "伊莫",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:08.106Z",
+      "locked": false
+    },
+    "4131100": {
+      "name": "消除变身：肉鸽三消",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "4133530": {
+      "name": "消除变身 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "4141000": {
+      "name": "狂野星球复仇记：宾果大乱斗",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:39:27.222Z",
+      "locked": false
+    },
+    "4147140": {
+      "name": "我独自飞升成仙",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:47.823Z",
       "locked": false
     },
     "4148570": {
@@ -6140,10 +9248,40 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4152550": {
+      "name": "疯狂鸡蛋农场",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:16.450Z",
+      "locked": false
+    },
     "4159450": {
       "name": "兔兔烘焙坊 试玩版",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4163660": {
+      "name": "枪打老鼠",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:37:19.858Z",
+      "locked": false
+    },
+    "4165870": {
+      "name": "Steam 手柄",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:18.541Z",
+      "locked": false
+    },
+    "4165910": {
+      "name": "Steam 主机",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:18.541Z",
+      "locked": false
+    },
+    "4168190": {
+      "name": "赤旗：解放战争",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.801Z",
       "locked": false
     },
     "4170730": {
@@ -6152,10 +9290,52 @@
       "updated_at": "2026-12-14T17:26:16.153Z",
       "locked": false
     },
+    "4172250": {
+      "name": "三国俱乐部经理",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:46.005Z",
+      "locked": false
+    },
+    "4190600": {
+      "name": "名将杀",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.342Z",
+      "locked": false
+    },
+    "4191980": {
+      "name": "拉链轨迹",
+      "source": "manual",
+      "updated_at": "2026-12-18T18:45:41.612Z",
+      "locked": false
+    },
+    "4204190": {
+      "name": "太平天国",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:21.734Z",
+      "locked": false
+    },
+    "4209920": {
+      "name": "不问凡尘",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.837Z",
+      "locked": false
+    },
     "4212470": {
       "name": "幻兽帕鲁 模组上传工具",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4217660": {
+      "name": "小小英雄",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:21.867Z",
+      "locked": false
+    },
+    "4224910": {
+      "name": "严阵以待：沸点",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:31.489Z",
       "locked": false
     },
     "4234680": {
@@ -6168,6 +9348,12 @@
       "name": "怪兽公主：集结！超超超生存大战略",
       "source": "heybox",
       "updated_at": "2026-12-17T13:34:41.083Z",
+      "locked": false
+    },
+    "4240620": {
+      "name": "老奶奶侦探社",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:03.807Z",
       "locked": false
     },
     "4249130": {
@@ -6194,10 +9380,52 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4276900": {
+      "name": "沉默大陆",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:46.963Z",
+      "locked": false
+    },
+    "4301100": {
+      "name": "捏捏表情包",
+      "source": "heybox",
+      "updated_at": "2026-12-18T12:27:18.332Z",
+      "locked": false
+    },
+    "4304060": {
+      "name": "索尼克 PICO PARK",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "4316620": {
+      "name": "日落",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:38:01.736Z",
+      "locked": false
+    },
     "4333400": {
       "name": "荒野大镖客：救赎2 多人模组（RedM）",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4347800": {
+      "name": "勇者传承",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:48.252Z",
+      "locked": false
+    },
+    "4357350": {
+      "name": "归途无价",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.465Z",
+      "locked": false
+    },
+    "4382250": {
+      "name": "鹅鹅纪元",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.589Z",
       "locked": false
     },
     "4401160": {
@@ -6212,10 +9440,46 @@
       "updated_at": "2026-12-17T13:37:17.884Z",
       "locked": false
     },
+    "4409890": {
+      "name": "天气骰子",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:47.345Z",
+      "locked": false
+    },
     "4412320": {
       "name": "蠢蠢施工队",
       "source": "heybox",
       "updated_at": "2026-12-15T16:56:28.576Z",
+      "locked": false
+    },
+    "4415490": {
+      "name": "喵喵的结合 史上最强原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:36:39.229Z",
+      "locked": false
+    },
+    "4421010": {
+      "name": "账单必须支付 Bills Must Be Paid",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:47.379Z",
+      "locked": false
+    },
+    "4430020": {
+      "name": "疯狂仓鼠",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "4430470": {
+      "name": "难蚌尖塔",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.217Z",
+      "locked": false
+    },
+    "4435490": {
+      "name": "使命召唤：现代战争4",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:27:46.133Z",
       "locked": false
     },
     "4447550": {
@@ -6224,10 +9488,100 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4450580": {
+      "name": "VTS面对面",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "4452740": {
+      "name": "补丁 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "4463520": {
+      "name": "姆明：疯狂夏日",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:18.777Z",
+      "locked": false
+    },
     "4465480": {
       "name": "反恐精英：全球攻势",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4468750": {
+      "name": "《乐高®蝙蝠侠™：黑暗骑士之遗》豪华版升级",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:20.285Z",
+      "locked": false
+    },
+    "4481790": {
+      "name": "后室 最终归宿 Demo",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:35:26.734Z",
+      "locked": false
+    },
+    "4486290": {
+      "name": "雷霆战车：钢铁防线",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.414Z",
+      "locked": false
+    },
+    "4508060": {
+      "name": "亡灵狂潮：圣光防线",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:21.984Z",
+      "locked": false
+    },
+    "4508230": {
+      "name": "跌跌撞撞抬棺队",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "4511370": {
+      "name": "非凡仙途",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:46.407Z",
+      "locked": false
+    },
+    "4523110": {
+      "name": "隐藏的宠物：佛罗伦萨的101只猫",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
+    "4530370": {
+      "name": "足球经理27",
+      "source": "heybox",
+      "updated_at": "2026-12-19T13:20:07.348Z",
+      "locked": false
+    },
+    "4558880": {
+      "name": "乔伊的梦魇 II",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:45.822Z",
+      "locked": false
+    },
+    "4563790": {
+      "name": "易红2：多瑙河之血",
+      "source": "manual",
+      "updated_at": "2026-12-18T18:51:50.463Z",
+      "locked": false
+    },
+    "4570650": {
+      "name": "后室：无限",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:35:26.616Z",
+      "locked": false
+    },
+    "4570720": {
+      "name": "龙之剑:觉醒",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:47:18.223Z",
       "locked": false
     },
     "4575010": {
@@ -6236,10 +9590,136 @@
       "updated_at": "2026-12-17T13:34:41.176Z",
       "locked": false
     },
+    "4575870": {
+      "name": "滚动小球",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
+    "4579580": {
+      "name": "乔伊的梦魇 Demo",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:46.788Z",
+      "locked": false
+    },
+    "4599450": {
+      "name": "轮回登仙录",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.851Z",
+      "locked": false
+    },
+    "4641550": {
+      "name": "永恒酒桶",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
     "4656000": {
       "name": "炸弹香蕉！",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "4661070": {
+      "name": "把手交出来",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "4689930": {
+      "name": "洗钱铺",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:07:47.797Z",
+      "locked": false
+    },
+    "4704690": {
+      "name": "超级变色龙",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.564Z",
+      "locked": false
+    },
+    "4708740": {
+      "name": "千幻牌",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:46.269Z",
+      "locked": false
+    },
+    "4715160": {
+      "name": "逢考弊过",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.405Z",
+      "locked": false
+    },
+    "4716150": {
+      "name": "千幻牌 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:00.964Z",
+      "locked": false
+    },
+    "4742640": {
+      "name": "龙之剑：觉醒 豪华包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "4753210": {
+      "name": "魔王崛起",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "4754260": {
+      "name": "沙滩防线：僵尸来袭",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.691Z",
+      "locked": false
+    },
+    "4756250": {
+      "name": "魔法喵与满是厄运、阴霾和各种破事的高塔",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "4776360": {
+      "name": "裂变镜阵",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "4781500": {
+      "name": "芒草怪谈",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:37:57.336Z",
+      "locked": false
+    },
+    "4783040": {
+      "name": "镜格裂变（试玩版）",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.606Z",
+      "locked": false
+    },
+    "4783320": {
+      "name": "老板说问题不大",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.689Z",
+      "locked": false
+    },
+    "4785570": {
+      "name": "别让猛鬼靠近我",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:21.896Z",
+      "locked": false
+    },
+    "4789650": {
+      "name": "牛仔很忙：西部割草者",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:21.993Z",
+      "locked": false
+    },
+    "4816930": {
+      "name": "叠梦小筑",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:21.241Z",
       "locked": false
     },
     "4817780": {
@@ -6248,10 +9728,46 @@
       "updated_at": "2026-12-16T15:45:57.468Z",
       "locked": false
     },
+    "4818790": {
+      "name": "核心系统",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:53:05.689Z",
+      "locked": false
+    },
     "4818880": {
       "name": "樱之诗：于樱之森上飞舞",
       "source": "manual",
       "updated_at": "2026-12-17T13:37:33.354Z",
+      "locked": false
+    },
+    "4819650": {
+      "name": "丢丢",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.972Z",
+      "locked": false
+    },
+    "4844470": {
+      "name": "猎虫人",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "4886270": {
+      "name": "疗爆HELAX",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:17.133Z",
+      "locked": false
+    },
+    "4887970": {
+      "name": "借来的躯壳",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "4888270": {
+      "name": "第 5 战地风云 Pro——《战地风云™ 6》和禁区冲突",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:26:41.943Z",
       "locked": false
     },
     "4893850": {
@@ -6260,10 +9776,40 @@
       "updated_at": "2026-12-17T13:34:42.101Z",
       "locked": false
     },
+    "4895030": {
+      "name": "后室点击器",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:35:31.028Z",
+      "locked": false
+    },
+    "4918070": {
+      "name": "你一半我一半",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "4922070": {
+      "name": "查无此人",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.209Z",
+      "locked": false
+    },
     "4929280": {
       "name": "表现正常",
       "source": "manual",
       "updated_at": "2026-12-17T18:01:24.819Z",
+      "locked": false
+    },
+    "4931120": {
+      "name": "云霄一刻 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "4965860": {
+      "name": "PROJECT ZIRCON ： 一款 Roguelike 卡牌游戏",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:31.946Z",
       "locked": false
     },
     "4967630": {
@@ -6272,16 +9818,52 @@
       "updated_at": "2026-12-17T13:34:41.327Z",
       "locked": false
     },
+    "4984590": {
+      "name": "恐怖麻将",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.463Z",
+      "locked": false
+    },
     "4992280": {
       "name": "闹鬼爪子 试玩版",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4992790": {
+      "name": "全世界等我开饭！",
+      "source": "heybox",
+      "updated_at": "2026-12-19T19:07:46.797Z",
+      "locked": false
+    },
     "5005680": {
       "name": "猫扑克",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5030990": {
+      "name": "拼图巡游 第1期月度扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.769Z",
+      "locked": false
+    },
+    "5053820": {
+      "name": "拟声派对",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "5057590": {
+      "name": "划桨大冒险 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "5066010": {
+      "name": "群尸来压境",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.348Z",
       "locked": false
     },
     "5084260": {
@@ -6308,10 +9890,148 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "5088440": {
+      "name": "再拆亿包！",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:54.447Z",
+      "locked": false
+    },
+    "5099290": {
+      "name": "配音之夜：现场秀",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T17:00:38.051Z",
+      "locked": false
+    },
+    "5109550": {
+      "name": "全都看着我",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "5117550": {
+      "name": "一起放屁",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "5166100": {
+      "name": "疗爆HELAX Demo",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:17.101Z",
+      "locked": false
+    },
+    "5191480": {
+      "name": "墓地蹦蹦跳！ 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "5206350": {
+      "name": "高三最后300天",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.502Z",
+      "locked": false
+    },
     "5228920": {
       "name": "一砖一瓦：整理小镇",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "5237940": {
+      "name": "一本正经的水豚",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.335Z",
+      "locked": false
+    },
+    "5239310": {
+      "name": "全都看着我 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "5242330": {
+      "name": "五格方块",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:55.826Z",
+      "locked": false
+    },
+    "5245810": {
+      "name": "铸剑大师",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.215Z",
+      "locked": false
+    },
+    "5246700": {
+      "name": "隐蔽阵地",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:01.017Z",
+      "locked": false
+    },
+    "5253000": {
+      "name": "五格方块 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.335Z",
+      "locked": false
+    },
+    "5258340": {
+      "name": "百万金币",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5259390": {
+      "name": "眼力大考验：不许用尺",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:33.875Z",
+      "locked": false
+    },
+    "5269510": {
+      "name": "借骨",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.335Z",
+      "locked": false
+    },
+    "5275590": {
+      "name": "尘土镇",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:18.541Z",
+      "locked": false
+    },
+    "5290860": {
+      "name": "魔界战记DISGAEA 7 - 新剧情：复仇老鼠与迷路女孩篇",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:38:03.153Z",
+      "locked": false
+    },
+    "5323650": {
+      "name": "魔法觉醒：英雄战歌",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.510Z",
+      "locked": false
+    },
+    "5324770": {
+      "name": "红尘仙途：师兄好猛",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.039Z",
+      "locked": false
+    },
+    "5324790": {
+      "name": "超能集结：守护家园",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:49.710Z",
+      "locked": false
+    },
+    "5325160": {
+      "name": "密室逃脱模拟器：博物馆 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:34:35.452Z",
+      "locked": false
+    },
+    "5326270": {
+      "name": "黎明空战 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
       "locked": false
     },
     "5335510": {
@@ -6320,16 +10040,136 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "5354180": {
+      "name": "严阵以待：第五道门",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T13:20:31.489Z",
+      "locked": false
+    },
+    "5378110": {
+      "name": "再割一片草坪",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5379990": {
+      "name": "天道绘卷——修仙地图模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.898Z",
+      "locked": false
+    },
+    "5382080": {
+      "name": "他的伞是干的",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:51.596Z",
+      "locked": false
+    },
+    "5394830": {
+      "name": "小矮人，谁让你爬的？",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5396720": {
+      "name": "米卡·阿玛莉亚编年史",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
     "5413320": {
       "name": "银牌服务：豪华自助餐厅整理模拟器",
       "source": "heybox",
       "updated_at": "2026-12-17T13:34:41.813Z",
       "locked": false
     },
+    "5415420": {
+      "name": "阿道夫·希特勒 后室",
+      "source": "heybox",
+      "updated_at": "2026-12-21T16:35:28.633Z",
+      "locked": false
+    },
+    "5427360": {
+      "name": "拉米拉米",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:02:59.596Z",
+      "locked": false
+    },
+    "5431780": {
+      "name": "自我深潜",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:16.450Z",
+      "locked": false
+    },
+    "5436890": {
+      "name": "周天行异录",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:48.915Z",
+      "locked": false
+    },
+    "5455340": {
+      "name": "拳破高墙",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5458210": {
+      "name": "他们如何建造金字塔",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:45.961Z",
+      "locked": false
+    },
+    "5467120": {
+      "name": "装备大师",
+      "source": "heybox",
+      "updated_at": "2026-12-18T10:12:46.262Z",
+      "locked": false
+    },
+    "5472970": {
+      "name": "老鼠游戏 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:37:30.450Z",
+      "locked": false
+    },
+    "5477030": {
+      "name": "地府模拟器",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:50.741Z",
+      "locked": false
+    },
+    "5493690": {
+      "name": "拉米拉米 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:03:17.045Z",
+      "locked": false
+    },
+    "5512760": {
+      "name": "大国崛起：1945",
+      "source": "heybox",
+      "updated_at": "2026-12-18T21:33:21.770Z",
+      "locked": false
+    },
     "5532790": {
       "name": "失落城堡2：武器扩展包 - 铁拳与利爪",
       "source": "heybox",
       "updated_at": "2026-12-17T13:34:41.945Z",
+      "locked": false
+    },
+    "5533080": {
+      "name": "龙之剑:觉醒 - 服装：兔子秘书的秘密",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:47:18.219Z",
+      "locked": false
+    },
+    "5533090": {
+      "name": "龙之剑:觉醒 - 服装：粉红兔子之夜",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:47:18.204Z",
+      "locked": false
+    },
+    "5533100": {
+      "name": "龙之剑:觉醒 - 服装：红兔子的误会",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:47:18.308Z",
       "locked": false
     },
     "5533390": {
@@ -6344,6 +10184,18 @@
       "updated_at": "2026-12-17T18:02:29.675Z",
       "locked": false
     },
+    "5543750": {
+      "name": "费尼莫尔·菲尔莫尔三部曲",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5546650": {
+      "name": "希拉曼之战",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-21T16:38:19.758Z",
+      "locked": false
+    },
     "5563270": {
       "name": "球场焕新",
       "source": "manual",
@@ -6354,6 +10206,60 @@
       "name": "贴我头上",
       "source": "manual",
       "updated_at": "2026-12-14T12:09:02.273Z",
+      "locked": false
+    },
+    "5617490": {
+      "name": "万圣节小店大扫除 原声带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5625320": {
+      "name": "恐龙化石大挖掘",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5652480": {
+      "name": "龙之剑:觉醒 - 服装：蔚蓝之旅",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:47:18.313Z",
+      "locked": false
+    },
+    "5684650": {
+      "name": "DJMAX RESPECT V：V舞台 扩展包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5693470": {
+      "name": "纸人叁：明河城",
+      "source": "heybox",
+      "updated_at": "2026-12-17T19:27:33.765Z",
+      "locked": false
+    },
+    "5699730": {
+      "name": "快切断直播！",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5711280": {
+      "name": "吸血鬼派对",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T21:33:11.998Z",
+      "locked": false
+    },
+    "5714630": {
+      "name": "蜜丝蒂的水晶数织：猫咪咖啡馆 内容包",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-18T20:58:26.270Z",
+      "locked": false
+    },
+    "5771070": {
+      "name": "幸运淘货记",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-19T19:07:57.335Z",
       "locked": false
     },
     "5868310": {
