@@ -32,6 +32,10 @@ export async function testLibrarySearch(launcher, ui, api) {
       found,
     );
   await match(true);
+  await launcher.evaluate(() => {
+    uiStore.currentAppFilter.searchSuggestions = new Set([999]);
+  });
+  await match(true);
   const expectDefaultSort = () =>
     launcher.waitForFunction(
       (name) => appStore.m_mapApps.get(220).sort_as === name,
@@ -41,6 +45,14 @@ export async function testLibrarySearch(launcher, ui, api) {
   assert.deepEqual(await launcher.evaluate(() => appStore.batches), [
     [220, 400],
   ]);
+  await launcher.evaluate(() => {
+    const current = appStore.m_mapApps.get(220);
+    appStore.m_mapApps.set(220, {
+      ...current,
+      sort_as: "half life 2",
+    });
+  });
+  await expectDefaultSort();
   await launcher.evaluate(
     () => (uiStore.currentAppFilter.searchText = "独立昵称"),
   );

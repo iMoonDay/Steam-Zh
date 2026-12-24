@@ -15,7 +15,7 @@
     });
     return;
   }
-  // Match the displayed game, never the player's name or custom status.
+  // Match the exact game or rich presence field, never a nickname or free-form status.
   function titleId(props, kind, name) {
     if (kind === "list") {
       const item = props.item;
@@ -91,6 +91,29 @@
       return;
     }
   }
+  function achievementInfo({target,detail}){
+    const key=Object.keys(target).find(k=>k.startsWith("__reactFiber$"));
+    if(typeof detail!=="string")return;
+    const [field,original]=JSON.parse(detail);
+    if(!["strName","strDescription"].includes(field))return;
+    const keyName=field==="strName"?"name":"description";
+    let achievement;
+    for(let f=target[key];f;f=f.return){
+      const props=f.stateNode?.props??f.memoizedProps;
+      if(!props)continue;
+      const a=props.achievement??props.achievementInfo;
+      if(a){
+        if(props.hidden || (a[field]??a[keyName])?.trim()!==original)return;
+        achievement=a;
+      }
+      if(!achievement)continue;
+      const appId=props.appid??props.appId??props.unAppID??props.app?.appid??achievement.strImage?.match(/\/apps\/(\d+)\//)?.[1];
+      if(!appId)continue;
+      target.dispatchEvent(new CustomEvent("steam-zh:achievement",{detail:JSON.stringify({appId:String(appId),apiName:achievement.strID??achievement.api_name})}));
+      return;
+    }
+  }
+  document.addEventListener("steam-zh:read-achievement",achievementInfo,true);
   document.addEventListener("steam-zh:read-title-id", readTitleId, true);
   // The desktop can render before the first full catalog scan.
   document.addEventListener("steam-zh:read-branch", ({ detail: id }) => {
@@ -127,6 +150,12 @@
     }
     return membership;
   }
+  document.addEventListener("steam-zh:read-installation",()=>{
+    const apps=window.appStore?.allApps;
+    if(!apps)return;
+    const ids=apps.filter(a=>a?.app_type===1&&a.local_per_client_data?.installed===true&&!a.BIsModOrShortcut?.()&&Number.isSafeInteger(a.appid)&&a.appid>0&&a.appid<=4294967295).map(a=>String(a.appid));
+    document.dispatchEvent(new CustomEvent("steam-zh:installed",{detail:JSON.stringify(ids)}));
+  });
   document.addEventListener("steam-zh:read-catalog", () => {
     const apps = window.appStore?.allApps;
     if (!apps?.length) return;
@@ -165,7 +194,7 @@
     if (!popups) return;
     for (const popup of popups) {
       if (
-        !/^(?:SP Desktop|SP BPM|PopupWindow|ModalDialog|friendslist|ChatWindow|desktopoverlay|gamepadoverlay|contextmenu)(?:_|$)/i.test(
+        !/^(?:Achievements|SP Desktop|SP BPM|PopupWindow|ModalDialog|friendslist|ChatWindow|desktopoverlay|gamepadoverlay|contextmenu)(?:_|$)/i.test(
           popup.m_strName,
         )
       )
@@ -175,6 +204,7 @@
       if (view.opener !== window) continue;
       try {
         if (view.origin !== location.origin) continue;
+        view.document.addEventListener("steam-zh:read-achievement",achievementInfo,true);
         view.document.addEventListener(
           "steam-zh:read-title-id",
           readTitleId,

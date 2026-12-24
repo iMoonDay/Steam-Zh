@@ -4,7 +4,7 @@ import { seriesName } from "../../shared/glossary.js";
 export function editGlossary(entries, modal, call) {
   modal(
     "个人术语表",
-    `<p>AI 请求仅附带当前原名匹配的原文和首选译法。</p>
+    `<p>AI 请求仅附带当前内容匹配的原文和首选译法。</p>
     <div id="terms"></div>
     <button type="button" id="addTerm">${icon("plus")}添加术语</button>`,
     "保存",
@@ -70,7 +70,7 @@ export function unifySeries({ rows, glossary }, modal, call) {
         (el) => items[el.value],
       );
       await call("unifyNames", { items: chosen });
-      return "已统一 " + chosen.length + " 款游戏的译名";
+      return "已统一 " + chosen.length + " 条的译名";
     },
   );
 }

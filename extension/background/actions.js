@@ -1,3 +1,4 @@
+import {forAchievements,achievementFormat,parseDictionary,parseAchievementEntries} from "./achievement-library.js";
 import { state, write, backup } from "./db.js";
 import { configuredGameLinks } from "../shared/game-links.js";
 import {
@@ -55,10 +56,10 @@ export async function reorderLibraries(ids) {
         ids.length === Object.keys(s.libs).length &&
         new Set(ids).size === ids.length &&
         ids.every((id) => typeof id === "string" && Object.hasOwn(s.libs, id)),
-      "译名库列表已更新，请重新排序。",
+      "翻译源列表已更新，请重新排序。",
     );
     return { settings: { libraryOrder: ids } };
-  }, { action: "调整译名库优先级" });
+  }, { action: "调整翻译源优先级" });
   notify();
 }
 
@@ -90,7 +91,7 @@ function libraryCounts(lib, entries) {
 export function snapshot() {
   const list = libraryList(state.libs, state.settings.libraryOrder);
   const sources = list.filter(isLookupSource);
-  const libs = list.filter((l) => l.enabled);
+  const libs = list.filter((l) => l.enabled && !forAchievements(l));
   const targets = libs.filter(
     (lib) => lib.access === "auth_write" && state.credentials[lib.id],
   );
@@ -172,12 +173,13 @@ export async function saveLibrary(input, remove = false) {
     notify();
     return { id };
   }
+  const achievementEntries=forAchievements(input)&&input.platform==="local"&&input.names!==undefined?await parseAchievementEntries(input.names):undefined;
   let refresh = false;
   let isOnline;
   await write(({ libs, prefs, credentials, settings }) => {
     checkIdle(id);
     const old = Object.hasOwn(libs, id) ? libs[id] : null;
-    check(!input.id || old, "译名库不存在");
+    check(!input.id || old, "翻译源不存在");
     const platform = input.platform ?? old?.platform;
     check(
       !old ||
@@ -212,6 +214,11 @@ export async function saveLibrary(input, remove = false) {
       revision: crypto.randomUUID(),
       order: old?.order ?? Date.now(),
     };
+    if(!old&&forAchievements(input)){
+      check(!isOnline,"成就词典需要本地或仓库来源");
+      lib.content="achievements";
+    }
+    check(!old||input.content===undefined||forAchievements(old)===forAchievements(input),"不能更改已有词典的内容类型");
     const patch = { libs: { [id]: lib } };
     if (!old)
       patch.settings = {
@@ -237,7 +244,8 @@ export async function saveLibrary(input, remove = false) {
       patch.credentials = { [id]: auth };
       Object.assign(lib, config, { entries: {} });
     } else if (platform === "local") {
-      lib.entries =
+      if(forAchievements(lib))lib.entries=achievementEntries??old?.entries??{};
+      else lib.entries =
         input.names === undefined && old
           ? old.entries
           : localEntries(input.names, old?.entries);
@@ -307,7 +315,7 @@ export async function saveLibrary(input, remove = false) {
         (prefs.schedule !== "manual" || !!lib.autoPushSince);
     }
     return patch;
-  }, { action: remove ? "删除译名库" : input.id ? "修改译名库" : "添加译名库" });
+  }, { action: remove ? "删除翻译源" : input.id ? "修改翻译源" : "添加翻译源" });
   if (isOnline) {
     cancel(false);
     await resetSource(id);
@@ -357,6 +365,7 @@ function copyLibrary(s, lib) {
     name: lib.name.slice(0, 508) + "（副本）",
     platform,
     enabled: false,
+    ...(forAchievements(lib)&&{content:"achievements"}),
     entries: {},
   };
   if (platform === "local") copy.entries = libraryEntries(s, lib);
@@ -382,7 +391,7 @@ function copyLibrary(s, lib) {
 
 function getLibrary(s, id, allowLocal = false) {
   const lib = typeof id === "string" && Object.hasOwn(s.libs, id) && s.libs[id];
-  check(lib, "译名库不存在");
+  check(lib, "翻译源不存在");
   check(
     allowLocal || online(lib) || remoteLibrary(lib),
     "仅在线来源和远程仓库有缓存",
@@ -396,12 +405,12 @@ export function libraryCache(id) {
 
 export async function manageLibrary(action, id, revision) {
   const labels = {
-    copyLibrary: "复制译名库",
-    clearCache: "清空译名库缓存",
+    copyLibrary: "复制翻译源",
+    clearCache: "清空翻译源缓存",
     generateLocal: "生成本地词典",
     convertLocal: "转为本地词典",
   };
-  check(Object.hasOwn(labels, action), "未知译名库操作");
+  check(Object.hasOwn(labels, action), "未知翻译源操作");
   await write(
     (s) => {
       const lib = getLibrary(s, id, action === "copyLibrary");
@@ -416,6 +425,7 @@ export async function manageLibrary(action, id, revision) {
           return insertLibrary(
             s,
             {
+              ...(forAchievements(lib)&&{content:"achievements"}),
               name: name.slice(0, 506) + "（本地词典）",
               platform: "local",
               enabled: false,
@@ -425,7 +435,7 @@ export async function manageLibrary(action, id, revision) {
           );
       }
       checkIdle(id);
-      check(!syncing(lib), "正在同步译名库，请稍后重试。");
+      check(!syncing(lib), "正在同步翻译源，请稍后重试。");
       // A new revision invalidates pending previews and stale lookup results.
       const next = { ...lib, revision: crypto.randomUUID() };
       const patch = { libs: { [id]: next } };
@@ -439,6 +449,7 @@ export async function manageLibrary(action, id, revision) {
           priority,
           platform: "local",
           entries,
+          ...(forAchievements(lib)&&{content:"achievements"}),
           revision: next.revision,
         };
         patch.credentials = removeCredentials(lib);
@@ -471,6 +482,19 @@ export async function manageLibrary(action, id, revision) {
 }
 
 export async function importLibrary(file, name, id) {
+  if(file?.format===achievementFormat){
+    const entries=await parseDictionary({content:"achievements"},file);
+    const count=Object.keys(entries).length;
+    check(count,"词典没有成就译文");
+    await write(s=>{
+      if(id===undefined)return insertLibrary(s,{name:title(file.libraryName||name),platform:"local",content:"achievements",entries,enabled:true});
+      const lib=s.libs[id];
+      check(forAchievements(lib)&&lib.platform==="local","只能合并到成就本地词典");
+      return {libs:{[id]:{...lib,entries:{...lib.entries,...entries},revision:crypto.randomUUID()}}};
+    },{backupLabel:"导入成就翻译源"});
+    notify();return {count};
+  }
+  check(!forAchievements(state.libs[id]),"请选择成就词典文件");
   const steamBuff = file?.type === "steam-buff-names";
   const entries = steamBuff ? parseSteamBuff(file) : parseFile(file);
   const count = Object.keys(entries).length;
@@ -485,7 +509,7 @@ export async function importLibrary(file, name, id) {
     return {
       libs: { [id]: { ...lib, entries: { ...lib.entries, ...entries } } },
     };
-  }, { backupLabel: `导入译名库「${name}」` });
+  }, { backupLabel: `导入翻译源「${name}」` });
   notify();
   return { count, skipped: steamBuff ? file.items.length - count : 0 };
 }
@@ -523,7 +547,7 @@ export async function importFile(file, name) {
 }
 
 export async function selectSource(id, library, smartKey) {
-  check(validId(id) && typeof library === "string", "译名来源无效");
+  check(validId(id) && typeof library === "string", "翻译来源无效");
   await write((s) => {
     check(hasRecord(s, id), "游戏记录已更新，请刷新页面后重试。");
     check(s.rules[id]?.mode !== "locked", "请先解锁译名");
@@ -542,7 +566,7 @@ export async function selectSource(id, library, smartKey) {
         },
       },
     };
-  }, { action: library === "original" ? "使用游戏原名" : "切换译名来源" });
+  }, { action: library === "original" ? "保留原文" : "切换翻译来源" });
   notify([id]);
 }
 
@@ -586,7 +610,7 @@ export async function batch(ids, action, name, bulk = false) {
   check(Array.isArray(ids) && ids.length && ids.every(validId), "无效的 AppID");
   const result = { ok: 0, skipped: 0, failed: 0 };
   if (action === "refresh" || action === "fill") {
-    check(canQuery(state), "请关闭离线模式并启用至少一个在线译名库。");
+    check(canQuery(state), "请关闭离线模式并启用至少一个在线翻译源。");
     if (bulk)
       await write((s) => {
         const keys = Object.fromEntries(
@@ -705,12 +729,12 @@ export async function batch(ids, action, name, bulk = false) {
         action:
           (bulk ? "批量" : "") +
           {
-            manual: "修改手动译名",
-            clearManualName: "清除手动译名",
-            lock: "锁定译名",
-            unlock: "解锁译名",
+            manual: "修改手动翻译",
+            clearManualName: "清除手动翻译",
+            lock: "锁定译文",
+            unlock: "解锁译文",
             auto: "恢复自动选择",
-            original: "使用游戏原名",
+            original: "保留原文",
           }[action],
       },
     );

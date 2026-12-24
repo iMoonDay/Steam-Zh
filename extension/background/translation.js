@@ -21,7 +21,7 @@ function editable(s, id, allowOriginal = false) {
   check(
     s.rules[id]?.mode !== "locked" &&
       (allowOriginal || s.rules[id]?.mode !== "original"),
-    "游戏已锁定或已选择游戏原名",
+    "条目已锁定或已选择保留原名",
   );
 }
 
@@ -32,7 +32,7 @@ function previewRow(s, id, entries, patch, allowOriginal = false) {
     const lib = s.libs[library];
     check(
       online(lib) && lib.enabled && lib.revision === revision,
-      "译名库已变更，请重新查询。",
+      "翻译源已变更，请重新查询。",
     );
     const store = (patch[storeFor(lib.platform)] ??= {});
     store[cacheKey(lib, id)] = entry;
@@ -42,7 +42,7 @@ function previewRow(s, id, entries, patch, allowOriginal = false) {
 
 export async function previewNames(id, report, allowOriginal = false) {
   editable(state, id, allowOriginal);
-  check(canQuery(state), "暂无可用的在线译名库");
+  check(canQuery(state), "暂无可用的在线翻译源");
   const entries = [];
   await lookup(id, "refresh", report, entries);
   const { candidates, error, choice } = previewRow(

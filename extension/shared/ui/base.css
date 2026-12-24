@@ -1,0 +1,99 @@
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  transition:
+    color var(--ease),
+    background-color var(--ease),
+    border-color var(--ease);
+}
+button,
+.search,
+input:not([type="checkbox"], [type="radio"]),
+textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 40px;
+  padding: var(--sm) var(--md);
+}
+button,
+label:has(input[type="checkbox"]),
+input[type="checkbox"] {
+  cursor: pointer;
+}
+button {
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: 500;
+}
+button:enabled:hover {
+  background: var(--hover);
+  color: var(--accent);
+  border-color: #bcdccd;
+}
+button:disabled {
+  opacity: 0.44;
+  cursor: default;
+}
+button.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: white;
+}
+button.primary:enabled:hover {
+  color: white;
+  background: var(--accent-hover);
+  border-color: transparent;
+}
+button.primary.danger {
+  background: var(--danger);
+}
+button.primary.danger:enabled:hover {
+  background: #982b27;
+}
+button.icon {
+  padding: 0;
+  width: 32px;
+  min-height: 32px;
+  flex: none;
+  color: var(--muted);
+  border: none;
+  background: transparent;
+}
+button.icon:enabled:hover {
+  color: var(--accent);
+  background: var(--selected);
+}
+
+svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  flex: none;
+  vertical-align: middle;
+}
+.search {
+  flex: 1;
+  color: var(--muted);
+  padding: 0 var(--md);
+}
+.search input[type="search"] {
+  border: 0;
+  min-height: 0;
+  padding: 0;
+  outline: 0;
+  flex: 1;
+  color: var(--text);
+}
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent);
+}

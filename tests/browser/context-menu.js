@@ -198,7 +198,7 @@ export async function testContextMenu(page, worker, api) {
       nodes
         .filter((node) => node.role?.value === "menuitem")
         .map((node) => node.name.value),
-      ["编辑", "汉化", "管理中心"],
+      ["编辑", "汉化", "拉取成就", "管理中心"],
     );
     await page.keyboard.press("ArrowRight");
     const focused = (
@@ -223,7 +223,7 @@ export async function testContextMenu(page, worker, api) {
     assert.equal(await visibleControl(session, "#clearInEditor"), true);
     await click("#clearInEditor");
     assert.equal(
-      await valueControl(session, '[aria-label="手动译名"]'),
+      await valueControl(session, '[aria-label="手动翻译"]'),
       "Half-Life 2",
     );
     assert.equal(await page.locator("span").first().textContent(), "待清除");
@@ -238,7 +238,7 @@ export async function testContextMenu(page, worker, api) {
     assert.equal(await visibleControl(session, "#clearInEditor"), true);
     await click("#clearInEditor");
     assert.equal(
-      await valueControl(session, '[aria-label="手动译名"]'),
+      await valueControl(session, '[aria-label="手动翻译"]'),
       "Half-Life 2",
     );
     assert.equal(await page.locator("span").first().textContent(), "半条命2");
@@ -283,7 +283,7 @@ export async function testContextMenu(page, worker, api) {
     const portal = (await api("snapshot")).rows.find((r) => r.id === "400");
     assert.equal(portal.mode, "auto");
     assert.equal(portal.choice.name, "传送门");
-    console.log("Three-item menu, native bypass, redraw and Enter save OK");
+    console.log("Game name and achievement menu, native bypass, redraw and Enter save OK");
   } finally {
     await worker.evaluate(() => {
       chrome.tabs.query = globalThis.savedQuery;

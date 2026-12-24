@@ -12,9 +12,10 @@ export function selectionActions(state) {
       offline || state.job?.done < state.job?.total,
     ],
     ["refresh", "refresh-cw", "刷新", offline],
+    ["pullAchievements","download","拉取成就",state.prefs.offline||!state.prefs.textGroups.length],
     ["lock", "lock-keyhole", "锁定"],
     ["unlock", "lock-keyhole-open", "解锁"],
-    ["original", "gamepad-2", "使用游戏原名"],
+    ["original", "gamepad-2", "保留原名"],
     ["download", "download", "导出所选"],
     ["deleteGames", "trash-2", "删除本地记录"],
     ["clear", "x", "取消选择"],
@@ -94,7 +95,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
       (row.manualName
         ? item("clearManualName", "trash-2", "清除手动译名")
         : "") +
-      item("sources", "library-big", "译名来源", row.mode === "locked") +
+      item("sources", "library-big", "翻译来源", row.mode === "locked") +
       item(
         "auto",
         "rotate-ccw",
@@ -108,8 +109,8 @@ export function gameMenu(rows, menu, selected, getState, execute) {
         ? item("links", "globe", "相关链接")
         : "") +
       item("copy", "file-json", "复制") +
-      `<hr><small>${batch ? "已选 " + selected.size + " 款游戏" : "当前游戏"}</small>` +
-      group.slice(0, 6).join("") +
+      `<hr><small>${batch ? "已选 " + selected.size + " 条" : "当前条目"}</small>` +
+      group.slice(0, -2).join("") +
       "<hr>" +
       item(
         "toggleRow",
@@ -117,9 +118,9 @@ export function gameMenu(rows, menu, selected, getState, execute) {
         selected.has(row.id) ? "取消选中此项" : "选中此项",
       ) +
       item("selectAll", "list-checks", "全选筛选结果") +
-      group[7] +
+      group.at(-1) +
       "<hr>" +
-      group[6]
+      group.at(-2)
     );
   }
   function linkItem([label, url, formats], index) {
@@ -160,7 +161,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
         .join("");
     if (page === "copy")
       return (
-        item("copyName", "languages", "复制中文译名", !row.choice) +
+        item("copyName", "languages", "复制译名", !row.choice) +
         item("copyOriginal", "gamepad-2", "复制原名", !row.original) +
         item("copyId", "file-json", "复制 AppID") +
         item("copyLink", "globe", "复制商店链接")

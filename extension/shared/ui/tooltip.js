@@ -1,4 +1,6 @@
-export function tooltips(tip) {
+globalThis.steamTooltips = function (tip, root = document, signal) {
+  const doc = tip.ownerDocument;
+  const view = doc.defaultView;
   let anchor, timer;
   const observer = new ResizeObserver(() => {
     if (anchor && !anchor.getClientRects().length) hide();
@@ -14,13 +16,12 @@ export function tooltips(tip) {
 
   function show() {
     if (!anchor.getClientRects().length || !anchor.dataset.tip) return hide();
-    const host = anchor.closest("dialog") || document.body;
-    if (tip.parentElement !== host) host.append(tip);
+    const host = anchor.closest("dialog") || (root === doc ? doc.body : root);
+    if (tip.parentNode !== host) host.append(tip);
     tip.textContent = anchor.dataset.tip;
     anchor.setAttribute("aria-describedby", tip.id);
     const rect = anchor.getBoundingClientRect();
-    const { clientWidth: width, clientHeight: height } =
-      document.documentElement;
+    const { clientWidth: width, clientHeight: height } = doc.documentElement;
     const above = rect.top - 14;
     const below = height - rect.bottom - 14;
     tip.style.maxHeight = Math.max(above, below) + "px";
@@ -54,26 +55,26 @@ export function tooltips(tip) {
     anchor = next;
     timer = setTimeout(show, 400);
   }
-  document.addEventListener("pointerover", enter);
-  document.addEventListener("pointerout", (e) => {
+  root.addEventListener("pointerover", enter);
+  root.addEventListener("pointerout", (e) => {
     if (!anchor || (e.target !== tip && !anchor.contains(e.target))) return;
     if (anchor.contains(e.relatedTarget) || e.relatedTarget === tip) return;
     clearTimeout(timer);
     // Leave time to cross the gap and scroll a long message.
     timer = setTimeout(hide, 180);
   });
-  document.addEventListener("focusin", (e) => {
+  root.addEventListener("focusin", (e) => {
     if (e.target.matches(":focus-visible")) enter(e);
   });
-  document.addEventListener("focusout", hide);
-  document.addEventListener(
+  root.addEventListener("focusout", hide);
+  root.addEventListener(
     "pointerdown",
     (e) => {
       if (e.target !== tip) hide();
     },
     true,
   );
-  document.addEventListener(
+  root.addEventListener(
     "keydown",
     (e) => {
       if (e.key === "Escape" && tip.matches(":popover-open"))
@@ -82,13 +83,14 @@ export function tooltips(tip) {
     },
     true,
   );
-  document.addEventListener(
+  root.addEventListener(
     "scroll",
     (e) => {
       if (e.target !== tip) hide();
     },
     true,
   );
-  window.addEventListener("resize", hide);
-  window.addEventListener("blur", hide);
-}
+  view.addEventListener("resize", hide, { signal });
+  view.addEventListener("blur", hide, { signal });
+  signal?.addEventListener("abort", hide, { once: true });
+};

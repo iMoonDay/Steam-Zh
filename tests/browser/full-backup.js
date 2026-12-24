@@ -37,6 +37,8 @@ try {
   });
   await api("edit", { id: "220", action: "manual", name: "半条命 2" });
   await api("batch", { ids: ["220"], action: "lock" });
+  const item = {kind:"achievement.name",appId:"220",original:"First Blood"};
+  await api("textEdit",{items:[item],translation:"第一滴血",locked:true});
   await api("organize", {
     id: "220",
     value: { aliases: ["别名"], sortName: "HL2" },
@@ -132,6 +134,7 @@ try {
     "libraries.json",
     "manifest.json",
     "settings.json",
+    "texts.json",
   ]);
   assert.ok(!buffer.includes("fixture-token"));
   assert.equal(
@@ -142,6 +145,7 @@ try {
   const standaloneFiles = [];
   for (const part of [
     "settings",
+    "texts",
     "games",
     "backups",
     "libraries",
@@ -177,6 +181,7 @@ try {
     });
   }
   await api("deleteGames", { ids: ["220"] });
+  await api("textEdit",{items:[item],translation:"另一译文"});
   await api("edit", { id: "400", action: "manual", name: "恢复后消失" });
   const changed = await read();
   const gameLogs = async () => (await api("queryLogs", { appId: "400" })).rows;
@@ -374,6 +379,7 @@ try {
   });
   for (const key of [
     "games",
+    "texts",
     "settings",
     "libraries",
     "backups",

@@ -18,7 +18,9 @@
     const extra = ids.filter((id) => !native.has(id));
     if (
       extra.length === additions.size &&
-      extra.every((id) => additions.has(id))
+      extra.every(
+        (id) => additions.has(id) && filter.searchSuggestions.has(id),
+      )
     )
       return;
     additions = new Set(extra);
@@ -33,7 +35,16 @@
       additions = new Set();
     }
     const text = filter?.searchText || "";
-    if (!force && text === previousText) return;
+    // Steam may replace its suggestion set while the query stays unchanged
+    // (notably when a newly registered game finishes loading). Reapply our
+    // matches when that replacement dropped an extension suggestion.
+    if (
+      !force &&
+      text === previousText &&
+      (!additions.size ||
+        [...additions].every((id) => filter.searchSuggestions?.has(id)))
+    )
+      return;
     previousText = text;
     if (!text) {
       if (additions.size) suggest([]);
@@ -89,7 +100,7 @@
     if (searchEnabled)
       poll = setInterval(() => search(), document.hidden ? 750 : 150);
     if (sortEnabled)
-      sortPoll = setInterval(updateSort, document.hidden ? 6000 : 1500);
+      sortPoll = setInterval(updateSort, document.hidden ? 6000 : 250);
   }
   document.addEventListener("visibilitychange", () => {
     if (stopped) return;

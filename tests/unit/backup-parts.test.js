@@ -35,7 +35,7 @@ function sample(id) {
   data.credentials = { demo: { key: id } };
   return data;
 }
-test("all 31 combinations preserve non-selected sections, including shared stores", async () => {
+test("all section combinations preserve non-selected sections, including shared stores", async () => {
   const local = sample("111"),
     backup = sample("222");
   const before = splitData(local, keys),
@@ -44,7 +44,7 @@ test("all 31 combinations preserve non-selected sections, including shared store
     { sections: source, created: "2026-12-15", databaseVersion: 15 },
     "plain",
   );
-  for (let bits = 1; bits < 32; bits++) {
+  for (let bits = 1; bits < 2 ** keys.length; bits++) {
     const parts = keys.filter((_, i) => bits & (1 << i));
     const { sections } = await unpackBackup(blob, parts);
     assert.deepEqual(Object.keys(sections), parts);

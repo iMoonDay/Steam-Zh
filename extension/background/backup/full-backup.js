@@ -1,3 +1,6 @@
+import {forAchievements,parseAchievementEntries} from "../achievement-library.js";
+import {cleanSections} from "../achievement-migration.js";
+import { textPreference, validateText } from "../../shared/texts.js";
 import { validSmartKey } from "../../shared/recommendations.js";
 import {
   record,
@@ -36,7 +39,7 @@ import {
 const object = (value) =>
   value !== null && typeof value === "object" && !Array.isArray(value);
 const invalid = "备份数据不完整或格式错误";
-// v17 only adds local logs. The portable file schema remains v16.
+// New content uses an optional section. Keep reading v16 archives.
 const databaseVersion = 16;
 
 function inspect(snapshot) {
@@ -74,11 +77,16 @@ function inspect(snapshot) {
     "rules",
   ])
     check(Object.keys(data[name] ?? {}).every(validId), invalid);
-  for (const [id, lib] of Object.entries(data.libs ?? {}))
+  for (const [id, row] of Object.entries(data.texts ?? {})) validateText(row, id);
+  for (const copy of Object.values(data.backups ?? {}))
+    for (const [id,row] of Object.entries(copy?.undo?.texts ?? {})) if(row !== null) validateText(row,id);
+  for (const [id, lib] of Object.entries(data.libs ?? {})) {
+    if (lib.textGroups !== undefined) textPreference("textGroups", lib.textGroups);
     check(
       lib.id === id && id !== "manual" && id !== "smart" && typeof lib.name === "string",
       invalid,
     );
+  }
   for (const entry of Object.values(data.manual ?? {}))
     check(typeof entry.name === "string" && entry.name.trim(), invalid);
   for (const rule of Object.values(data.rules ?? {})) {
@@ -195,6 +203,16 @@ async function backupRequest({
       password,
     );
   }
+  cleanSections(snapshot.sections);
+  for(const l of Object.values(snapshot.sections?.libraries?.libs??{})){
+    if(forAchievements(l)){
+      check(["local","github","gitee"].includes(l.platform),invalid);
+      l.entries=await parseAchievementEntries(l.entries);
+    }
+  }
+  // Importing a backup must never enable paid background requests.
+  if (snapshot.sections?.settings?.settings?.default)
+    snapshot.sections.settings.settings.default.autoTranslateAchievements = false;
   const summary = inspect(snapshot);
   if (action === "list") return snapshot;
   const { sections, status } = snapshot;
@@ -209,7 +227,7 @@ async function backupRequest({
           ["手动指定", Object.keys(libs.manual).length],
           ...libraryList(libs.libs, libs.settings.libraryOrder).map((lib) => [
             lib.name,
-            Object.values(sourceEntries(libs, lib)).filter((e) => e.name)
+            Object.values(sourceEntries(libs, lib)).filter((e) => e.name||e.translation)
               .length,
           ]),
         ]

@@ -8,7 +8,7 @@ function preview({ fields, object, fromName, toName }) {
     "指定来源",
     "生效译名",
     "名称",
-    "译名来源",
+    "翻译来源",
     "选择模式",
     "状态",
   ];
@@ -21,11 +21,11 @@ function preview({ fields, object, fromName, toName }) {
   const { field, kind } = change;
   const before = (field === "指定来源" && fromName) || change.before;
   const after = (field === "指定来源" && toName) || change.after;
-  const label = object === "译名库优先级"
+  const label = object === "翻译源优先级"
     ? field.replace(/^优先级 (?:›|·) 第 (\d+) 项$/, "第 $1 位")
-    : field === "名称" && object === "手动译名" ? object : field;
+    : field === "名称" && object === "手动翻译" ? object : field;
   const short = (s) => {
-    if (object === "译名库优先级") s = s.replace(/ \([^)]+\)$/, "");
+    if (object === "翻译源优先级") s = s.replace(/ \([^)]+\)$/, "");
     return s.length > 60 ? s.slice(0, 59) + "…" : s;
   };
   if (kind === "删除") return "删除" + label + "：" + short(before);
@@ -110,7 +110,7 @@ export function findLogs(
     ? "appId"
     : operation
       ? "operation"
-      : category
+      : category && category !== "翻译源"
         ? "category"
         : "time";
   const prefix = index === "time" ? [] : [appId || operation || category];
@@ -133,6 +133,8 @@ export function findLogs(
       const item = req.result;
       if (!item) return;
       const row = item.value;
+      // Read pre-v18 categories without rewriting stored audit records.
+      if (row.category === "译名库") row.category = "翻译源";
       scanned++;
       function advance(first) {
         // Rows of a commit have contiguous keys. Resume below the entire

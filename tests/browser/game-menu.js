@@ -127,11 +127,11 @@ export async function testGameMenu(ui, api, two) {
   await ui.locator("#rows .locked").waitFor({ state: "detached" });
   const more = ui.locator('[data-more="716002"]');
   await more.click();
-  assert.match(await menu.innerText(), /当前游戏/);
+  assert.match(await menu.innerText(), /当前条目/);
   await ui.keyboard.press("Escape");
   assert.ok(await more.evaluate((b) => b === document.activeElement));
   await open(716002);
-  assert.match(await menu.innerText(), /已选 2 款游戏/);
+  assert.match(await menu.innerText(), /已选 2 条/);
   await command("links").hover();
   await sub.getByText("小黑盒").waitFor();
   assert.equal(await sub.getByRole("menuitem").count(), 25);
@@ -170,7 +170,7 @@ export async function testGameMenu(ui, api, two) {
   await open(716002);
   await ui.screenshot({ path: "output/playwright/game-menu.png" });
   await command("deleteGames").click();
-  await ui.locator("dialog").filter({ hasText: "所选 2 款游戏" }).waitFor();
+  await ui.locator("dialog").filter({ hasText: "所选 2 条" }).waitFor();
   await ui.locator("dialog .cancel").click();
   await ui.setViewportSize({ width: 390, height: 580 });
   await open(716001);
@@ -209,7 +209,7 @@ export async function testGameMenu(ui, api, two) {
       secondary.x + secondary.width <= primary.x + 7,
   );
   await command("original").click();
-  await ui.locator("#rows .source-picker").filter({hasText: "游戏原名"}).nth(1).waitFor();
+  await ui.locator("#rows .source-picker").filter({hasText: "保留原名"}).nth(1).waitFor();
   assert.equal(await checked.count(), 0);
   await api("deleteGames", { ids: items.map((r) => r.id) });
   await ui.setViewportSize({ width: 1200, height: 844 });

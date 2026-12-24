@@ -8,7 +8,7 @@ function expectTitle(page, selector, title) {
   );
 }
 
-export async function testClientWindows(context) {
+export async function testClientWindows(context, api) {
   const launcher = await context.newPage();
   await launcher.goto("https://steamloopback.host/index.html");
   await launcher.evaluate(() => {
@@ -39,8 +39,18 @@ export async function testClientWindows(context) {
           is_ingame: true,
           m_unGamePlayedAppID: 400,
           GetCurrentGameName: () => "Portal",
+          HasCurrentGameRichPresence: () => true,
+          GetCurrentGameRichPresence() {
+            return this.rich;
+          },
+          rich: "In Main Menu",
         };
         props("#game", { persona });
+        props("#rich", { persona });
+        props("#notRich", { persona });
+        props("#externalRich", {
+          persona: { ...persona, is_in_nonsteam_game: true },
+        });
         props("#status", { persona });
         props("#shortcut", {
           persona: { ...persona, is_in_nonsteam_game: true },
@@ -87,10 +97,28 @@ export async function testClientWindows(context) {
       "friendslist_uid1",
       `<div class="_9lhfreYH7b4-">
       <div class="-rLUGeiOB5k-" id="game">Portal</div>
+      <div class="KzNkmPbkAaI-" id="rich">In Main Menu </div>
+      <div class="KzNkmPbkAaI-" id="notRich">In lobby</div>
+      <div class="UxdrnEX3kUU-" id="externalRich">In Main Menu</div>
       <div class="-rLUGeiOB5k-" id="status">Playing a custom map</div>
       <div class="-rLUGeiOB5k-" id="shortcut">Portal</div></div>`,
     );
     await expectTitle(friends, "#game", "传送门");
+    await expectTitle(friends, "#rich", "In Main Menu ");
+    await expectTitle(friends, "#notRich", "In lobby");
+    await expectTitle(friends, "#externalRich", "In Main Menu");
+    await friends.keyboard.down("AltRight");
+    await expectTitle(friends, "#rich", "In Main Menu ");
+    await friends.keyboard.up("AltRight");
+    await expectTitle(friends, "#rich", "In Main Menu ");
+    await friends.evaluate(() => {
+      const el = document.querySelector("#rich");
+      const data = el.__reactFiber$test.return.memoizedProps.persona;
+      data.rich = "Map: Valley | Mode: Survival";
+      el.textContent = data.rich;
+    });
+    await expectTitle(friends, "#rich", "Map: Valley | Mode: Survival");
+    assert.ok(!JSON.stringify(await api("textList")).includes("Valley"));
     assert.equal(
       await friends.locator("#status").textContent(),
       "Playing a custom map",

@@ -101,7 +101,7 @@ export async function testGameSelection(ui, api) {
   await press("Control+a");
   assert.equal(await count(), 11);
   await press("Delete");
-  await ui.locator("dialog").filter({ hasText: "所选 11 款游戏" }).waitFor();
+  await ui.locator("dialog").filter({ hasText: "所选 11 条" }).waitFor();
   await press("Escape");
   await press("Escape");
   await check();
@@ -190,7 +190,7 @@ export async function testGameSelection(ui, api) {
   assert.equal(
     await ui
       .locator("#rows .source-picker")
-      .filter({ hasText: "游戏原名" })
+      .filter({ hasText: "保留原名" })
       .count(),
     3,
   );

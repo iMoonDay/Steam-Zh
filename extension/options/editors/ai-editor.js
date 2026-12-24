@@ -1,3 +1,4 @@
+import { families } from "../../shared/texts.js";
 import { aiEndpoint, defaultAiPrompt } from "../../shared/model.js";
 import { escape as esc, icon, picker, setPickerValue } from "../view.js";
 
@@ -39,12 +40,12 @@ export const aiPresets = {
 
 export function editAiPrompt(prefs, modal, call) {
   modal(
-    "通用 AI 翻译提示词",
+    "应用名称提示词",
     `<div class="prompt-heading"><label for="globalAiPrompt">提示词（最多 4000 字）</label>
       <button type="button" id="resetGlobalPrompt">${icon("rotate-ccw")}恢复默认</button></div>
     <textarea id="globalAiPrompt" name="aiPrompt" maxlength="4000" spellcheck="false">${esc(prefs.aiPrompt)}</textarea>
     <p>扩展会自动附上游戏名称、AppID、匹配的术语、可用的 Steam 中文商店摘录及返回格式。留空使用内置提示词。</p>
-    <p>保存后保留已有译名。新提示词用于后续请求，想重新翻译时可在“游戏译名”中刷新所选游戏。</p>`,
+    <p>保存后保留已有译名。新提示词用于后续请求，想重新翻译时可在“翻译管理 → 应用名称”中刷新所选游戏。</p>`,
     "保存",
     ({ aiPrompt }) => call("set", { key: "aiPrompt", value: aiPrompt }),
   );
@@ -71,8 +72,12 @@ export function aiFields(lib, field, secret, sharedPrompt) {
     </div>
     <small id="modelStatus" role="status"></small>
     <div id="modelChoices" hidden></div>
-    <label class="record"><input type="checkbox" name="useGlobalPrompt" ${follow ? "checked" : ""}>使用通用提示词</label>
-    <label id="customPrompt" ${follow ? "hidden" : ""}>独立翻译提示词
+    <details><summary>适用范围</summary><p>用于应用名称。勾选成就后，可手动补译或在设置中允许后台补译。</p>
+      <div class="text-groups">${Object.entries(families).map(([key,name])=>
+        `<label><input type="checkbox" name="aiGroup" value="${key}" ${!lib.textGroups || lib.textGroups.includes(key)?"checked":""}>${name}</label>`).join("")}</div>
+    </details>
+    <label class="record"><input type="checkbox" name="useGlobalPrompt" ${follow ? "checked" : ""}>使用应用名称通用提示词</label>
+    <label id="customPrompt" ${follow ? "hidden" : ""}>独立应用名称提示词
       <textarea id="aiPrompt" name="prompt" rows="6" maxlength="4000" required ${follow ? "disabled" : ""}>${esc(follow ? sharedPrompt : lib.prompt)}</textarea>
     </label>
   </div>`;

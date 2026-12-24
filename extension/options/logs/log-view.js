@@ -1,3 +1,5 @@
+import { calendars } from "../../shared/ui/calendar.js";
+import {enhanceFields} from "../../shared/ui/fields.js";
 import { escape as esc, icon, picker, setPickerValue } from "../view.js";
 import { categories, kinds, origins, logDate } from "../../shared/log-diff.js";
 import { showLogExport } from "./log-export.js";
@@ -58,7 +60,7 @@ function dayHeading({ day, count, partial }) {
 }
 
 function summary(card) {
-  const label = card.bulk ? "影响 " + card.gameCount + " 款游戏"
+  const label = card.bulk ? "影响 " + card.gameCount + " 条"
     : !card.appId && card.action.endsWith(card.object) ? "" : target(card);
   const date = logDate(card.time);
   const count =
@@ -69,12 +71,12 @@ function summary(card) {
     ${icon("chevron-right")}
     <span class="log-main">
       <span class="log-title"><strong>${esc(card.action)}</strong>
-        ${label ? `<span class="log-subject" title="${esc(label)}">${esc(label)}</span>` : ""}</span>
-      ${card.preview ? `<span class="log-preview" title="${esc(card.preview)}">${esc(card.preview)}</span>` : ""}
+        ${label ? `<span class="log-subject" data-tip="${esc(label)}">${esc(label)}</span>` : ""}</span>
+      ${card.preview ? `<span class="log-preview" data-tip="${esc(card.preview)}">${esc(card.preview)}</span>` : ""}
     </span>
     <span class="log-origin">${card.origin}</span>
     <span class="log-count">${count === card.count ? "" : "匹配 "}${count} 个字段变动</span>
-    <time title="${date}">${card.open ? date : date.slice(11, 19)}</time>
+    <time data-tip="${date}">${card.open ? date : date.slice(11, 19)}</time>
   </button></div>`;
 }
 
@@ -84,7 +86,7 @@ const absent = '<span class="log-absent" aria-label="不存在">—</span>';
 function change(f, row) {
   function value(raw, name) {
     if (f.field !== "指定来源" || !name) return esc(raw);
-    return `<span title="${esc(raw)}">${esc(name)}</span>${row.extra ? `<span class="log-id">${esc(raw)}</span>` : ""}`;
+    return `<span data-tip="${esc(raw)}">${esc(name)}</span>${row.extra ? `<span class="log-id">${esc(raw)}</span>` : ""}`;
   }
   return `<div role="row" class="log-change">
     <div role="cell"><span class="log-kind" data-kind="${f.kind}">${f.kind}</span></div>
@@ -317,6 +319,8 @@ function logWindow(list, more, loadDetails) {
 
 export function logView(root, call, game) {
   root.innerHTML = controls(game);
+  enhanceFields(root);
+  calendars(root);
   if (game)
     root.onkeydown = (event) => {
       if (event.key === "Escape" && !event.isComposing) {

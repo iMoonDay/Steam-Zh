@@ -1,3 +1,4 @@
+import {forAchievements,achievementChanges} from "./achievement-library.js";
 import {
   check,
   parseFile,
@@ -63,7 +64,16 @@ async function contents(lib, token, signal, update) {
 }
 
 export async function readPrivate(lib, token, signal) {
-  const file = await contents(lib, credential({ ...lib, token }), signal);
+  const auth=credential({ ...lib, token });
+  const file = await contents(lib, auth, signal);
+  // The GitHub Contents API omits inline base64 above 1 MiB. Read the
+  // exact blob described by the response so preview and SHA stay paired.
+  if(lib.platform==="github"&&file?.type==="file"&&file.encoding==="none"&&/^[0-9a-f]{40,64}$/i.test(file.sha)){
+    const url="https://api.github.com/repos/"+lib.repository+"/git/blobs/"+file.sha;
+    const response=await fetch(url,{headers:{Authorization:"Bearer "+auth,Accept:"application/vnd.github.raw+json"},redirect:"error",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});
+    check(response.ok,"仓库大文件读取失败 HTTP "+response.status);
+    return {body:await response.json(),sha:file.sha};
+  }
   check(
     file?.type === "file" &&
       file.encoding === "base64" &&
@@ -76,7 +86,7 @@ export async function readPrivate(lib, token, signal) {
     const bytes = Uint8Array.from(atob(file.content), (c) => c.charCodeAt(0));
     body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
   } catch {
-    throw new Error("译名库必须是 UTF-8 JSON 文件");
+    throw new Error("翻译源必须是 UTF-8 JSON 文件");
   }
   return { body, sha: file.sha };
 }
@@ -94,6 +104,7 @@ export function isPendingChange(id, change, lib, remote, getChoice) {
 }
 
 export function pendingRows(state, lib, remote) {
+  if(forAchievements(lib))return achievementChanges(state,lib,remote);
   const rows = [];
   const sources = ordered(state.libs, state.settings.libraryOrder);
   const getChoice = (id) =>
@@ -171,7 +182,7 @@ export async function putFile(lib, token, signal, file, sha, count) {
   const result = await contents(lib, credential({ ...lib, token }), signal, {
     branch: lib.branch,
     sha,
-    message: "更新 " + count + " 条游戏译名",
+    message: "更新 " + count + (forAchievements(lib)?" 条成就翻译":" 条应用名称翻译"),
     content: encode(file),
   });
   check(result?.content?.sha, "提交结果未确认，请重新同步后核对");

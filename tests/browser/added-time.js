@@ -85,24 +85,30 @@ export async function testAdvancedSearch(ui, ids) {
   const search = ui.getByRole("group", { name: "高级搜索" });
   assert.equal(await search.locator("input").count(), 3);
   await pick(ui.locator("#modifiedPeriod"), "today");
-  const original = search.getByLabel("游戏原名");
+  const original = search.getByRole("searchbox", { name: "原名", exact: true });
   await original.fill("™");
   assert.deepEqual(await ids(), ["32"]);
   await original.fill("");
-  await search.getByLabel("中文译名").fill(" ");
+  await search.getByRole("searchbox", { name: "译名", exact: true }).fill(" ");
   assert.deepEqual(await ids(), ["15", "32"]);
-  await search.getByLabel("中文译名").fill("“古堡 2”");
+  await search
+    .getByRole("searchbox", { name: "译名", exact: true })
+    .fill("“古堡 2”");
   assert.deepEqual(await ids(), ["32"]);
-  await search.getByLabel("中文译名").fill("");
+  await search.getByRole("searchbox", { name: "译名", exact: true }).fill("");
   await original.fill("恶灵古堡");
   assert.deepEqual(await ids(), []);
   await original.fill("resident");
   assert.deepEqual(await ids(), ["15", "32"]);
-  await search.getByLabel("AppID").fill("3");
+  await search.getByRole("searchbox", { name: "AppID", exact: true }).fill("3");
   assert.deepEqual(await ids(), ["32"]);
-  await search.getByLabel("中文译名").fill("resident");
+  await search
+    .getByRole("searchbox", { name: "译名", exact: true })
+    .fill("resident");
   assert.deepEqual(await ids(), []);
-  await search.getByLabel("中文译名").fill("elgb2");
+  await search
+    .getByRole("searchbox", { name: "译名", exact: true })
+    .fill("elgb2");
   assert.deepEqual(await ids(), ["32"]);
   assert.equal(await more.locator("small").innerText(), "4");
   await ui.screenshot({ path: "output/playwright/advanced-search.png" });
@@ -112,7 +118,9 @@ export async function testAdvancedSearch(ui, ids) {
     await ui.locator("#modifiedPeriod").getAttribute("value"),
     "today",
   );
-  await search.getByLabel("AppID").fill("999");
+  await search
+    .getByRole("searchbox", { name: "AppID", exact: true })
+    .fill("999");
   await more.click();
   await ui.locator('[data-action="reset"]').click();
   assert.deepEqual(await ids(), ["3", "15", "32"]);

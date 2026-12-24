@@ -1,5 +1,5 @@
 import { labels } from "../shared/backup-parts.js";
-import { $, escape as esc, picker } from "./view.js";
+import { $, escape as esc, picker, button } from "./view.js";
 
 export async function request(action, options) {
   const worker = (await navigator.serviceWorker.getRegistration())?.active;
@@ -49,7 +49,7 @@ function selection(values) {
   return Object.keys(labels).filter((key) => values[key]);
 }
 
-export function exportBackup(modal) {
+export function exportBackup(modal, initialPart) {
   modal(
     "导出备份",
     `<div id="backupChoices">
@@ -108,8 +108,10 @@ export function exportBackup(modal) {
       await writer.close();
       return "已导出备份";
     },
+    initialPart==="texts"?button("achRestore","history","恢复备份","",true)+button("achUndo","rotate-ccw","撤销上次导入","",true):"",
   );
   const root = $("#backupChoices");
+  if(initialPart)root.querySelector(`[name="${initialPart}"]`).checked=true;
   const group = root.querySelector("fieldset");
   const fields = $("#backupPasswords");
   bindParts((include) => {

@@ -1,3 +1,7 @@
+import { escape, icon, button } from "../shared/ui/markup.js";
+import { picker } from "../shared/ui/picker.js";
+export { escape, icon, button, picker };
+export { setPickerValue } from "../shared/ui/picker.js";
 import {
   statistics,
   appTypes,
@@ -42,9 +46,11 @@ export function fillLogHTML(log) {
     .join("");
 }
 export function statsHTML(rows) {
-  const { recognized, translated, total, rate, sources } = statistics(rows);
+  return translationStatsHTML(statistics(rows));
+}
+export function translationStatsHTML({recognized,translated,total,rate,sources},description) {
   const number = (n) => n.toLocaleString("zh-CN");
-  const scope = `共 ${number(total)} 款需汉化。保留原名和因原名含汉字而跳过的游戏不计入汉化率。`;
+  const scope = description || `共 ${number(total)} 条需汉化。保留原名和因原名含汉字而跳过的条目不计入汉化率。`;
   return (
     `<div class="metrics"><span>已识别 <b>${number(recognized)}</b></span>
       <span>已汉化 <b>${number(translated)}</b></span>
@@ -55,60 +61,6 @@ export function statsHTML(rows) {
       ? `<details><summary>来源分布（${sources.length}）</summary>${sources.map(([label, n]) => `<div class="source"><span>${escape(label)}</span><progress value="${n}" max="${translated}"></progress>${n}</div>`).join("")}</details>`
       : "")
   );
-}
-export function escape(text) {
-  return String(text ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-export const icon = (name) =>
-  `<svg aria-hidden="true"><use href="icons.svg#${name}"></use></svg>`;
-export const button = (
-  action,
-  image,
-  label,
-  id = "",
-  compact = false,
-  disabled = false,
-) =>
-  `<button type="button" data-action="${action}" data-id="${escape(id)}" data-tip="${label}" aria-label="${label}" class="${compact ? "icon" : ""}" ${disabled ? "disabled" : ""}>${icon(image)}${compact ? "" : label}</button>`;
-function pickerText(label, count) {
-  return (
-    `<span>${escape(label)}</span>` +
-    (count == null ? "" : ` <small>${count}</small>`)
-  );
-}
-export function picker(attrs, choices, value, counts, matched) {
-  const entries = Object.entries(choices);
-  const multi = value instanceof Set;
-  const key = multi
-    ? [...value].join(",")
-    : Object.hasOwn(choices, value)
-      ? value
-      : entries[0][0];
-  const summary = multi && value.size > 1;
-  const label = summary
-    ? [...value].map((id) => choices[id]).join("、")
-    : choices[key];
-  const options = entries
-    .map(([id, label]) =>
-      multi && id
-        ? `<div role="option" tabindex="-1" value="${escape(id)}" class="filter-option">
-          <input type="checkbox" tabindex="-1" aria-label="${escape(label)}" ${value.has(id) ? "checked" : ""}>
-          ${pickerText(label, counts.get(id))}</div>`
-        : `<button type="button" role="option" tabindex="-1" value="${escape(id)}" >${pickerText(label, counts?.get(id))}${icon("check")}</button>`,
-    )
-    .join("");
-  return `<button type="button" class="picker" ${attrs} value="${escape(key)}"
-    aria-haspopup="listbox" aria-controls="pickerItems" aria-expanded="false"
-    data-tip="${escape(label)}">${pickerText(summary ? choices[""].replace(/^全部/, "") + "（已选 " + value.size + " 项）" : label, summary ? matched : counts?.get(key))}${icon("chevron-right")}</button><template>${options}</template>`;
-}
-export function setPickerValue(button, option) {
-  button.value = option.value;
-  button.dataset.tip = option.querySelector("span").textContent;
-  button.querySelector("span").textContent = button.dataset.tip;
 }
 export const statusNames = {
   pending: "待查询",
@@ -131,26 +83,26 @@ function groupOf({ mode, status }) {
   return ["pending", "missing", "error"].includes(status) ? "missing" : status;
 }
 function sourcePicker({ id, choice, mode, preferred }) {
-  const label = mode === "original" ? "游戏原名" : choice?.label || "自动选择";
+  const label = mode === "original" ? "保留原名" : choice?.label || "自动选择";
   if (mode === "locked") return escape(label);
   const automatic = choice && choice.library !== preferred;
   const text = automatic
     ? label + (preferred ? "（指定来源不可用，已自动选择）" : "（自动选择）")
     : label;
   return `<button type="button" class="source-picker" data-tip="${escape(text)}"
-    data-source-game="${id}" aria-label="译名来源 ${id}：${escape(text)}"
+    data-source-game="${id}" aria-label="翻译来源 ${id}：${escape(text)}"
     aria-haspopup="listbox" aria-controls="sourceOptions" aria-expanded="false">
     <span>${escape(label)}</span>${automatic ? '<b class="auto-source" aria-hidden="true">A</b>' : ""}${icon("chevron-right")}
   </button>`;
 }
 export function sourceItems({ candidates, mode, preferred, choice, original }) {
   const auto =
-    mode === "auto" && choice ? "当前来源：" + choice.label : "按译名库优先级";
+    mode === "auto" && choice ? "当前来源：" + choice.label : "按翻译源优先级";
   return [
     { library: "", name: "自动选择", info: auto, selected: mode === "auto" },
     {
       library: "original",
-      name: "游戏原名",
+      name: "保留原名",
       info: original || "暂无原名",
       selected: mode === "original",
     },
@@ -219,12 +171,12 @@ const specials = {
   same: "译名与原名一致",
   format: "仅格式不同",
   noHan: "译名不含汉字",
-  hasEnglish: "译名包含英文",
+  hasEnglish: "译名包含英文字母",
   noOriginal: "暂无原名",
   multipleNames: "存在不同译名",
   unavailable: "指定来源不可用",
   manual: "手动译名未生效",
-  orphan: "锁定译名与所有候选均不一致",
+  orphan: "锁定的译名与所有候选译名均不一致",
   pushable: "可推送",
 };
 function specialMatches(row) {
@@ -320,11 +272,11 @@ function activeFilters(filters) {
   }
   for (const input of document.querySelectorAll("#advancedSearch input"))
     if (input.value) add(input.id, "", input.labels[0].textContent + "：" + input.value);
-  if ($("#ignoreUnowned").checked) add("ignoreUnowned", "", "忽略未拥有");
+  if ($("#ignoreUnowned").checked) add("ignoreUnowned", "", "隐藏未拥有的应用");
   const bar = $("#activeFilters");
   bar.hidden = !items.length;
   bar.innerHTML = items.length
-    ? items.join("") + '<button type="button" data-action="reset">清除全部</button>'
+    ? items.join("") + '<button type="button" data-action="reset">清空筛选</button>'
     : "";
 }
 export function listGames({ rows, libs }, group, time) {
@@ -342,10 +294,10 @@ export function listGames({ rows, libs }, group, time) {
     "": "全部来源",
     auto: "自动选择",
     multiple: "多来源",
-    original: "游戏原名",
+    original: "保留原名",
     ...(rows.some((r) => r.choice?.library === "smart" ||
       r.candidates.some((c) => c.library === "smart")) && { smart: "智能推荐" }),
-    ...Object.fromEntries(libs.map((l) => [l.id, l.name])),
+    ...Object.fromEntries(libs.filter(l=>l.content!=="achievements").map((l) => [l.id, l.name])),
   };
   const collections = new Map();
   for (const row of rows)
@@ -368,7 +320,7 @@ export function listGames({ rows, libs }, group, time) {
   const extraFilters = [
     gameFilter(
       "appType",
-      "项目类型",
+      "应用类型",
       {
         "": "全部类型",
         ...Object.fromEntries(
@@ -487,7 +439,7 @@ export function listGames({ rows, libs }, group, time) {
 }
 export const checkbox = (key, on) =>
   `<input type="checkbox" role="switch" data-pref="${key}" ${on ? "checked" : ""}>`;
-export function settings(p) {
+export function settings(p, content = "") {
   const control = (k, label, choices) =>
     `<label class="line"><div>${label}</div>${choices ? picker(`data-pref="${k}"`, choices, p[k]) : checkbox(k, p[k])}</label>`;
   return (
@@ -496,13 +448,14 @@ export function settings(p) {
     control("wishlist", "愿望单") +
     control("store", "商店") +
     control("community", "Steam 社区") +
+    content +
+    "<h2>应用名称</h2>" +
+    control("translateApps", "启用应用名称汉化与游戏库检索") +
     control("includeTools", "在管理中心显示并统计工具") +
-    "<h2>游戏库检索</h2>" +
     control("librarySearch", "中文、拼音与别名搜索") +
     control("librarySort", "按译名或自定义名称排序") +
-    "<h2>汉化偏好</h2>" +
     control("skip", "自动汉化时跳过含汉字的原名") +
-    "<h2>名称显示</h2>" +
+    "<h2>应用名称 · 译名显示</h2>" +
     control("display", "显示模式", {
       zh: "仅显示译名",
       zhFirst: "译名（原名）",
@@ -516,29 +469,29 @@ export function settings(p) {
         button("editTemplate", "pencil", "编辑格式") +
         "</div>"
       : "") +
-    '<div class="line"><div>译名替换<p>' +
+    '<div class="line"><div>文本替换<p>' +
     (p.replacements.length ? p.replacements.length + " 条规则" : "暂无规则") +
     "</p></div>" +
     button("editReplacements", "settings-2", "管理规则") +
     "</div>" +
-    "<h2>AI 汉化</h2>" +
-    '<div class="line"><div>通用 AI 翻译提示词<p>新建的 AI 译名库默认跟随此设置。</p></div>' +
+    "<h2>AI 翻译</h2>" +
+    '<div class="line"><div>应用名称提示词<p>仅用于应用名称。新建的 AI 翻译源默认跟随此设置。</p></div>' +
     button("editAiPrompt", "pencil", "编辑提示词") +
     "</div>" +
     '<div class="line"><div>个人术语表</div><div class="actions">' +
     button("glossary", "book-open", "管理术语") +
     button("unify", "languages", "统一系列译名") +
     "</div></div>" +
-    `<label class="line"><div>批量请求数量<p>每批 1～${maxAiBatchSize} 款，共用一份提示词。设为 1 可逐款翻译。</p></div>
+    `<label class="line"><div>批量请求数量<p>每批 1～${maxAiBatchSize} 条，共用一份提示词。设为 1 可逐条翻译。</p></div>
       <input data-pref="aiBatchSize" aria-label="批量请求数量" type="number" min="1" max="${maxAiBatchSize}" step="1" required value="${p.aiBatchSize}"></label>` +
-    `<label class="line"><div>并发请求数<p>所有 AI 译名库合计同时请求 1～${maxAiConcurrency} 批。设为 1 可按顺序请求，遇到限流时可调低。</p></div>
+    `<label class="line"><div>并发请求数<p>所有 AI 翻译源合计同时请求 1～${maxAiConcurrency} 批。设为 1 可按顺序请求，遇到限流时可调低。</p></div>
       <input data-pref="aiConcurrency" aria-label="并发请求数" type="number" min="1" max="${maxAiConcurrency}" step="1" required value="${p.aiConcurrency}"></label>` +
     "<h2>右键菜单</h2>" +
     '<div class="line"><div>相关链接</div>' +
     button("editLinks", "settings-2", "管理链接") +
     "</div>" +
     "<h2>网络与同步</h2>" +
-    control("schedule", "译名库同步", {
+    control("schedule", "翻译源同步", {
       startup: "启动时",
       daily: "每日",
       weekly: "每周",
@@ -596,7 +549,7 @@ export function library(l, offline, expanded = false) {
   if (l.id === "manual")
     return `<div class="line" data-library="manual" data-fixed>
       ${icon("lock-keyhole")}${icon("hard-drive")}<div>${title}
-      <p>内置本地词典</p></div>
+      <p>内置本地词典 · 应用名称</p></div>
       <div class="actions">${button("config", "pencil", "编辑词典", l.id, true)}${more}</div></div>`;
   const handle = `<button type="button" class="grip icon" aria-label="移动${escape(l.name)}" data-tip="拖动排序">${icon("grip-vertical")}</button>`;
   if (online(l)) {
@@ -612,14 +565,14 @@ export function library(l, offline, expanded = false) {
     return `<div class="line" data-library="${escape(l.id)}">${handle}${icon("globe")}<div>
       ${title}${status ? ` <span class="tag">${status}</span>` : ""}
       ${l.model ? `<p class="model-name">${escape(l.model)}</p>` : ""}
-      <p>${l.platform === "ai" ? "Chat Completions" : escape(provider.name)}${l.endpoint ? `<span class="endpoint-host"><span aria-hidden="true"> · </span>${escape(new URL(l.endpoint).host)}</span>` : ""}</p>
+      <p>${l.platform === "ai" ? "Chat Completions · 应用名称" + (l.textGroups?.length === 0 ? "" : "与成就") : escape(provider.name) + " · 应用名称"}${l.endpoint ? `<span class="endpoint-host"><span aria-hidden="true"> · </span>${escape(new URL(l.endpoint).host)}</span>` : ""}</p>
       <small class="bad">${escape(l.blocked)}</small></div>
       <div class="actions">${button("config", "pencil", `编辑来源「${escape(l.name)}」`, l.id, true)}${more}</div>
       <input type="checkbox" role="switch" aria-label="启用${escape(l.name)}" data-lib="${l.id}" ${l.enabled ? "checked" : ""}></div>`;
   }
   const local = l.platform === "local";
   return `<div class="line" data-library="${escape(l.id)}">${handle}${icon(local ? "hard-drive" : "cloud")}<div>${title}
-    ${local ? "<p>本地词典</p>" : `<span class="tag">${accessLabels[l.access || "public_read"]}</span>
+    ${local ? `<p>本地词典 · ${l.content==="achievements"?"成就":"应用名称"}</p>` : `<span class="tag">${l.content==="achievements"?"成就 · ":""}${accessLabels[l.access || "public_read"]}</span>
       ${repositoryDetails(l, offline, expanded)}`}
     </div><div class="actions">
     ${local ? "" : button("sync", "refresh-cw", "同步", l.id, true, offline || !l.enabled || l.syncing)}

@@ -26,7 +26,7 @@ const syncFields = [
 const games = {
   games: ["游戏", "游戏信息"],
   rules: ["译名", "译名规则"],
-  manual: ["译名", "手动译名"],
+  manual: ["译名", "手动翻译"],
   registration: ["游戏", "游戏登记"],
   organization: ["游戏", "别名与排序"],
   changes: ["数据管理", "汉化增量"],
@@ -55,10 +55,10 @@ function effective(row) {
   const { choice, mode, status } = row;
   return {
     生效译名: choice?.name,
-    译名来源: choice?.label,
+    翻译来源: choice?.label,
     来源标识: choice?.library,
     mode,
-    status: status ?? "游戏原名",
+    status: status ?? "保留原文",
   };
 }
 
@@ -173,7 +173,7 @@ export function operationLogs(
       delete oldLib[key];
       delete newLib[key];
     }
-    compare("译名库", label, undefined, a && oldLib, b && newLib);
+    compare("翻译源", label, undefined, a && oldLib, b && newLib);
     compare("在线服务", label + " › 同步状态", undefined, previousSync, sync);
     if (
       ["enabled", "name", "platform", "priority", "order"].some(
@@ -189,8 +189,14 @@ export function operationLogs(
       for (const gameId of keys(left, right)) {
         const oldEntry = left?.[gameId],
           newEntry = right?.[gameId];
+        if((b??a)?.content==="achievements"){
+          const brief=r=>!r?undefined:r.hidden?{状态:"隐藏成就"}:{译文:r.translation};
+          compare("成就翻译",label+" › "+name,gameId.split(":")[1],
+            name==="词条"?brief(oldEntry):oldEntry,name==="词条"?brief(newEntry):newEntry);
+          continue;
+        }
         const changed = compare(
-          name === "词条" ? "译名库" : "在线服务",
+          name === "词条" ? "翻译源" : "在线服务",
           label + " › " + name,
           gameId,
           oldEntry,
@@ -238,7 +244,7 @@ export function operationLogs(
   }
 
   for (const [store, records] of Object.entries(patch)) {
-    if (store === "backups") continue; // Its index contains the user-facing summary.
+    if (store === "backups" || store === "achievementSync") continue; // Its index contains the user-facing summary.
     for (const id of replace
       ? keys(before[store], records)
       : Object.keys(records)) {
@@ -246,7 +252,10 @@ export function operationLogs(
       const a = before[store][id],
         b = records[id] ?? undefined;
       if (a === b) continue;
-      if (Object.hasOwn(games, store)) {
+      if (store === "texts") {
+        const summary = (r) => r && (r.hidden ? {状态:"隐藏成就",更新时间:r.time} : {原文:r.original.slice(0,120),译文:r.translation.slice(0,120),来源:r.source,锁定:r.locked,保留原文:r.keep});
+        compare("成就翻译", id, (b ?? a).appId || undefined, summary(a), summary(b));
+      } else if (Object.hasOwn(games, store)) {
         compare(...games[store], id, a, b);
       } else if (caches.has(store)) {
         const [lib, appId] = id.includes(":")
@@ -263,8 +272,8 @@ export function operationLogs(
           const names = (s, ids) =>
             ids?.map((k) => (s.libs[k]?.name ?? k) + " (" + k + ")");
           compare(
-            "译名库",
-            "译名库优先级",
+            "翻译源",
+            "翻译源优先级",
             undefined,
             names(before, a),
             names(after, b),
@@ -369,22 +378,22 @@ export function operationLogs(
     .map(([kind, n]) => kind + " " + n + " 条");
   if (entries.length) rows[0].preview = "词条：" + entries.join("，");
   const first = rows[0];
-  if (first?.object === "译名规则" && action === "切换译名来源") {
+  if (first?.object === "译名规则" && action === "切换翻译来源") {
     const id = after.rules[first.appId].library;
     const name = id === "smart" ? "智能推荐" : libraryName(id);
     first.preview = "指定来源为「" + clean(name) + "」";
   }
-  if (first?.object === "译名规则" && action === "锁定译名")
+  if (first?.object === "译名规则" && action === "锁定译文")
     first.preview = "已锁定为「" + clean(after.rules[first.appId].name) + "」";
-  if (first?.appId && action === "修改手动译名") {
+  if (first?.appId && action === "修改手动翻译") {
     const change = groups
       .get(first.appId)
-      .find((row) => row.object === "手动译名")
+      .find((row) => row.object === "手动翻译")
       ?.fields.find((f) => f.field === "名称");
     if (change)
       first.preview = change.kind === "修改"
         ? change.before + " → " + change.after
-        : "手动译名：" + change.after;
+        : "手动翻译：" + change.after;
   }
   for (const row of rows) {
     row.count = count;

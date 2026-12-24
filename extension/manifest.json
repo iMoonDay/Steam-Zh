@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Steam汉化小助手",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "optional_host_permissions": ["https://*/*"],
-  "description": "在 Steam 客户端、愿望单、商店和社区中显示和管理中文游戏名。",
+  "description": "为 Steam 客户端、商店和社区提供中文翻译，管理游戏名称、本体与 DLC 成就，支持手动翻译与 AI 翻译。",
   "permissions": ["alarms", "storage", "unlimitedStorage"],
   "host_permissions": [
+    "https://steamcommunity.com/*",
     "https://api.steampowered.com/*",
     "https://api.xiaoheihe.cn/*",
     "https://api.github.com/*",
@@ -33,11 +34,11 @@
         "https://store.steampowered.com/*",
         "https://steamcommunity.com/*"
       ],
-      "js": ["shared/wishlist.js", "content/selectors.js", "shared/name-format.js", "shared/smart-menu.js", "content/content.js"],
+      "js": ["shared/ui/scrollbars.js", "shared/ui/tooltip.js", "shared/ui/steam.js", "shared/wishlist.js", "content/selectors.js", "shared/name-format.js", "shared/smart-menu.js", "content/texts.js", "content/content.js"],
       "run_at": "document_start",
       "all_frames": true
     }
   ],
   "options_page": "options.html",
-  "action": { "default_title": "打开译名管理中心" }
+  "action": { "default_title": "打开翻译管理中心" }
 }

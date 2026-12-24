@@ -49,7 +49,7 @@ try {
     b = await library("第二词典", "半条命 2");
   await api("reorder", { ids: ["manual", b.id, a.id, "heybox", "mymemory"] });
   const indirect = (await logs({ appId })).rows[0];
-  assert.equal(indirect.action, "调整译名库优先级");
+  assert.equal(indirect.action, "调整翻译源优先级");
   assert.ok(
     indirect.fields.some(
       (f) => f.before === "半条命2" && f.after === "半条命 2",
@@ -61,7 +61,7 @@ try {
     ),
   );
   assert.equal(
-    (await logs({ appId: "400", keyword: "调整译名库优先级" })).rows.length,
+    (await logs({ appId: "400", keyword: "调整翻译源优先级" })).rows.length,
     0,
   );
   await api("selectSource", { id, library: b.id });
@@ -75,7 +75,7 @@ try {
   const history = await api("history", { id });
   await api("undo", { id, key: history[0].key });
   const edited = (await logs({ appId })).rows;
-  for (const action of ["修改手动译名", "锁定译名", "解锁译名", "撤销译名修改"])
+  for (const action of ["修改手动翻译", "锁定译文", "解锁译文", "撤销译名修改"])
     assert.ok(edited.some((r) => r.action === action));
   const filter = {
     appId,
@@ -125,7 +125,7 @@ try {
   assert.equal(await page.locator(".log-change").count(), 0);
   assert.equal(await page.locator(".picker").count(), 3);
   assert.equal(await page.locator("select").count(), 0);
-  const source = card(page, "切换译名来源");
+  const source = card(page, "切换翻译来源");
   await source.click();
   await page.locator(".log-target").filter({ hasText: "生效结果" }).waitFor();
   await page
@@ -138,7 +138,7 @@ try {
   await page.locator(".log-id").getByText(b.id, { exact: true }).waitFor();
   await source.click();
   await page.locator(".log-day").first().waitFor();
-  const manual = card(page, "修改手动译名");
+  const manual = card(page, "修改手动翻译");
   assert.match(
     await manual.locator(".log-preview").innerText(),
     /半衰期 <示例>/,
@@ -171,13 +171,13 @@ try {
   await pick(page.locator("[name=category]"), "译名");
   await pick(page.locator("[name=kind]"), "修改");
   await pick(page.locator("[name=origin]"), "手动操作");
-  await card(page, "调整译名库优先级").click();
+  await card(page, "调整翻译源优先级").click();
   await page
     .locator(".log-before")
     .getByText("第一词典", { exact: true })
     .waitFor();
   assert.equal(await page.locator(".log-summary").count(), 1);
-  await card(page, "调整译名库优先级").press("Enter");
+  await card(page, "调整翻译源优先级").press("Enter");
   await page.locator(".log-change").first().waitFor({ state: "hidden" });
   await page.locator(".log-reset").click();
   assert.deepEqual(await page.locator(".picker span").allTextContents(), [
@@ -204,7 +204,7 @@ try {
   assert.equal(await page.locator("[name=from]").inputValue(), "2026-02-01");
   assert.equal(await page.locator("[name=to]").inputValue(), "2026-01-01");
   await page.locator(".log-reset").click();
-  await card(page, "修改手动译名").click();
+  await card(page, "修改手动翻译").click();
   await page.getByText("半衰期 <示例>", { exact: true }).first().waitFor();
   await api("organize", {
     id: "400",
@@ -254,13 +254,13 @@ try {
     .click({ button: "right" });
   await ui.locator('[data-command="logs"]').click();
   const popup = ui.locator("#gameLogs");
-  await card(popup, "修改手动译名").waitFor();
+  await card(popup, "修改手动翻译").waitFor();
   assert.equal(await popup.locator(".log-object").count(), 0);
   assert.ok(!(await popup.innerText()).includes("Portal"));
   await pick(popup.locator("[name=category]"), "译名");
-  await popup.locator("[name=keyword]").fill("调整译名库优先级");
+  await popup.locator("[name=keyword]").fill("调整翻译源优先级");
   await popup.getByText("共 1 条日志").waitFor();
-  await card(popup, "调整译名库优先级").click();
+  await card(popup, "调整翻译源优先级").click();
   await popup.getByText("第一词典", { exact: true }).waitFor();
   await ui.screenshot({ path: "output/playwright/game-logs.png" });
   await popup.locator(".log-export").click();
@@ -271,7 +271,7 @@ try {
   const gameFile = await ui.evaluate(() => logFiles[1]);
   assert.match(gameFile.suggestedName, /logs-220-/);
   assert.equal(gameFile.logs.length, 1);
-  assert.equal(gameFile.logs[0].action, "调整译名库优先级");
+  assert.equal(gameFile.logs[0].action, "调整翻译源优先级");
   assert.ok(
     gameFile.logs[0].details.every(
       (d) => d.appId === "220" && d.category === "译名",
@@ -296,7 +296,7 @@ try {
   });
   await api("batch", { ids, action: "original" });
   const sample = (await logs({ appId: ids.at(-1) })).rows;
-  const bulk = sample.find((r) => r.action === "批量使用游戏原名");
+  const bulk = sample.find((r) => r.action === "批量保留原文");
   assert.ok(bulk);
   const latest = await logs({ summary: true, limit: 1 });
   assert.equal(latest.rows[0].operation, bulk.operation);
@@ -319,12 +319,12 @@ try {
     20,
   );
   await ui.locator('[data-tab="logs"]').click();
-  const batchCard = card(page, "批量使用游戏原名");
+  const batchCard = card(page, "批量保留原文");
   await batchCard.waitFor();
   assert.equal(
     await page
       .locator(".log-summary")
-      .filter({ hasText: "批量使用游戏原名" })
+      .filter({ hasText: "批量保留原文" })
       .count(),
     1,
   );
@@ -393,7 +393,7 @@ try {
     () =>
       new Set(
         logFiles[2].logs
-          .find((r) => r.action === "批量使用游戏原名")
+          .find((r) => r.action === "批量保留原文")
           .details.map((d) => d.appId)
           .filter(Boolean),
       ).size,

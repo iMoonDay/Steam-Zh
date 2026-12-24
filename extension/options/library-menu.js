@@ -1,3 +1,4 @@
+import {enhanceFields} from "../shared/ui/fields.js";
 import { online } from "../shared/model.js";
 import { escape as esc, icon } from "./view.js";
 
@@ -7,6 +8,7 @@ export function showCache(dialog, form, lib, entries) {
     timeStyle: "short",
   });
   const lines = Object.entries(entries).map(([id, entry]) => {
+    if(lib.content==="achievements")return entry.appId+"　"+(entry.hidden?"隐藏成就":entry.original+"　"+entry.translation);
     const status = entry.error
       ? "查询失败：" + entry.error
       : entry.skipped
@@ -25,6 +27,7 @@ export function showCache(dialog, form, lib, entries) {
     <input type="search" aria-label="搜索缓存" placeholder="搜索 AppID、译名或状态" autofocus>
     <textarea id="libraryCache" aria-label="缓存记录" rows="14" readonly spellcheck="false"></textarea>
     <footer><small></small><button type="button" class="primary" data-action="close">关闭</button></footer>`;
+  enhanceFields(form);
   const search = form.querySelector("input");
   function render() {
     const keyword = search.value.trim().toLowerCase();
@@ -59,7 +62,7 @@ function items(lib, offline) {
     (local
       ? item("importLibrary", "upload", "导入到此词典")
       : item("viewCache", "eye", "查看缓存")) +
-    item("exportLibrary", "download", "导出此译名库", !count) +
+    item("exportLibrary", "download", "导出此翻译源", !count) +
     "<hr>" +
     item("copyLibrary", "copy", "复制") +
     (local

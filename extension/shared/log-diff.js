@@ -1,9 +1,10 @@
 import { appTypes, equal, providers } from "./model.js";
 
 export const categories = [
+  "成就翻译",
   "游戏",
   "译名",
-  "译名库",
+  "翻译源",
   "在线服务",
   "汉化任务",
   "设置",
@@ -13,7 +14,7 @@ export const kinds = ["新增", "修改", "删除"];
 export const origins = ["手动操作", "后台自动操作"];
 
 const labels = {
-  original: "游戏原名",
+  original: "原文",
   englishName: "英文原名",
   appType: "应用类型",
   groups: "分组",
@@ -46,7 +47,7 @@ const labels = {
   endpoint: "接口地址",
   model: "模型",
   prompt: "提示词",
-  aiPrompt: "通用 AI 翻译提示词",
+  aiPrompt: "应用名称提示词",
   aiBatchSize: "AI 批量请求数量",
   aiConcurrency: "AI 并发请求数",
   field: "返回字段",
@@ -70,7 +71,7 @@ const labels = {
   until: "到期时间",
   message: "消息",
   lastRun: "上次同步时间",
-  libraryOrder: "译名库优先级",
+  libraryOrder: "翻译源优先级",
   glossary: "个人术语表",
   gameLinks: "游戏链接",
   includeTools: "显示工具",
@@ -79,6 +80,12 @@ const labels = {
   wishlist: "愿望单",
   store: "商店",
   community: "Steam 社区",
+  translateApps: "启用应用名称汉化",
+  autoTranslateAchievements: "允许后台自动汉化成就",
+  textGroups: "成就开关",
+  textPrompts: "成就翻译提示词",
+  textSkip: "跳过疑似中文内容",
+  textDisplay: "内容显示",
   skip: "跳过含汉字的原名",
   offline: "离线模式",
   nameTemplate: "名称模板",
@@ -105,15 +112,15 @@ const labels = {
   detail: "详情",
   sources: "查询来源",
   time: "时间",
-  count: "游戏数",
-  libs: "译名库数",
+  count: "条目数",
+  libs: "翻译源数",
   parts: "恢复内容",
 };
 const choices = {
   mode: {
     auto: "自动选择",
     source: "指定来源",
-    original: "游戏原名",
+    original: "保留原文",
     locked: "锁定",
   },
   status: {

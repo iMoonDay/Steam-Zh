@@ -20,6 +20,7 @@ const gameStores = [
 ];
 
 export function overview(file) {
+  if(file.format==="steam-zh-achievements")return {成就字段:count(file.entries),游戏:new Set(Object.values(file.entries).map(r=>r.appId)).size};
   if (file.format === "steam-zh-settings") {
     const prefs = { ...defaults, ...file.prefs };
     return {
@@ -48,10 +49,10 @@ export function overview(file) {
   if (file.format === "steam-zh-libraries") {
     const libs = file.libraries;
     return {
-      译名库: libs.length,
+      翻译源: libs.length,
       已启用: libs.filter((l) => l.enabled).length,
       词条合计: libs.reduce((n, l) => n + count(l.entries), 0),
-      手动译名: count(libs.find((l) => l.id === "manual")?.entries),
+      手动翻译: count(libs.find((l) => l.id === "manual")?.entries),
     };
   }
   if (file.format === "steam-zh-games") {
@@ -134,6 +135,7 @@ export function sectionFile(part, section, created, databaseVersion) {
   const meta = { updated_at: created, databaseVersion };
   if (part === "libraries")
     return { ...librariesFile(section, created), databaseVersion };
+  if (part === "texts") return {format:"steam-zh-texts",version:1,...meta,概览:{游戏成就: count(section.texts)},texts:section.texts};
   if (part === "backups" || part === "credentials")
     return {
       format: "steam-zh-" + part,
@@ -178,6 +180,7 @@ export function readSection(part, file) {
     file?.format === "steam-zh-" + part && file.version === 1,
     "文件类型或版本无效",
   );
+  if (part === "texts") return {texts:file.texts};
   if (part === "backups")
     return { backups: file.backups, backupIndex: file.backupIndex };
   if (part === "credentials")

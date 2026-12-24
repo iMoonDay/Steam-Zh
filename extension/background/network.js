@@ -1,6 +1,7 @@
+import {forAchievements,parseDictionary,mergeAchievementChanges} from "./achievement-library.js";
 import { broadcastChanges, read, state, write } from "./db.js";
 import { queueAppTypes, cancelAppTypes } from "./app-types.js";
-import { fetchAiModels, queryAiBatch, queryProvider } from "./providers.js";
+import { fetchAiModels, queryAiBatch, queryProvider, queryTextBatch } from "./providers.js";
 import { addStoreHints } from "./store-descriptions.js";
 import { readSnapshot } from "./mirrors.js";
 import {
@@ -81,6 +82,30 @@ export async function listAiModels({ id, endpoint, key }) {
   return fetchAiModels(access, signal);
 }
 
+export function translateContent(lib, payload, jobSignal, allowed) {
+  const signal=AbortSignal.any([onlineChannel.signal,jobSignal]);
+  return queues.ai(async () => {
+    signal.throwIfAborted();
+    check(
+      !state.prefs.offline &&
+        lib.enabled &&
+        state.libs[lib.id] === lib &&
+        lib.platform === "ai",
+      "AI 翻译源不可用",
+    );
+    check(!sourcePause(lib.id), "AI 翻译源已暂停");
+    await checkAccess(lib);
+    check(allowed(), '成就任务已暂停');
+    return queryTextBatch(
+      payload,
+      state.credentials[lib.id],
+      signal,
+      state.settings.glossary,
+      state.prefs.textPrompts,
+    );
+  });
+}
+
 function providerAccess(lib) {
   const auth = state.credentials[lib.id];
   if (lib.platform !== "ai" || !auth) return auth;
@@ -93,7 +118,7 @@ export async function testProvider(key) {
   check(online(lib) && lib.enabled && !state.prefs.offline, "当前无法测试");
   await checkAccess(lib);
   const query = () => {
-    check(state.libs[key] === lib, "译名库已变更");
+    check(state.libs[key] === lib, "翻译源已变更");
     return queryProvider(
       lib.platform,
       "570",
@@ -130,6 +155,7 @@ export function publishNameSettings() {
 
 export function notify(ids, removed = false) {
   if (ids && !removed) ids = ids.filter((id) => hasRecord(state, id));
+  if(!ids)chrome.storage.local.set({textRevision:crypto.randomUUID()});
   broadcastChanges(ids, removed);
 }
 
@@ -168,7 +194,7 @@ export async function testSource(lib, parentId) {
   const result = token
     ? await readPrivate(lib, token, channel.signal)
     : await request(repositoryURL(lib), channel.signal);
-  return Object.keys(parseFile(result.body)).length;
+  return Object.keys(await parseDictionary(lib,result.body)).length;
 }
 
 async function fetchLibrary(lib, signal) {
@@ -200,13 +226,21 @@ export async function previewPull(id) {
     ...Object.keys(lib.entries),
     ...Object.keys(snapshot.entries),
   ])) {
+    if(forAchievements(lib)){
+      const prior=lib.entries[key],incoming=snapshot.entries[key],row=incoming??prior;
+      if(prior?.translation===incoming?.translation)continue;
+      const local=state.texts[key];
+      const conflict=local?.keep?"保留原文":local?.locked||local?.source==="手动指定"||local?.preferred||local?.official?local.translation:null;
+      rows.push({id:key,appId:row.appId,original:row.original,hidden:row.hidden,field:row.kind,before:prior?.translation,after:incoming?.translation,kind:!prior?"新增":!incoming?"删除":"修改",conflict:conflict!==incoming?.translation?conflict:null});
+      continue;
+    }
     const before = lib.entries[key]?.name,
       after = snapshot.entries[key]?.name;
     if (before === after) continue;
     const rule = state.rules[key];
     const local =
       rule?.mode === "original"
-        ? "游戏原名"
+        ? "保留原文"
         : (rule?.name ?? state.manual[key]?.name);
     rows.push({
       id: key,
@@ -256,7 +290,7 @@ export async function applyPull(id, key) {
 }
 export function sync(id, automatic = false) {
   const lib = state.libs[id];
-  check(lib?.enabled && remoteLibrary(lib), "译名库不可同步");
+  check(lib?.enabled && remoteLibrary(lib), "翻译源不可同步");
   check(!pushing.has(id), "正在推送译名，请在推送完成后同步。");
   check(!state.prefs.offline, "当前处于离线模式");
   const signal = channel.signal;
@@ -284,7 +318,7 @@ export function sync(id, automatic = false) {
             ...initialPushVersion(lib, result),
           };
       return { libs: { [id]: next } };
-    }, { action: automatic ? "自动同步译名库" : "同步译名库", automatic });
+    }, { action: automatic ? "自动同步翻译源" : "同步翻译源", automatic });
     if (error) throw new Error(error);
     notify();
     return Object.keys(result.entries).length;
@@ -382,9 +416,9 @@ export function prepareRestore() {
 }
 function writable(id) {
   const lib = state.libs[id];
-  check(lib?.enabled && lib.access === "auth_write", "该译名库未启用授权读写");
+  check(lib?.enabled && lib.access === "auth_write", "该翻译源未启用授权读写");
   check(!state.prefs.offline, "当前处于离线模式");
-  check(!syncing(lib), "正在同步译名库，请稍后重试。");
+  check(!syncing(lib), "正在同步翻译源，请稍后重试。");
   return lib;
 }
 
@@ -400,11 +434,12 @@ export async function preview(id) {
     state.credentials[id],
     channel.signal,
   );
+  const remote=await parseDictionary(lib,body);
   check(writable(id).revision === lib.revision, "仓库配置已变更，请重新预览。");
   return {
     sha,
     revision: lib.revision,
-    rows: pendingRows(state, lib, parseFile(body)),
+    rows: pendingRows(state, lib, remote),
   };
 }
 
@@ -418,6 +453,7 @@ export async function push({ id, sha, revision, selected }, automatic = false) {
   try {
     const latest = await readPrivate(lib, token, signal);
     check(latest.sha === sha, "远端文件已变化，请重新预览");
+    const remote=await parseDictionary(lib,latest.body);
     await read();
     check(
       !signal.aborted && writable(id).revision === revision,
@@ -431,7 +467,9 @@ export async function push({ id, sha, revision, selected }, automatic = false) {
       selected = automaticRows(state, lib);
       if (!selected.length) return 0;
     }
-    const { file, pushed } = mergeSelected(state, lib, latest.body, selected);
+    const { file, pushed } = forAchievements(lib)
+      ? mergeAchievementChanges(state,lib,latest.body,remote,selected)
+      : mergeSelected(state, lib, latest.body, selected);
     const nextSha = await putFile(
       lib,
       token,
@@ -461,7 +499,7 @@ export async function push({ id, sha, revision, selected }, automatic = false) {
             },
             fileUpdated: file.updated_at,
             sourceErrors: [],
-            entries: parseFile(file),
+            entries: forAchievements(lib)?file.entries:parseFile(file),
             synced: now(),
             error: null,
           },
@@ -521,7 +559,7 @@ function flushReadyAi() {
 async function pauseSource(lib, signal, error, until) {
   await write((s) => {
     signal.throwIfAborted();
-    check(s.libs[lib.id] === lib, "译名库已变更");
+    check(s.libs[lib.id] === lib, "翻译源已变更");
     return {
       jobs: { ["blocked:" + lib.id]: { until, message: error.message } },
     };
@@ -534,14 +572,14 @@ function dispatchAi({ lib, signal, items, timer }) {
   void queues.ai(async () => {
     try {
       signal.throwIfAborted();
-      check(state.libs[lib.id] === lib, "译名库已变更");
+      check(state.libs[lib.id] === lib, "翻译源已变更");
       const reason = sourceStatus(lib.id);
       if (reason) {
         for (const item of items) item.resolve({ blocked: true, error: reason });
         return;
       }
       await checkAccess(lib);
-      check(state.libs[lib.id] === lib, "译名库已变更");
+      check(state.libs[lib.id] === lib, "翻译源已变更");
       const games = new Map();
       for (const { appid, title, mode, resolve: done } of items) {
         if (!hasRecord(state, appid) || state.games[appid]?.original !== title) {
@@ -560,7 +598,7 @@ function dispatchAi({ lib, signal, items, timer }) {
       if (!games.size) return;
       const batch = [...games.values()];
       await addStoreHints(batch, signal);
-      check(state.libs[lib.id] === lib, "译名库已变更");
+      check(state.libs[lib.id] === lib, "翻译源已变更");
       const paused = sourceStatus(lib.id);
       if (paused) {
         for (const item of items) item.resolve({ blocked: true, error: paused });

@@ -237,7 +237,7 @@ try {
   assert.deepEqual(await visibleIds(), ["572"]);
   await pick(ui.locator("#status"), "");
   await pick(ui.locator("#source"), "");
-  await api("edit", { id: "571", action: "manual", name: "手动译名" });
+  await api("edit", { id: "571", action: "manual", name: "手动翻译" });
   await api("edit", { id: "571", action: "lock" });
   const locked = ui.locator('#rows tr:has([data-row="571"]) .tag.locked');
   await locked.hover();
@@ -263,7 +263,7 @@ try {
   await picker.click();
   await panel.waitFor();
   assert.equal(await options.count(), 5);
-  assert.equal(await options.nth(1).locator("b").innerText(), "游戏原名");
+  assert.equal(await options.nth(1).locator("b").innerText(), "保留原名");
   assert.equal(await panel.locator("[data-source-toggle]").count(), 0);
   await panel.locator(`[data-library="${duplicate.id}"]`).click();
   await picker.filter({ hasText: "重复来源" }).waitFor();
@@ -452,6 +452,8 @@ try {
   console.log(
     "Source forms, presets, per-instance credentials, cache, deletion and settings OK",
   );
+  await migration.close();
+  await ui.bringToFront();
   await testSpecialFilters(ui, api);
   await testCatalogFilters(ui, api);
   await testLibraryMenu(ui, worker, api);

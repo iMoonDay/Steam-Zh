@@ -54,7 +54,7 @@ export function sortGames(rows, { key, descending }, statuses) {
     addedAt: (r) => r.addedAt,
     modifiedAt: (r) => r.modifiedAt,
     name: listedName,
-    source: (r) => (r.mode === "original" ? "游戏原名" : r.choice?.label),
+    source: (r) => (r.mode === "original" ? "保留原名" : r.choice?.label),
     status: (r) => statuses[r.status] ?? "保留原名",
   }[key];
   return rows.sort((a, b) => {

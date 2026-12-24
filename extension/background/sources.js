@@ -1,3 +1,4 @@
+import { textPreference } from "../shared/texts.js";
 import {
   providers,
   online,
@@ -94,6 +95,7 @@ export function sourceOptions(input) {
   if (type === "mymemory")
     data.threshold = number(input.threshold ?? 85, 0, 100, "匹配阈值");
   if (type === "ai") {
+    if (input.textGroups !== undefined) data.textGroups = textPreference("textGroups", input.textGroups);
     // Empty means this source follows the current shared prompt.
     data.prompt = input.useGlobalPrompt ? "" : aiPrompt(input.prompt, "");
     if (input.endpoint || input.model || input.enabled) {

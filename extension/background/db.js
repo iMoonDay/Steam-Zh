@@ -1,3 +1,4 @@
+import {migrateAchievements} from "./achievement-migration.js";
 import {
   defaults,
   equal,
@@ -15,8 +16,10 @@ import { operationLogs } from "./operation-log.js";
 import { commitTitles } from "../shared/recommendations.js";
 import { createLogStore, findLogs, readLogTimes } from "./log-store.js";
 
-export const databaseVersion = 17;
+export const databaseVersion = 19;
 export const stores = [
+  "texts",
+  "achievementSync",
   "games",
   "rules",
   "manual",
@@ -38,8 +41,12 @@ const opened = new Promise((resolve, reject) => {
   req.onupgradeneeded = ({ oldVersion }) => {
     if (!req.result.objectStoreNames.contains("importUndo"))
       req.result.createObjectStore("importUndo");
-    createLogStore(req.result);
-    if (oldVersion === 16) return;
+    if (!req.result.objectStoreNames.contains("operationLogs")) createLogStore(req.result);
+    if (oldVersion >= 16) {
+      migrateAchievements(req.result,req.transaction,summary);
+      if (!req.result.objectStoreNames.contains("texts")) req.result.createObjectStore("texts");
+      return;
+    }
     if (req.result.objectStoreNames.contains("disabledSources"))
       req.result.deleteObjectStore("disabledSources");
     for (const k of stores) {
@@ -508,7 +515,7 @@ function summary({ time, label, undo }) {
   return {
     time,
     label,
-    count: ids.size,
+    count: ids.size + Object.keys(undo.texts ?? {}).length,
     libs: Object.keys(undo.libs ?? {}).length,
   };
 }
@@ -518,6 +525,7 @@ export function backup(s, patch, label) {
   const undo = {};
   let count = 0;
   for (const store of [
+    "texts",
     "rules",
     "manual",
     "history",

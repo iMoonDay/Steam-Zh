@@ -70,7 +70,13 @@ export async function testFill(ui, worker, api) {
   );
   await ui.locator("#keyword").fill("810004");
   assert.equal(await ui.locator("#rows :checked").count(), 0);
-  await ui.locator("#fillAll").click();
+  const fillAll = ui.getByRole("button", { name: "一键汉化", exact: true });
+  await fillAll.hover();
+  const scopeTip = ui.getByRole("tooltip").filter({ hasText: "处理全部未汉化条目，忽略当前筛选" });
+  await scopeTip.waitFor();
+  await ui.keyboard.press("Escape");
+  await scopeTip.waitFor({ state: "hidden" });
+  await fillAll.click();
   await ui
     .locator("#job p")
     .getByText(/当前批次/)

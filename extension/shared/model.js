@@ -1,3 +1,4 @@
+import { cleanPrefs, textDefaults, textPreference } from "./texts.js";
 import { recommendations } from "./recommendations.js";
 
 const titlePrompt = `你是 Steam 游戏本地化编辑。请把每款游戏或应用的完整标题译成自然、好认的简体中文，让玩家一眼看懂这是什么游戏、哪个版本。
@@ -46,6 +47,9 @@ export function lookupLimits({ libs, prefs }) {
 }
 
 export const defaults = {
+  ...textDefaults,
+  translateApps: true,
+  autoTranslateAchievements: false,
   aiPrompt: defaultAiPrompt,
   aiBatchSize: 30,
   aiConcurrency: 3,
@@ -153,7 +157,7 @@ export const providers = {
     secret: "API Key",
     machine: true,
   },
-  ai: { name: "AI 译名", secret: "API Key", machine: true },
+  ai: { name: "AI 翻译", secret: "API Key", machine: true },
   json: { name: "自定义 JSON 接口", optionalSecret: "Bearer Token（可选）" },
 };
 export const providerIds = Object.keys(providers);
@@ -252,7 +256,7 @@ export function aiAccess(input, previous) {
 }
 export function aiConfig(input, previous) {
   if (input.clearKey) {
-    check(!input.enabled, "清除密钥时需停用 AI 译名");
+    check(!input.enabled, "清除密钥时需停用 AI 翻译");
     return null;
   }
   const model = input.model?.trim();
@@ -373,6 +377,8 @@ const previousTitlePrompt = `${titlePrompt}\nosu! → osu!\n\n${outputPrompt}`;
 
 export function upgradePrefs(input = {}) {
   const { clean, ...prefs } = input;
+  if(prefs.textPrompts) prefs.textPrompts={...prefs.textPrompts};
+  cleanPrefs(prefs);
   if ([previousDefaultAiPrompt, originalPreferredPrompt, previousTitlePrompt].includes(prefs.aiPrompt))
     prefs.aiPrompt = defaultAiPrompt;
   if (clean !== undefined) {
@@ -385,6 +391,7 @@ export function upgradePrefs(input = {}) {
 }
 
 export function validatePref(key, value) {
+  if (Object.hasOwn(textDefaults,key)) return textPreference(key,value);
   if (key === "aiPrompt") return aiPrompt(value);
   if (key === "aiConcurrency") {
     check(
@@ -410,7 +417,7 @@ export function validatePref(key, value) {
     return value;
   }
   if (key === "replacements") {
-    check(Array.isArray(value), "无效的译名替换规则");
+    check(Array.isArray(value), "无效的文本替换规则");
     return value.map((rule, index) => {
       const label = "第 " + (index + 1) + " 条规则";
       check(
@@ -521,6 +528,7 @@ export function parseSteamBuff(file) {
 }
 
 export function parseFile(file) {
+  check(file?.format!=="steam-zh-achievements","请使用成就词典入口");
   check(file?.version === 1, "仅支持 v1 译名文件");
   check(
     file.locale === undefined || file.locale === "zh-Hans",
@@ -600,11 +608,11 @@ export function libraryList(libs, ids = []) {
   });
 }
 export function ordered(libs, ids) {
-  return libraryList(libs, ids).filter((l) => l.enabled);
+  return libraryList(libs, ids).filter((l) => l.enabled && l.content!=="achievements");
 }
 
 const automaticSource = (id) => id !== "manual" && id !== "smart";
-export const isLookupSource = (lib) => automaticSource(lib.id);
+export const isLookupSource = (lib) => lib.content!=="achievements" && automaticSource(lib.id);
 export const automaticCandidate = (candidates) =>
   candidates.find((c) => automaticSource(c.library));
 
@@ -697,6 +705,7 @@ function exportEntry(
 }
 
 export function libraryEntries(state, lib, preserveLocks = false) {
+  if(lib.content==="achievements")return lib.entries;
   const entries = {};
   for (const [key, entry] of Object.entries(sourceEntries(state, lib)))
     if (entry.name)
@@ -706,9 +715,10 @@ export function libraryEntries(state, lib, preserveLocks = false) {
 
 export function exportLibrary(state, id) {
   const lib = Object.hasOwn(state.libs, id) && state.libs[id];
-  check(lib, "译名库不存在");
+  check(lib, "翻译源不存在");
   const entries = libraryEntries(state, lib);
-  check(Object.keys(entries).length, "该译名库没有可导出的译名");
+  if(lib.content==="achievements")return {format:"steam-zh-achievements",version:1,locale:"zh-Hans",updated_at:now(),libraryName:lib.name,entries};
+  check(Object.keys(entries).length, "该翻译源没有可导出的译名");
   return {
     version: 1,
     locale: "zh-Hans",

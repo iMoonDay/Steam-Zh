@@ -25,7 +25,10 @@ export async function testManual(ui, api, source) {
   await ui.locator('#sourceOptions [data-library="manual"]').click();
   await picker.filter({ hasText: "手动指定" }).waitFor();
   await ui.locator('[data-id="220"][data-action=edit]').click();
-  await ui.locator('dialog [data-action="clearManualName"]').click();
+  const editor = ui.getByRole("dialog");
+  await editor.getByRole("heading", { name: "编辑译名" }).waitFor();
+  assert.equal(await editor.getByLabel("手动译名", { exact: true }).inputValue(), "第一版");
+  await editor.getByRole("button", { name: "清除手动译名" }).click();
   await ui.locator("dialog").waitFor({ state: "hidden" });
   assert.equal((await row()).mode, "auto");
   assert.equal((await row()).manualName, undefined);

@@ -423,5 +423,5 @@ globalThis.steamTitles = (() => {
       for (const el of document.querySelectorAll(pageLabels)) found.add(el);
     return found;
   }
-  return { page, identify, elements, changedElements, readTitle, visible };
+  return { page, identify, elements, changedElements, readTitle, visible, clientId };
 })();

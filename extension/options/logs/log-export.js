@@ -1,3 +1,4 @@
+import { calendars } from "../../shared/ui/calendar.js";
 import { midnight } from "../list-order.js";
 import { logDate } from "../../shared/log-diff.js";
 import { picker, icon, escape as esc } from "../view.js";
@@ -138,6 +139,7 @@ export function showLogExport(
       <button type="submit" class="primary" disabled>${icon("download")}保存文件</button>
     </footer>
   </form>`;
+  calendars(dialog);
   const form = dialog.querySelector("form");
   const { period, start, end } = form.elements;
   const status = form.querySelector('[role="status"]');

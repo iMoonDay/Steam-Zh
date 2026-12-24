@@ -1,3 +1,5 @@
+import {installation,jobAction,reconcile} from "./background/achievement-jobs.js";
+import {textAction,manageAchievements} from "./background/texts.js";
 import { read, state, write, record, queryLogs, latestLogTimes } from "./background/db.js";
 import "./background/backup/full-backup.js";
 import "./shared/wishlist.js";
@@ -63,7 +65,7 @@ import {
 
 async function query({ items, page }) {
   check(["store", "wishlist", "library", "community"].includes(page), "页面类型无效");
-  if (!state.prefs[page]) return {};
+  if (!state.prefs[page] || !state.prefs.translateApps) return {};
   if (page === "wishlist") {
     items = items.filter(({ original }) => !globalThis.steamWishlistPrice(original));
     if (!items.length) return {};
@@ -119,6 +121,7 @@ async function configure(key, value) {
     return patch;
   }, { action: "修改偏好设置" });
   if (key === "offline") cancel(true);
+  if(["autoTranslateAchievements","textGroups","offline","library"].includes(key))await reconcile();
   const names = ["display", "nameTemplate", "replacements", "skip"].includes(
     key,
   );
@@ -135,7 +138,7 @@ async function handle(m, sender) {
   await read();
   switch (m.type) {
     case "prefs": {
-      const { aiPrompt, aiBatchSize, aiConcurrency, ...displayPrefs } = state.prefs;
+      const { aiPrompt, textPrompts, aiConcurrency, ...displayPrefs } = state.prefs;
       return displayPrefs;
     }
     case "catalog":
@@ -148,17 +151,18 @@ async function handle(m, sender) {
         const { library, librarySearch, librarySort } = state.prefs;
         return {
           ...libraryIndex(state, m.ids),
-          enabled: library,
-          searchEnabled: library && librarySearch,
-          sortEnabled: library && librarySort,
+          enabled: library && state.prefs.translateApps,
+          discoverWindows: library && (state.prefs.translateApps || state.prefs.textGroups.includes("achievement")),
+          searchEnabled: library && state.prefs.translateApps && librarySearch,
+          sortEnabled: library && state.prefs.translateApps && librarySort,
         };
       }
-      if (!state.prefs.library) return;
+      if (!state.prefs.library || !state.prefs.translateApps) return;
       check(Array.isArray(m.items), "无效的游戏列表");
       const renamed = [];
       const patch = {};
       await write((s) => {
-        if (!s.prefs.library) return {};
+        if (!s.prefs.library || !s.prefs.translateApps) return {};
         const games = {};
         const ownedAppIds = [];
         for (const { id, original, appType, groups } of m.items) {
@@ -215,6 +219,17 @@ async function handle(m, sender) {
       return chrome.runtime.openOptionsPage();
   }
   const management = sender.url === chrome.runtime.getURL("options.html");
+  if(m.type==="installedGames"){
+    check(sender.url?.startsWith("https://steamloopback.host/"),"仅游戏库可用");
+    return installation(m.ids);
+  }
+  if (["textRead","textEdit","textList","achievementStart","achievementPlan","achievementStatus","achievementControl"].includes(m.type)) {
+    const url = new URL(sender.url);
+    const page = url.hostname === "steamcommunity.com" ? "community" :url.hostname==="steamloopback.host"?"library":"store";
+    check(management || ["https://steamcommunity.com","https://store.steampowered.com","https://steamloopback.host"].includes(url.origin),"仅 Steam 页面可用");
+    if(m.type.startsWith("achievement"))return jobAction(m,management);
+    return textAction(m,management,page);
+  }
   const steamTranslation =
     !management &&
     ["previewNames", "availableNames", "applyNames"].includes(m.type);
@@ -227,6 +242,10 @@ async function handle(m, sender) {
     );
   else check(management, "仅管理中心可执行此操作");
   switch (m.type) {
+    case "exportAchievements":
+    case "importAchievements":
+    case "achievementDetails":
+    case "achievementBatch":return manageAchievements(m);
     case "queryLogs":
       return queryLogs(m);
     case "snapshot": {
@@ -370,13 +389,14 @@ async function handle(m, sender) {
           await chrome.permissions.contains({
             origins: [origin],
           }),
-          "未授予该译名库访问权限",
+          "未授予该翻译源访问权限",
         );
       return saveLibrary(m.lib);
     }
     case "localNames": {
       const lib = state.libs[m.id];
       check(lib?.platform === "local", "本地词典不存在");
+      if(lib.content==="achievements")return lib.entries;
       return Object.fromEntries(
         Object.entries(lib.entries).map(([id, e]) => [id, e.name]),
       );
@@ -404,9 +424,15 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
   return true;
 });
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
-chrome.runtime.onStartup.addListener(() => schedule(true));
-chrome.runtime.onInstalled.addListener(() => schedule(true));
+async function startup(){
+  await chrome.alarms.create("achievements",{periodInMinutes:1});
+  await schedule(true);
+  await reconcile();
+}
+chrome.runtime.onStartup.addListener(startup);
+chrome.runtime.onInstalled.addListener(startup);
 chrome.alarms.onAlarm.addListener((alarm) => {
+  if(alarm.name==="achievements")void reconcile();
   if (alarm.name === "sync") schedule();
   if (alarm.name === "github-auto-push")
     runAutoPush().catch((error) => console.error("Steam-Zh", error.message));

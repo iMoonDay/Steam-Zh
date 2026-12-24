@@ -1,13 +1,15 @@
 import { check, providerIds, storeFor } from "./model.js";
 
 export const labels = {
-  games: "游戏译名",
-  libraries: "译名库",
+  games: "应用名称",
+  texts: "游戏成就",
+  libraries: "翻译源",
   settings: "设置",
   backups: "自动备份",
   credentials: "凭据",
 };
 const groups = {
+  texts: ["texts"],
   games: [
     "games",
     "rules",
@@ -140,7 +142,7 @@ export function restoreData(state, sections) {
     if (!data.credentials && !next.has(key)) continue;
     check(
       bindings.has(key) && bindings.get(key) === (next.get(key) ?? null),
-      "凭据与译名库不匹配，请同时选择对应的译名库和凭据",
+      "凭据与翻译源不匹配，请同时选择对应的翻译源和凭据",
     );
   }
   if (data.libs) {

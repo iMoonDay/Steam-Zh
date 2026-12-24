@@ -54,7 +54,7 @@ export function editReplacements(prefs, modal, call) {
       return { find: find.value, replace: replace.value, regex: regex.checked };
     });
   modal(
-    "译名替换",
+    "文本替换",
     `<div id="replaceRules">${prefs.replacements.map(row).join("")}</div>`,
     "保存",
     () =>

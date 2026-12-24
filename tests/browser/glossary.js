@@ -83,7 +83,7 @@ try {
     new Date(latest.time).toISOString(),
   );
   await click("[data-sort=original]");
-  assert.equal(await ui.locator("#sortField span").innerText(), "游戏原名");
+  assert.equal(await ui.locator("#sortField span").innerText(), "原名");
   await click("#sortField");
   await ui.locator('#pickerItems [value="original"][aria-selected="true"]').waitFor();
   await ui.keyboard.press("Escape");
@@ -103,7 +103,7 @@ try {
     await ui
       .locator("nav [data-tab]")
       .evaluateAll((nodes) => nodes.map((n) => n.dataset.tab)),
-    ["games", "libs", "logs", "prefs"],
+    ["games", "texts", "libs", "logs", "prefs"],
   );
   await click("[data-tab=prefs]");
   await click("#settings [data-action=glossary]");

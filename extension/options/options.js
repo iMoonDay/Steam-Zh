@@ -1,3 +1,7 @@
+import { calendars } from "../shared/ui/calendar.js";
+import { notifications, modalForm } from "../shared/ui/feedback.js";
+import {enhanceFields,inlineValidation} from "../shared/ui/fields.js";
+import { textView,contentSettings,promptEditor } from "./texts.js";
 import {
   $,
   escape as esc,
@@ -24,7 +28,6 @@ import {
   undoImport,
 } from "./backup-dialog.js";
 import { overview } from "../shared/transfer.js";
-import { tooltips } from "./tooltip.js";
 import { libraryDrag } from "./library-drag.js";
 import { libraryMenu, showCache } from "./library-menu.js";
 import { gameSelection } from "./game-selection.js";
@@ -39,7 +42,9 @@ import { editTemplate, editReplacements } from "./editors/name-editor.js";
 import { sourcePicker, fieldPickers } from "./source-picker.js";
 import { providers, online, canQuery, providerPermission } from "../shared/model.js";
 
-tooltips($("#tooltip"));
+globalThis.steamScrollbars(document.head);
+globalThis.steamTooltips($("#tooltip"));
+inlineValidation();
 const selected = new Set();
 const syncPicker = sourcePicker(
   $("#rows"),
@@ -81,13 +86,15 @@ const sorting = libraryDrag($("#libraries"), async (ids) => {
 let state,
   group = "all",
   visible = [],
-  generation = 0,
-  noticeTimer;
+  generation = 0;
 const dialog = $("dialog"),
   form = $("#form");
 const syncFields = fieldPickers($("#pickerOptions"), form);
 dialog.addEventListener("close", () => {
-  if (!dialog.open) form.onsubmit = null;
+  if (!dialog.open) {
+    form.onsubmit = null;
+    dialog.removeAttribute("aria-labelledby");
+  }
   for (const input of form.querySelectorAll("input[type=password]"))
     input.value = "";
 });
@@ -104,16 +111,7 @@ async function call(type, data = {}) {
   if (result.error) throw new Error(result.error);
   return result.data;
 }
-function notice(message, bad = false) {
-  clearTimeout(noticeTimer);
-  const n = dialog.open ? $("#feedback") : $("#notice");
-  n.textContent = message;
-  n.hidden = false;
-  n.classList.toggle("bad", bad);
-  noticeTimer = setTimeout(() => {
-    n.hidden = true;
-  }, 5000);
-}
+const notice = notifications(dialog, $("#notice"));
 async function run(fn) {
   try {
     await fn();
@@ -125,9 +123,9 @@ let expiryTimer;
 const order = { key: "id", descending: false };
 const sortFields = {
   id: "AppID",
-  original: "游戏原名",
-  name: "中文译名",
-  source: "译名来源",
+  original: "原名",
+  name: "译名",
+  source: "翻译来源",
   status: "状态",
   addedAt: "添加时间",
   modifiedAt: "修改时间",
@@ -178,12 +176,12 @@ function renderGames() {
   $("#empty").innerHTML =
     icon("gamepad-2") +
     (state.rows.length
-      ? "<h2>未找到符合筛选条件的游戏</h2><p></p>" +
+      ? "<h2>未找到符合筛选条件的条目</h2><p></p>" +
         ($("#activeFilters").hidden ? button("reset", "list-filter", "清空筛选") : "")
-      : "<h2>暂无游戏记录</h2><p>已启用的来源共收录 " +
-        state.libs.filter((l) => l.enabled).reduce((a, l) => a + l.count, 0) +
+      : "<h2>暂无应用名称记录</h2><p>已启用的来源共收录 " +
+        state.libs.filter((l) => l.enabled&&l.content!=="achievements").reduce((a, l) => a + l.count, 0) +
         " 条译名</p>" +
-        button("showLibs", "library-big", "查看译名库"));
+        button("showLibs", "library-big", "查看翻译源"));
   renderSelection();
 }
 function renderSelection() {
@@ -229,6 +227,7 @@ function renderJob(job) {
   panel.querySelector("b").textContent =
     `${label}（${job.done} / ${job.total}）`;
   const bar = panel.querySelector("progress");
+  bar.dataset.state = job.error || (!active && job.failed) ? "error" : job.paused || job.draining ? "paused" : active ? "active" : "done";
   bar.max = job.total;
   bar.value = job.done;
   panel.querySelector("span").textContent =
@@ -265,8 +264,11 @@ function renderJob(job) {
   dismiss.dataset.tip = active ? "结束任务" : "关闭";
   dismiss.setAttribute("aria-label", dismiss.dataset.tip);
 }
+const modal = modalForm({ dialog, form, run, notice, reload });
+const contents=textView({call,modal,run,notice,getState:()=>state,saveExport,saveSingle,action,editLib,backup:()=>exportBackup(modal,"texts")});
 let logsPage;
 function tab(key) {
+  if (key==="games" || key==="texts") $("#translationNav").open=true;
   for (const node of document.querySelectorAll("main section"))
     node.hidden = node.id !== key;
   for (const b of document.querySelectorAll("[data-tab]")) {
@@ -297,8 +299,10 @@ async function reload() {
   $("#stats").innerHTML = statsHTML(data.rows);
   if (expanded && $("#stats details")) $("#stats details").open = true;
   $("#offline").checked = data.prefs.offline;
-  if (!$("#settings .picker[aria-expanded=true], #settings input[type=number]:focus"))
-    $("#settings").innerHTML = settings(data.prefs);
+  if (!$("#settings .picker[aria-expanded=true], #settings .ui-stepper:focus-within")) {
+    $("#settings").innerHTML = settings(data.prefs, contentSettings(data.prefs));
+    enhanceFields($("#settings"));
+  }
   if (!sorting()) {
     const openLibraries = new Set(Array.from(
       document.querySelectorAll("#libraries [data-library]:has(details[open])"),
@@ -306,31 +310,11 @@ async function reload() {
     ));
     $("#libraries").innerHTML = data.libs
       .map((l) => library(l, data.prefs.offline, openLibraries.has(l.id))).join("") ||
-      "<p>暂无译名库</p>";
+      "<p>暂无翻译源</p>";
     syncLibraryMenu();
   }
   renderGames();
-}
-function modal(title, body, submit, handler, extra = "") {
-  form.innerHTML = `<h2>${esc(title)}</h2>${body}<p id="feedback" hidden></p>
-    <footer>${extra}<button type="button" class="cancel" data-action="close">取消</button><button class="primary">${submit}</button></footer>`;
-  form.onsubmit = (e) => {
-    e.preventDefault();
-    run(async () => {
-      const submitter = e.submitter;
-      if (submitter) submitter.disabled = true;
-      try {
-        const message = await handler(Object.fromEntries(new FormData(form)));
-        if (typeof message === "function") return message();
-        dialog.close();
-        if (message) notice(message);
-        await reload();
-      } finally {
-        if (submitter) submitter.disabled = false;
-      }
-    });
-  };
-  dialog.showModal();
+  await contents.refresh();
 }
 function confirmRemoval(title, body, submit, handler) {
   modal(title, body, submit, handler);
@@ -402,7 +386,7 @@ async function editLib(
   const defaults = {
     name: initialName,
     branch: "main",
-    path: "names.json",
+    path: lib.content==="achievements"?"achievements.json":"names.json",
     endpoint: info?.origin,
     field: "data.name",
     cacheDays: 7,
@@ -416,6 +400,9 @@ async function editLib(
     lib.id && !remote
       ? `<label>来源类型<input disabled value="${esc(types[type])}"></label>`
       : `<label>来源类型${picker('name="platform"', lib.id ? { github: types.github, gitee: types.gitee } : types, type)}</label>`;
+  const contentField=remote||local?lib.id
+    ? `<p>词典类型 · ${lib.content==="achievements"?"成就":"应用名称"}</p>`
+    : `<label>词典类型${picker('name="content"',{names:"应用名称",achievements:"成就"},lib.content??"names")}</label>`:"";
   let fields = "";
   if (remote) {
     fields =
@@ -424,11 +411,11 @@ async function editLib(
       field("文件路径", "path") +
       `<label>访问模式${picker('name="access"', accessLabels, lib.access)}</label>
       <label hidden>Token<input type="password" name="token" autocomplete="new-password" disabled></label>
-      <label class="record wide" hidden><input type="checkbox" name="autoPush" disabled ${lib.autoPushSince ? "checked" : ""}><span>自动推送到 GitHub（每 5 分钟）<small>公开仓库的译名对所有人可见。</small></span></label>
+      <label class="record wide" hidden><input type="checkbox" name="autoPush" disabled ${lib.autoPushSince ? "checked" : ""}><span>自动推送到 GitHub（每 5 分钟）<small>公开仓库中的译文和成就原文对所有人可见，包括隐藏成就。</small></span></label>
       <div id="mirrorEditor"></div>`;
   } else if (local) {
     const names = lib.id ? await call("localNames", { id: lib.id }) : {};
-    fields = `<label class="wide">词典内容（AppID 与译名）<textarea name="names" rows="12" required spellcheck="false" placeholder='{"220": "半条命2"}'>${lib.id ? esc(JSON.stringify(names, null, 2)) : ""}</textarea></label>`;
+    fields = `<label class="wide"><span id="dictionaryLabel">词典内容（AppID 与译名）</span><textarea name="names" rows="12" required spellcheck="false" placeholder='{"220": "半条命2"}'>${lib.id ? esc(JSON.stringify(names, null, 2)) : ""}</textarea></label>`;
   } else {
     if (type === "ai") {
       fields += aiFields(lib, field, secret, state.prefs.aiPrompt);
@@ -464,12 +451,17 @@ async function editLib(
   const value = (v) => {
     const data = {
       ...v,
+      ...(lib.id&&lib.content?{content:lib.content}:{}),
       id: lib.id,
       platform: v.platform ?? type,
       enabled: lib.id === "manual" || (!!v.enabled && !v.clearKey),
       clearKey: !!v.clearKey,
     };
-    if (type === "ai") data.useGlobalPrompt = !!v.useGlobalPrompt;
+    if (type === "ai") {
+      data.useGlobalPrompt = !!v.useGlobalPrompt;
+      data.textGroups = new FormData(form).getAll("aiGroup");
+      delete data.aiGroup;
+    }
     if (remote) {
       data.mirrors = readMirrors();
       data.autoPush = !!v.autoPush && data.enabled;
@@ -488,7 +480,7 @@ async function editLib(
     lib.id === "manual"
       ? fields
       : `<div class="source-head">${selector}${field("名称", "name", "来源名称", 'maxlength="512"')}</div>` +
-          fields +
+          contentField + fields +
           `<label class="record wide"><input type="checkbox" name="enabled" ${(lib.enabled ?? true) ? "checked" : ""}>启用来源</label>`,
     "保存",
     async (v) => {
@@ -503,11 +495,27 @@ async function editLib(
       ? button("test", "globe", "测试连接", "", false, state.prefs.offline)
       : "",
   );
+  const dictionaryType=form.elements.namedItem("content");
+  const content=()=>dictionaryType?.value??lib.content??"names";
+  function updateContent(){
+    const achievements=content()==="achievements";
+    if(remote){
+      const path=form.elements.path;
+      if(["names.json","achievements.json"].includes(path.value))path.value=achievements?"achievements.json":"names.json";
+      path.dispatchEvent(new Event("input"));
+    }else if(local){
+      $("#dictionaryLabel").textContent=achievements?"成就词典 entries（建议通过导入添加词条）":"词典内容（AppID 与译名）";
+      form.elements.names.placeholder=achievements?"{}":'{"220":"半条命2"}';
+      if(!lib.id&&achievements&&!form.elements.names.value)form.elements.names.value="{}";
+    }
+  }
+  if(dictionaryType)dictionaryType.onchange=updateContent;
+  if(local)updateContent();
   if (!lib.id)
     form.elements.platform.onchange = (event) => {
       const name = form.elements.namedItem("name").value;
       run(() =>
-        editLib({}, event.target.value, name === info?.name ? "" : name),
+        editLib({content:content()}, event.target.value, name === info?.name ? "" : name),
       );
     };
   if (info) {
@@ -529,7 +537,7 @@ async function editLib(
     $("#mirrorEditor"),
     lib,
     state.prefs.offline,
-    async (m) => call("test", { lib: m, parentId: lib.id }),
+    async (m) => call("test", { lib: {...m,content:content()}, parentId: lib.id }),
   );
   const { access, platform, repository, token, autoPush, branch, path } =
     form.elements;
@@ -571,7 +579,7 @@ async function editLib(
           const count = await call("test", {
             lib: value(Object.fromEntries(new FormData(form))),
           });
-          notice("成功读取 " + count + " 条译名");
+          notice("成功读取 " + count + (content()==="achievements"?" 条成就译文":" 条译名"));
         } finally {
           test.disabled = false;
         }
@@ -583,20 +591,24 @@ async function previewPush(lib) {
   if (lib.revision !== data.revision)
     throw new Error("仓库配置已变更，请刷新页面后重试。");
   if (!data.rows.length) {
-    notice("暂无待推送的译名");
+    notice(lib.content==="achievements"?"暂无待推送的成就译文":"暂无待推送的译名");
     return;
   }
   const changes = data.rows
     .map(
-      (row, i) => `<label class="diff-row">
+      (row, i) => lib.content==="achievements"?`<label class="diff-row">
+      <input type="checkbox" value="${i}" name="change" aria-label="选择成就 ${i+1}">
+      <span><small>AppID ${esc(row.appId)} · ${row.kind==="achievement.name"?"名称":"描述"} · ${row.hidden?"隐藏成就":esc(row.original)}</small>${row.hidden?"已遮盖":esc(row.before)||"新增"}</span>
+      ${icon("chevron-right")}<strong>${row.hidden?"已遮盖":esc(row.name)}</strong></label>`:`<label class="diff-row">
     <input type="checkbox" value="${i}" name="change" aria-label="选择 ${row.id}">
     <span><small>AppID ${row.id}（${esc(state.libs.find((l) => l.id === row.source)?.name ?? "手动")}）</small>${esc(row.before) || "新增"}</span>
     ${icon("chevron-right")}<strong>${esc(row.name)}</strong></label>`,
     )
     .join("");
   modal(
-    "推送译名",
+    lib.content==="achievements"?"推送成就译文":"推送译名",
     `<p>${repositoryHTML(lib)}<br><small>提交版本：<code>${esc(data.sha.slice(0, 8))}</code></small></p>
+    ${lib.content==="achievements"?"<p>将提交所选成就的原文与译文，包括选中的隐藏成就。公开仓库的历史记录对所有人可见。</p>":""}
     <label class="record"><input type="checkbox" name="selectAll">全选（${data.rows.length}）</label>
     <div class="diff-list">${changes}</div>`,
     "确认推送",
@@ -610,7 +622,7 @@ async function previewPush(lib) {
         sha: data.sha,
         revision: data.revision,
       });
-      return "已推送 " + count + " 条译名";
+      return "已推送 " + count + (lib.content==="achievements"?" 条成就译文":" 条译名");
     },
   );
   const submit = form.querySelector(".primary");
@@ -633,12 +645,13 @@ async function previewPush(lib) {
 async function saveExport(data) {
   if (!window.showSaveFilePicker)
     throw new Error("当前环境不支持选择保存位置，无法导出文件。");
-  let type = "export";
+  let type = data.achievements?"exportAchievements":"export";
   let suggestedName = data.delta ? "steam-zh-changes.json" : "steam-zh.json";
+  if(data.achievements)suggestedName=data.delta?"achievement-changes.json":"achievements.json";
   if (data.id) {
     type = "exportLibrary";
     const lib = state.libs.find((l) => l.id === data.id);
-    if (!lib) throw new Error("译名库不存在");
+    if (!lib) throw new Error("翻译源不存在");
     const name = lib.name
       .replace(/\.json$/i, "")
       .replace(/[\\/:*?"<>|\x00-\x1f]/g, "_");
@@ -662,7 +675,7 @@ async function saveExport(data) {
   const writable = await handle.createWritable();
   await writable.write(content);
   await writable.close();
-  return "已导出 " + Object.keys(file.entries).length + " 条译名";
+  return "已导出 " + Object.keys(file.entries).length + (file.format==="steam-zh-achievements"?" 条成就译文":" 条译名");
 }
 async function previewPull(lib) {
   const { id } = lib;
@@ -671,7 +684,9 @@ async function previewPull(lib) {
     .map(
       (
         r,
-      ) => `<div class="pull-row"><span><small><span class="tag">${r.kind}</span> AppID ${r.id}</small>${esc(r.before) || "无"}</span>
+      ) => lib.content==="achievements"?`<div class="pull-row"><span><small>${esc(r.kind)} · AppID ${esc(r.appId)} · ${r.hidden?"隐藏成就":esc(r.original)}</small>${r.hidden?"已遮盖":esc(r.before)||"无"}</span>
+      ${icon("chevron-right")}<strong>${r.hidden?"已遮盖":esc(r.after)||"无"}</strong>
+      ${r.conflict?'<small class="bad">保留当前个人规则或官方译文</small>':""}</div>`:`<div class="pull-row"><span><small><span class="tag">${r.kind}</span> AppID ${r.id}</small>${esc(r.before) || "无"}</span>
     ${icon("chevron-right")}<strong>${esc(r.after) || "无"}</strong>
     ${r.conflict ? `<small class="bad">发生冲突，将保留个人规则「${esc(r.conflict)}」</small>` : ""}</div>`,
     )
@@ -685,7 +700,7 @@ async function previewPull(lib) {
     "确认同步",
     async () => {
       const count = await call("applyPull", { id, key: data.key });
-      return "同步完成，共 " + count + " 条译名";
+      return "同步完成，共 " + count + (lib.content==="achievements"?" 条成就译文":" 条译名");
     },
   );
 }
@@ -700,8 +715,8 @@ async function showHistory(row) {
       : v?.mode === "locked" || v?.mode === "manual"
         ? `<span class="tag locked">已锁定</span> ${esc(v.name)}`
         : v?.mode === "original"
-          ? "游戏原名"
-          : "自动汉化";
+          ? "保留原名"
+          : "自动选择";
   const describe = (r, key) =>
     label(r[key]) +
     (Object.hasOwn(r, key + "Manual")
@@ -734,7 +749,7 @@ async function showBackups() {
       (
         x,
       ) => `<label class="record"><input type="radio" required name="backup" value="${x.id}">
-    <span>${esc(x.label)}<small>${new Date(x.time).toLocaleString()}　${x.count} 款游戏 · ${x.libs} 个译名库</small></span></label>`,
+    <span>${esc(x.label)}<small>${new Date(x.time).toLocaleString()}　${x.count} 条 · ${x.libs} 个翻译源</small></span></label>`,
     )
     .join("");
   modal(
@@ -762,6 +777,9 @@ async function action(a, id, b) {
   const row = state.rows.find((r) => r.id === id),
     lib = state.libs.find((l) => l.id === id);
   switch (a) {
+    case "pullAchievements":return contents.pull(id?[id]:[...selected]);
+    case "textPrompts":
+      return promptEditor(state.prefs,modal,call);
     case "editAiPrompt":
       return editAiPrompt(state.prefs, modal, call);
     case "glossary":
@@ -834,7 +852,7 @@ async function action(a, id, b) {
         notice(
           name
             ? `测试成功，返回译名「${name}」`
-            : "连接成功，未查询到测试游戏的中文译名。",
+            : "连接成功，未查询到测试游戏的译文。",
         );
       } finally {
         await reload();
@@ -872,6 +890,10 @@ async function action(a, id, b) {
           return "别名与排序设置已保存";
         },
       );
+    case "achRestore":
+    case "achUndo":
+      dialog.close();
+      return action(a==="achRestore"?"backups":"undoImport");
     case "backups":
       return showBackups();
     case "editLinks":
@@ -956,7 +978,7 @@ async function action(a, id, b) {
     case "export":
       return modal(
         "导出 JSON",
-        `<label>导出范围${picker('name="scope"', { all: "全部有效译名", delta: "本地汉化增量", games: "游戏记录（含规则和历史）" })}</label>`,
+        `<label>导出范围${picker('name="scope"', { all: "全部生效译名", delta: "本地汉化增量", games: "游戏记录（含规则和历史）" })}</label>`,
         "选择保存位置",
         (v) =>
           v.scope === "games"
@@ -982,24 +1004,24 @@ async function action(a, id, b) {
       const ids = id ? [id] : [...selected];
       const target = id
         ? `「${esc(row.original || row.choice?.name || id)}」（AppID ${id}）`
-        : `所选 ${ids.length} 款游戏`;
+        : `所选 ${ids.length} 条`;
       return confirmRemoval(
         "删除本地记录",
         `<p>是否删除${target}的本地记录？</p>
          <p>系统将在删除前自动备份。删除范围包括个人规则、别名、排序名、修改历史、汉化增量和在线缓存。</p>
-         <p>此操作不影响 Steam 游戏及译名库内容。再次识别时，系统将重新登记相关游戏。</p>`,
+         <p>此操作不影响 Steam 游戏及翻译源内容。再次识别时，系统将重新登记相关游戏。</p>`,
         "确认删除",
         async () => {
           await call("deleteGames", { ids });
           for (const key of ids) selected.delete(key);
-          return `已删除 ${ids.length} 款游戏的本地记录`;
+          return `已删除 ${ids.length} 条本地记录`;
         },
       );
     }
     case "clearManual":
       return confirmRemoval(
         "清空手动指定词典",
-        `<p>确认清空全部 ${lib.count} 条手动译名？已锁定的译名将保留。</p>`,
+        `<p>确认清空全部 ${lib.count} 条手动翻译？已锁定的译名将保留。</p>`,
         "清空",
         async () => {
           await call("save", {
@@ -1105,7 +1127,13 @@ document.addEventListener("change", (e) =>
   run(async () => {
     const el = e.target,
       { pref, row, lib } = el.dataset;
-    if (pref || lib) {
+    if(pref==="autoTranslateAchievements"&&el.checked){el.checked=false;return contents.authorize()}
+    if (el.dataset.textGroup) {
+      const value=Array.from(document.querySelectorAll("[data-text-group]:checked"),b=>b.dataset.textGroup);
+      await call("set",{key:"textGroups",value});
+      await reload();
+    } else if (pref || lib) {
+      if (el.type === "number" && !el.reportValidity()) return;
       try {
         if (pref)
           await call("set", {
@@ -1150,6 +1178,13 @@ document.addEventListener("change", (e) =>
       if (files.length === 1 && files[0].name.toLowerCase().endsWith(".json")) {
         const file = files[0];
         const data = JSON.parse(await file.text());
+        if(data?.format==="steam-zh-achievements"){
+          const summary=await call("importAchievements",{file:data});
+          return modal("导入成就词典",`<p>${esc(file.name)}</p><p>将写入 ${summary.count} 条，其中更新 ${summary.conflicts} 条。跳过 ${summary.skipped} 条相同、锁定、保留原文、已指定或已有官方译文的记录。导入前会自动备份。</p>`,"确认导入",async()=>{
+            const result=await call("importAchievements",{file:data,confirm:summary});
+            return "已导入 "+result.count+" 条成就译文";
+          });
+        }
         if (
           data?.type === "steam-buff-names" ||
           (!data?.format && data?.entries)
@@ -1180,16 +1215,16 @@ document.addEventListener("change", (e) =>
           name: file.name,
         });
         return (
-          `已导入 ${count} 条译名` +
+          `已导入 ${count} 条${data.format==="steam-zh-achievements"?"成就译文":"译名"}` +
           (skipped ? `，跳过 ${skipped} 条无译名记录` : "")
         );
       };
       if (id) {
         const target = state.libs.find((l) => l.id === id);
-        if (!target) throw new Error("译名库不存在");
+        if (!target) throw new Error("翻译源不存在");
         modal(
           "导入到「" + target.name + "」",
-          `<p>将「${esc(file.name)}」合并到此词典。相同 AppID 的词条会被覆盖，其余词条保留。文件中的锁定标记将被忽略。</p>`,
+          `<p>将「${esc(file.name)}」合并到此词典。相同标识的词条会被覆盖，其余词条保留。文件中的锁定标记将被忽略。</p>`,
           "确认导入",
           load,
         );
@@ -1242,6 +1277,7 @@ $("#extraFilters").addEventListener("beforetoggle", (event) => {
 });
 let refreshTimer;
 chrome.runtime.onMessage.addListener((m) => {
+  if (m.type === "textsChanged") return run(contents.refresh);
   if (m.type === "progress") {
     renderJob(m.job);
     if (!m.job || m.job.paused || m.job.done === m.job.total) run(reload);
@@ -1253,5 +1289,7 @@ chrome.runtime.onMessage.addListener((m) => {
   }
 });
 window.addEventListener("focus", () => run(reload));
+enhanceFields(document);
+calendars(document);
 tab("games");
 run(reload);

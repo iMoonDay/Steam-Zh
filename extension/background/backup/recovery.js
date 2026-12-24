@@ -1,3 +1,5 @@
+import {forAchievements,parseAchievementEntries} from "../achievement-library.js";
+import {cleanGroups} from "../../shared/texts.js";
 import {
   check,
   now,
@@ -57,6 +59,7 @@ function subscription(l) {
     priority,
     enabled,
     access,
+    ...(forAchievements(l)&&{content:"achievements"}),
     mirrors: mirrorConfigs(l),
     name: title(l.name),
   };
@@ -81,7 +84,7 @@ function ruleData(v) {
   if (v?.mode === "source") {
     check(
       typeof v.library === "string" && v.library.length > 0,
-      "译名来源无效",
+      "翻译来源无效",
     );
     return {
       mode: "source",
@@ -125,7 +128,7 @@ export function exportLibraries() {
         if (remoteLibrary(lib))
           return { id, ...subscription(lib), synced, fileUpdated, entries };
         if (online(lib)) return { ...onlineConfig(lib), entries };
-        return { id, name, platform, enabled, entries };
+        return { id, name, platform, enabled, entries,...(forAchievements(lib)&&{content:"achievements"}) };
       },
     ),
   });
@@ -183,7 +186,7 @@ function importOnline(s, patch, item, order) {
   const { id, platform, enabled } = item;
   const old = s.libs[id];
   check(!old || old.platform === platform, "来源类型冲突");
-  const config = sourceOptions(item);
+  const config = sourceOptions(cleanGroups({...item}));
   const name = title(item.name);
   if (s.credentials[id]) return;
   const changed =
@@ -218,7 +221,7 @@ export async function importLibraries(file) {
     "整库文件格式无效",
   );
   let preserved = 0;
-  await write((s) => {
+  await write(async (s) => {
     const patch = { libs: {}, settings: {} };
     const ids = new Set();
     for (const item of file.libraries) {
@@ -232,7 +235,7 @@ export async function importLibraries(file) {
             (local && (id === "manual" || id === "starter" || Object.hasOwn(providers, id)))) &&
           typeof enabled === "boolean" &&
           (local || online(item) || remoteLibrary(item)),
-        "译名库标识重复或配置无效",
+        "翻译源标识重复或配置无效",
       );
       ids.add(id);
       const name = title(item.name);
@@ -249,12 +252,13 @@ export async function importLibraries(file) {
               ]),
             )
           : item.entries;
-      const entries = parseFile({ ...file, entries: values });
+      if(forAchievements(item))check(id!=="manual"&&!online(item),"成就词典类型无效");
+      const entries = forAchievements(item)?await parseAchievementEntries(values):parseFile({ ...file, entries: values });
       const old = s.libs[id];
-      check(!old || old.platform === platform, `译名库「${name}」与现有译名库的类型冲突`);
+      check(!old || old.platform === platform&&forAchievements(old)===forAchievements(item), `翻译源「${name}」与现有翻译源的类型冲突`);
       const order = old?.order ?? Date.now() + ids.size;
       if (local) {
-        for (const entry of Object.values(entries)) entry.locked = false;
+        if(!forAchievements(item))for (const entry of Object.values(entries)) entry.locked = false;
         if (id === "manual") {
           check(enabled && name === old.name, "手动指定词典配置无效");
           Object.assign(patch, manualPatch(s, entries, false));
@@ -266,6 +270,7 @@ export async function importLibraries(file) {
             enabled,
             order,
             priority: old?.priority ?? 100,
+            ...(forAchievements(item)&&{content:"achievements"}),
             entries: { ...old?.entries, ...entries },
           };
         }
@@ -315,7 +320,7 @@ export async function importLibraries(file) {
       ids.add(lib.id);
     patch.settings.libraryOrder = [...ids];
     return patch;
-  }, { backupLabel: "导入整个译名库" });
+  }, { backupLabel: "导入整个翻译源" });
   await updated(true);
   return { count: file.libraries.length, preserved };
 }
@@ -352,7 +357,7 @@ export async function importSettings(file) {
     const prefs = { ...s.prefs };
     for (const [k, v] of Object.entries(upgradePrefs(file.prefs))) {
       if (k === "steam" || k === "heybox") continue;
-      prefs[k] = validatePref(k, v);
+      prefs[k] = k==="autoTranslateAchievements" ? false : validatePref(k, v);
     }
     const patch = {
       settings: { default: prefs },
@@ -445,7 +450,7 @@ export async function importSettings(file) {
       check(
         Array.isArray(file.libraryOrder) &&
           file.libraryOrder.every((id) => typeof id === "string"),
-        "译名库顺序无效",
+        "翻译源顺序无效",
       );
       const list = libraryList(
         { ...s.libs, ...patch.libs },
@@ -505,6 +510,7 @@ export async function restore(id) {
     delete patch.cache;
     delete patch.disabledSources;
     if (patch.settings?.default) {
+      patch.settings.default.autoTranslateAchievements=false;
       delete patch.settings.default.steam;
       delete patch.settings.default.heybox;
     }

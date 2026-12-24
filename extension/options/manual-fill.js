@@ -35,7 +35,7 @@ function choices({ candidates, error }) {
 export async function manualFill(rows, modal, call, saved, state) {
   const { ai, size, concurrency } = lookupLimits(state);
   const games = rows.filter((r) => !["original", "locked"].includes(r.mode));
-  if (!games.length) throw new Error("所选游戏均已锁定或已选择游戏原名");
+  if (!games.length) throw new Error("所选条目均已锁定或已选择保留原名");
   const skipped = rows.length - games.length;
   const results = new Map();
   modal(

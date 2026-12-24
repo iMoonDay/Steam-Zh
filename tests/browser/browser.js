@@ -139,7 +139,7 @@ try {
   console.log("Library, ten titles, shortcut, node reuse and restore OK");
   await testTitles(context, api);
   await testCommunity(context, api);
-  await testClientWindows(context);
+  await testClientWindows(context,api);
   const launcher = await context.newPage();
   await launcher.goto("https://steamloopback.host/index.html");
   async function openDesktop(html = fixture) {
@@ -424,7 +424,9 @@ try {
     assert.ok(
       [
         "/background/db.js",
+        "/background/achievement-migration.js",
         "/shared/model.js",
+        "/shared/texts.js",
         "/shared/recommendations.js",
         "/shared/title-suffixes.js",
         "/shared/log-diff.js",
@@ -509,7 +511,9 @@ try {
     assert.ok(
       [
         "/background/db.js",
+        "/background/achievement-migration.js",
         "/shared/model.js",
+        "/shared/texts.js",
         "/shared/recommendations.js",
         "/shared/title-suffixes.js",
         "/shared/log-diff.js",

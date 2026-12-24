@@ -1,4 +1,5 @@
-import { check, parseFile, repositoryURL } from "../shared/model.js";
+import {parseDictionary} from "./achievement-library.js";
+import { check, repositoryURL } from "../shared/model.js";
 import { credential } from "./repository.js";
 
 export function mirrorConfigs(lib) {
@@ -68,7 +69,8 @@ export async function readSnapshot(lib, signal, fetchOne) {
           sourceErrors: errors,
         };
       }
-      const entries = parseFile(result.body);
+      const entries = await parseDictionary(lib,result.body);
+      signal.throwIfAborted();
       const updated = result.body.updated_at;
       const prior = lib.fileUpdated;
       if (

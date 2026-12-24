@@ -76,7 +76,7 @@ export async function testCatalogFilters(ui, api) {
   await expectIds(1, 2, 3, 4, 5);
   const more = ui.locator("#moreFilters");
   const unowned = ui.locator('[data-group="unowned"]');
-  const ignore = ui.getByRole("switch", { name: "忽略未拥有" });
+  const ignore = ui.getByRole("switch", { name: "隐藏未拥有的应用" });
   const ownership = ui.locator("#ownership");
   assert.equal(await unowned.locator("small").innerText(), "1");
   await more.click();

@@ -4,29 +4,6 @@
     "Microsoft YaHei UI",
     "PingFang SC",
     sans-serif;
-  --canvas: #f7f8fa;
-  --surface: #fff;
-  --text: #20242a;
-  --muted: #68717d;
-  --line: #e9ebee;
-  --border: #dce0e5;
-  --accent: #087859;
-  --accent-hover: #056247;
-  --selected: #e0f4eb;
-  --hover: #f1f8f5;
-  --danger: #b43631;
-  --danger-bg: #fff0ee;
-  --radius: 8px;
-  --popup-radius: 12px;
-  --pill: 999px;
-  --shadow: 0 8px 32px #20242a14, 0 2px 6px #20242a0a;
-  --xs: 4px;
-  --sm: 8px;
-  --md: 12px;
-  --lg: 16px;
-  --xl: 24px;
-  --xxl: 32px;
-  --ease: 150ms ease;
   --sidebar-width: 216px;
   color: var(--text);
   background: var(--canvas);
@@ -48,33 +25,7 @@ p {
   display: none !important;
 }
 button,
-input,
-textarea {
-  font: inherit;
-  color: inherit;
-  min-width: 0;
-  transition:
-    color var(--ease),
-    background-color var(--ease),
-    border-color var(--ease);
-}
-button,
-.search,
-input:not([type="checkbox"], [type="radio"]),
-textarea {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  min-height: 40px;
-  padding: var(--sm) var(--md);
-}
-button,
-label:has(input[type="checkbox"]),
-input[type="checkbox"] {
-  cursor: pointer;
-}
-button,
-.filters,
+:is(.filters, .achievement-filters),
 .heading,
 .brand,
 nav,
@@ -83,54 +34,11 @@ nav,
 .tabs,
 .line,
 .actions,
-#bulk,
+:is(#bulk, #achievementBulk),
 footer {
   display: flex;
   align-items: center;
   gap: var(--sm);
-}
-button {
-  justify-content: center;
-  white-space: nowrap;
-  font-weight: 500;
-}
-button:enabled:hover {
-  background: var(--hover);
-  color: var(--accent);
-  border-color: #bcdccd;
-}
-button:disabled {
-  opacity: 0.44;
-  cursor: default;
-}
-button.primary {
-  background: var(--accent);
-  border-color: transparent;
-  color: white;
-}
-button.primary:enabled:hover {
-  color: white;
-  background: var(--accent-hover);
-  border-color: transparent;
-}
-button.primary.danger {
-  background: var(--danger);
-}
-button.primary.danger:enabled:hover {
-  background: #982b27;
-}
-button.icon {
-  padding: 0;
-  width: 32px;
-  min-height: 32px;
-  flex: none;
-  color: var(--muted);
-  border: none;
-  background: transparent;
-}
-button.icon:enabled:hover {
-  color: var(--accent);
-  background: var(--selected);
 }
 .heading button.icon {
   width: 40px;
@@ -139,17 +47,6 @@ button.icon:enabled:hover {
 .heading button.icon svg {
   width: 19px;
   height: 19px;
-}
-svg {
-  width: 17px;
-  height: 17px;
-  stroke: currentColor;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-  flex: none;
-  vertical-align: middle;
 }
 .wrap {
   max-width: 1260px;
@@ -200,6 +97,29 @@ nav svg {
   width: 20px;
   height: 20px;
 }
+#translationNav summary {
+  min-height: 44px;
+  padding-inline: var(--lg);
+  gap: var(--md);
+  color: var(--muted);
+  font-weight: 600;
+}
+#translationNav summary::before {order: 1; margin-left: auto}
+#translationNav [role=group] {
+  display: grid;
+  gap: var(--xs);
+  margin-left: var(--lg);
+  border-left: 1px solid var(--line);
+  padding-left: var(--sm);
+}
+#translationNav button {min-height: 38px}
+#translationNav button svg {width: 17px; height: 17px}
+#translationNav:has(.active) summary {color: var(--accent)}
+@media(max-width:1070px){
+  #translationNav summary {justify-content:center; padding:0; gap:2px}
+  #translationNav [role=group] {margin:0; padding-left:0}
+  #translationNav summary::before {margin:0; width:5px; height:5px}
+}
 nav button.active,
 nav button.active:hover {
   background: var(--selected);
@@ -228,26 +148,8 @@ h2 {
   margin: var(--xxl) 0 var(--xl);
   flex-wrap: wrap;
 }
-#games .heading {
+:is(#games, #texts) .heading {
   margin-bottom: var(--md);
-}
-.search {
-  flex: 1;
-  color: var(--muted);
-  padding: 0 var(--md);
-}
-.search input[type="search"] {
-  border: 0;
-  min-height: 0;
-  padding: 0;
-  outline: 0;
-  flex: 1;
-  color: var(--text);
-}
-.search:focus-within {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
-  color: var(--accent);
 }
 #gameFilters,
 #mainFilters,
@@ -255,12 +157,12 @@ h2 {
 #modifiedPicker {
   display: contents;
 }
-.filters {
+:is(.filters, .achievement-filters) {
   display: grid;
   grid-template-columns: minmax(230px, 3fr) repeat(2, minmax(144px, 1fr)) 132px;
 }
-.filters .search,
-.filters .picker,
+:is(.filters, .achievement-filters) .search,
+:is(.filters, .achievement-filters) .picker,
 #moreFilters {
   min-width: 0;
   height: 40px;
@@ -366,15 +268,15 @@ h2 {
   border-radius: var(--pill);
   padding-inline: 6px;
 }
-.filters .picker {
+:is(.filters, .achievement-filters) .picker {
   gap: 6px;
   padding-inline: var(--md);
 }
 @media (max-width: 800px) {
-  .filters {
+  :is(.filters, .achievement-filters) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) 130px;
   }
-  .filters .search {
+  :is(.filters, .achievement-filters) .search {
     grid-column: 1 / -1;
   }
 }
@@ -411,11 +313,11 @@ h2 {
   min-height: 32px;
   cursor: pointer;
 }
-#sortField {
+:is(#sortField, #achievementSort) {
   min-width: 98px;
   border-radius: var(--radius) 0 0 var(--radius);
 }
-#sortDirection {
+:is(#sortDirection, #achievementDirection) {
   border-left: 1px solid var(--line);
   border-radius: 0 var(--radius) var(--radius) 0;
 }
@@ -452,7 +354,7 @@ h2 {
 label[for="all"] {
   display: none;
 }
-#stats .rate progress {
+:is(#stats, #achievementMetrics) .rate progress {
   width: 64px;
   height: 6px;
   margin-left: 6px;
@@ -547,10 +449,10 @@ dialog:has(#terms, .series-preview) {
   background: #ffffffa6;
   color: var(--accent);
 }
-.wrap:has(#games:not([hidden])) {
+.wrap:has(:is(#games, #texts):not([hidden])) {
   padding-bottom: 0;
 }
-#games {
+:is(#games, #texts) {
   height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -560,6 +462,7 @@ dialog:has(#terms, .series-preview) {
   overflow: auto;
   flex: 0 1 auto;
 }
+.content-scroll,
 .scroll {
   border-radius: var(--radius);
   background: var(--surface);
@@ -570,6 +473,7 @@ dialog:has(#terms, .series-preview) {
   scrollbar-gutter: stable;
   scroll-padding-top: 56px;
 }
+.content-scroll thead,
 .scroll thead {
   position: sticky;
   top: 0;
@@ -695,55 +599,25 @@ td small {
   color: var(--danger);
   background: var(--danger-bg);
 }
-input[type="checkbox"] {
-  accent-color: var(--accent);
-  width: 15px;
-  height: 15px;
-  margin: 0;
-}
-input[role="switch"] {
-  appearance: none;
-  width: 35px;
-  height: 20px;
-  border-radius: var(--pill);
-  background: #a3abb5;
-  flex: none;
-  padding: 3px;
-}
-input[role="switch"]:checked {
-  background: var(--accent);
-}
-input[role="switch"]:before {
-  display: block;
-  content: "";
-  width: 14px;
-  height: 14px;
-  background: var(--surface);
-  border-radius: 50%;
-  transition: transform var(--ease);
-}
-input[role="switch"]:checked:before {
-  transform: translateX(15px);
-}
 .offline input {
   margin-left: auto;
 }
-#empty {
+:is(#empty, #textEmpty) {
   text-align: center;
   padding: min(8dvh, 64px) var(--lg);
 }
-#empty > svg {
+:is(#empty, #textEmpty) > svg {
   width: 40px;
   height: 40px;
   color: var(--accent);
   stroke-width: 1.35;
   margin-bottom: var(--md);
 }
-#empty p {
+:is(#empty, #textEmpty) p {
   color: var(--muted);
   margin: var(--sm) 0 var(--lg);
 }
-#empty button {
+:is(#empty, #textEmpty) button {
   margin: auto;
 }
 #libraries .grip {
@@ -885,8 +759,8 @@ h2 + .line {
 #settings .picker {
   width: min(168px, 58%);
 }
-#settings input[type="number"] {
-  width: 90px;
+#settings .ui-stepper {
+  width: 132px;
   flex: none;
 }
 #globalAiPrompt {
@@ -895,7 +769,7 @@ h2 + .line {
   line-height: 1.6;
   resize: vertical;
 }
-#job {
+:is(#job, #achievementProgress) {
   display: flex;
   align-items: center;
   gap: var(--md);
@@ -906,40 +780,40 @@ h2 + .line {
   overflow-wrap: anywhere;
   flex-wrap: wrap;
 }
-#job > div {
+:is(#job, #achievementProgress) > div {
   flex: 1 1 260px;
   min-width: 0;
 }
-#job progress {
+:is(#job, #achievementProgress) progress {
   display: block;
   accent-color: var(--accent);
   width: 100%;
   margin: 6px 0;
   height: 10px;
 }
-#job span {
+:is(#job, #achievementProgress) span {
   font-size: 13px;
 }
-#job small {
+:is(#job, #achievementProgress) small {
   display: block;
 }
-#job small,
+:is(#job, #achievementProgress) small,
 #feedback,
 #notice {
   white-space: pre-line;
 }
-#job details {
+:is(#job, #achievementProgress) details {
   flex: 1 0 100%;
   min-width: 0;
   border-top: 1px solid #c8e4d8;
   padding-top: 8px;
   font-size: 13px;
 }
-#job summary {
+:is(#job, #achievementProgress) summary {
   cursor: pointer;
   font-weight: 600;
 }
-#job p:not(:empty) {
+:is(#job, #achievementProgress) p:not(:empty) {
   margin-top: 6px;
   color: var(--accent);
   overflow-wrap: anywhere;
@@ -989,9 +863,9 @@ h2 + .line {
 #fillLog .failed {
   color: var(--danger);
 }
-#stats,
+:is(#stats, #achievementMetrics),
 .metrics,
-#stats .source,
+:is(#stats, #achievementMetrics) .source,
 dialog label.record,
 .pull-row {
   display: flex;
@@ -999,12 +873,12 @@ dialog label.record,
   gap: 12px;
   overflow-wrap: anywhere;
 }
-#stats,
+:is(#stats, #achievementMetrics),
 .metrics,
 .pull-row {
   flex-wrap: wrap;
 }
-#stats {
+:is(#stats, #achievementMetrics) {
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: var(--xl);
@@ -1022,17 +896,17 @@ dialog label.record,
   font-variant-numeric: tabular-nums;
 }
 .metrics span:last-child b,
-#stats summary:hover {
+:is(#stats, #achievementMetrics) summary:hover {
   color: var(--accent);
 }
-#stats summary {
+:is(#stats, #achievementMetrics) summary {
   cursor: pointer;
 }
-#stats .source {
+:is(#stats, #achievementMetrics) .source {
   margin-top: 6px;
   justify-content: end;
 }
-#stats progress {
+:is(#stats, #achievementMetrics) progress {
   width: 90px;
   accent-color: var(--accent);
 }
@@ -1068,11 +942,6 @@ dialog label.record,
 .history-change > svg {
   color: var(--muted);
 }
-.record input[type="radio"] {
-  min-height: auto;
-  flex: none;
-  accent-color: var(--accent);
-}
 .record:has(:checked) {
   background: var(--selected);
   border-radius: var(--radius);
@@ -1090,14 +959,14 @@ dialog label.record:has(input[type="checkbox"]) {
   font-size: 15px;
   font-weight: 600;
 }
-#bulk {
+:is(#bulk, #achievementBulk) {
   padding: var(--sm) var(--md);
   margin-bottom: var(--md);
   border-radius: var(--radius);
   flex-wrap: wrap;
   background: var(--selected);
 }
-#bulk button {
+:is(#bulk, #achievementBulk) button {
   font-size: 13px;
   min-height: 30px;
   padding: 4px 9px;
@@ -2190,7 +2059,7 @@ footer button:first-child:not(.cancel) {
   #libs h1 {
     width: 100%;
   }
-  .filters .picker {
+  :is(.filters, .achievement-filters) .picker {
     gap: 5px;
     padding-inline: 7px;
   }
@@ -2317,7 +2186,7 @@ footer button:first-child:not(.cancel) {
   #fillAll {
     flex: 1;
   }
-  #stats {
+  :is(#stats, #achievementMetrics) {
     font-size: 12px;
     margin-bottom: var(--lg);
   }
@@ -2344,7 +2213,7 @@ footer button:first-child:not(.cancel) {
     max-width: 100%;
     overflow-wrap: anywhere;
   }
-  .filters {
+  :is(.filters, .achievement-filters) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) 54px;
     gap: 6px;
   }
@@ -2384,10 +2253,192 @@ footer button:first-child:not(.cancel) {
     grid-template-columns: auto auto;
     gap: 4px 14px;
   }
-  #stats .rate progress {
+  :is(#stats, #achievementMetrics) .rate progress {
     width: 42px;
   }
   td .source-picker {
     padding-inline: var(--xs);
   }
+}
+.text-groups {
+  display: flex;
+  gap: var(--sm);
+  flex-wrap: wrap;
+  align-items: center;
+  margin: var(--md) 0;
+}
+.text-groups label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding-right: 12px;
+}
+@media (max-width: 600px) {
+  #games .heading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #games .heading {
+    grid-template-columns: minmax(0, 1fr) 36px 36px;
+  }
+  #games .heading button.icon {
+    width: 36px;
+  }
+  #games [data-action="new"] {
+    grid-column: 1/2;
+  }
+  #fillAll {
+    grid-column: 2/-1;
+  }
+  #games h1,
+  #texts h1 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 420px) {
+  #games .heading {
+    grid-template-columns: 36px 36px 1fr 1fr;
+  }
+  #games .heading h1 {
+    grid-column: 1/-1;
+  }
+  #games .heading button.icon {
+    grid-row: 2;
+  }
+  #games .heading [data-action="new"] {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  #games .heading #fillAll {
+    grid-column: 4;
+    grid-row: 2;
+  }
+}
+
+/* Achievement groups use the management toolbar, table and status styles. */
+#achievementSourceField, #achievementStatusField {display: contents}
+.achievement-filters .picker:not([value=""]) {
+  color: var(--accent);
+  background: var(--selected);
+  border-color: #bcdccd;
+}
+.achievement-filters [data-action="pullId"] {min-width:0}
+#achievementScroll {
+  --game-columns: 44px minmax(0, 1.7fr) minmax(85px, .65fr) minmax(165px, 1fr) 116px 132px;
+  scroll-padding-top: 48px;
+}
+#achievementScroll:focus-visible { outline-offset:-2px }
+.achievement-columns,
+#achievementList > details > summary {
+  display: grid;
+  grid-template-columns: var(--game-columns);
+  gap: 0;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.achievement-columns {
+  position: sticky;
+  top:0;
+  background:#f0f2f5;
+  box-shadow:0 1px var(--line);
+  z-index:2;
+  height:48px;
+  font-weight:500;
+  font-size:12px;
+}
+.achievement-columns > input,
+#achievementList > details > summary::before {
+  justify-self:center;
+  margin:0;
+}
+.achievement-columns > span, .achievement-game > span {
+  padding-inline:var(--md);
+  min-width:0;
+}
+.achievement-columns > span:last-child {padding-left:var(--xl)}
+.achievement-columns > span:nth-child(4) {white-space:nowrap}
+#achievementFilter:not([value=""]) small,#achievementSource:not([value=""]) small {background:var(--surface);color:var(--accent)}
+#achievementList > details {border-bottom:1px solid var(--line)}
+#achievementList > details > summary {min-height:68px;padding-block:var(--md)}
+#achievementList > details > summary:hover,
+#achievementList > details[open] > summary {background:var(--hover)}
+#achievementList > details[open] > summary::before {color:var(--accent)}
+.achievement-game strong {font-size:14px;color:var(--text);font-weight:600;overflow-wrap:anywhere}
+.achievement-game small {font-family:Consolas,monospace}
+.achievement-name > span {display:flex;flex-wrap:wrap;gap:var(--sm);margin-top:2px}
+.achievement-rate {display:flex;align-items:center;gap:var(--sm);font-variant-numeric:tabular-nums;white-space:nowrap}
+.achievement-rate progress {width:min(50%,90px);height:6px;min-width:0}
+.achievement-game .actions, .achievement-field .actions {gap:var(--xs)}
+#achievementList .achievement-section > summary {
+  min-height:36px;
+  padding:var(--xs) var(--lg);
+  border-block:1px solid var(--line);
+  color:var(--muted);
+  background:var(--canvas);
+  font-size:13px;
+  gap:var(--md);
+  overflow-wrap:anywhere;
+}
+#achievementList .achievement-section > summary:hover {color:var(--accent)}
+.achievement-table {min-width:0}
+.achievement-table thead {position:static;background:var(--surface)}
+.achievement-table th:first-child:empty {padding:0}
+.achievement-table th:last-child {width:164px;padding-left:20px}
+.achievement-table th:nth-child(5) {width:100px}
+.achievement-field td:nth-child(2),.achievement-field td:nth-child(3){white-space:pre-wrap}
+.achievement-field .game-meta {font-family:inherit}
+.achievement-field:has(input:checked) td {background:var(--selected)}
+.achievement-field:last-child td {border-bottom:0}
+.achievement-field td:nth-child(4){overflow-wrap:anywhere}
+.no-fields {padding:var(--lg) var(--xl)}
+#achievementProgress {max-height:24dvh; overflow:auto}
+@media(max-width:910px){
+  #achievementScroll {--game-columns:36px minmax(0,1fr) 142px 90px 116px;scroll-padding-top:36px}
+  .achievement-columns {height:36px}
+  .achievement-game > span,.achievement-columns > span {padding-inline:var(--xs)}
+  .achievement-columns > span:nth-child(3), .achievement-game .achievement-count {display:none}
+  .achievement-rate progress {width:50px}
+  .achievement-columns > span:last-child {padding-left:var(--md)}
+  .achievement-table thead {display:none}
+  .achievement-field {
+    display:grid;
+    grid-template-columns:34px minmax(0,1fr) auto;
+    gap:var(--xs);
+    align-items:center;
+    padding:var(--sm) var(--xs) var(--sm) 0;
+    border-bottom:1px solid var(--line);
+  }
+  .achievement-field:hover {background:var(--hover)}
+  .achievement-field:has(input:checked) {background:var(--selected)}
+  .achievement-field td:first-child {grid-area:1/1/5/2}
+  .achievement-field td:nth-child(2) {grid-area:2/2/3/-1; display:block}
+  .achievement-field td:nth-child(3) {grid-area:1/2}
+  .achievement-field td:nth-child(4) {grid-area:3/2;justify-self:start;max-width:100%}
+  .achievement-field td:nth-child(5) {grid-area:1/3}
+  .achievement-field td:last-child {grid-area:3/3;justify-self:end}
+  .achievement-field td [data-action="edit"] {display:grid}
+  .achievement-field .actions {gap:0}
+}
+@media(max-width:600px){
+  #texts .heading {gap:var(--xs);margin-top:var(--lg)}
+  #texts .heading h1 {font-size:18px;flex:1 0 calc(100% - 148px)}
+  #texts .heading button.icon {width:32px;min-height:36px}
+  #texts .heading button:not(.icon) {flex:1 1 auto;padding-inline:var(--xs);gap:var(--xs);font-size:13px}
+  .achievement-filters [data-action=pullId] span {display:none}
+  #achievementScroll {--game-columns:30px minmax(0,1fr) auto}
+  .achievement-columns > span:not(#achievementGames){display:none}
+  .achievement-columns #achievementGames{grid-column:2/-1}
+  #achievementList > details > summary {row-gap:var(--xs);padding-right:var(--xs)}
+  .achievement-game::before {grid-area:1/1/3/2}
+  .achievement-name {grid-area:1/2}
+  .achievement-game > span:nth-child(4){grid-area:1/3;justify-self:end}
+  .achievement-rate {grid-area:2/2;font-size:12px;gap:var(--xs);min-width:0}
+  .achievement-rate progress {width:min(42%,72px)}
+  .achievement-game .actions {grid-area:2/3;justify-self:end;gap:0}
+}
+@media(max-width:420px){
+  #texts .heading button:not(.icon) svg {display:none}
+  .achievement-filters .picker small {display:none}
 }

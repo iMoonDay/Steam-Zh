@@ -28,6 +28,8 @@
         capture,
         signal: events.signal,
       });
+    if(["library","community"].includes(page()))
+      globalThis.mountAchievements(window,page(),events.signal);
     const records = new Map();
     const recent = new Map();
     let prefs,
@@ -78,38 +80,42 @@ form input{grid-column:1/-1;margin:0 0 5px}
 input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
 [role=alert]{color:#ffb1a7;overflow-wrap:anywhere;padding:0 8px}
 </style><div id="backdrop" hidden aria-hidden="true"></div>
-<section id="gameMenu" hidden aria-label="游戏译名">
+<section id="gameMenu" hidden aria-label="应用名称翻译">
 <header><span></span><small></small></header>
 <div role="menu" aria-label="译名操作" aria-orientation="horizontal">
-<button role="menuitem" id="edit" title="编辑" aria-label="编辑">
+<button role="menuitem" id="edit" data-tip="编辑" aria-label="编辑">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
 </button>
-<button role="menuitem" id="fill" title="汉化" aria-label="汉化">
+<button role="menuitem" id="fill" data-tip="汉化" aria-label="汉化">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
 </button>
-<button role="menuitem" id="open" title="管理中心" aria-label="管理中心">
+<button role="menuitem" id="getAchievements" data-tip="拉取成就" aria-label="拉取成就">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H3v2q0 4 5 4M17 5h4v2q0 4-5 4M12 13v7M7 21h10"/></svg>
+</button>
+<button role="menuitem" id="open" data-tip="管理中心" aria-label="管理中心">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
 </button>
 </div>
 <form hidden>
-<input maxlength="512" required aria-label="手动译名">
-<button type="button" id="clearInEditor" title="重置" aria-label="重置" hidden>
+<input maxlength="512" required aria-label="手动翻译">
+<button type="button" id="clearInEditor" data-tip="重置" aria-label="重置" hidden>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v6h6"/><path d="M3.05 11a9 9 0 1 0 .5-4.5L3 8"/></svg>
 </button>
 <button type="button" id="close">取消</button>
 <button type="submit">保存</button></form><div role="alert"></div></section>
-<section id="namesPopup" hidden role="dialog" aria-label="有效译名">
+<section id="namesPopup" hidden role="dialog" aria-label="生效译文">
 <div id="namesTools">
-<span id="namesStatus" role="status">译名选择</span>
-<button type="button" id="refreshNames" title="重新查询" aria-label="重新查询">
+<span id="namesStatus" role="status">选择译文</span>
+<button type="button" id="refreshNames" data-tip="重新查询" aria-label="重新查询">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.64 5.64A9 9 0 0 1 20 12"/><path d="M4 12a9 9 0 0 0 14.36 6.36"/></svg>
 </button>
-<button type="button" id="closeNames" title="关闭" aria-label="关闭">
+<button type="button" id="closeNames" data-tip="关闭" aria-label="关闭">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12"/><path d="m6 6 12 12"/></svg>
 </button>
 </div>
-<div id="names" aria-label="有效译名列表" role="list"></div>
+<div id="names" aria-label="生效译文列表" role="list"></div>
 </section>`;
+    globalThis.steamPanel(shadow, events.signal);
     const box = shadow.getElementById("gameMenu"),
       backdrop = shadow.getElementById("backdrop"),
       form = shadow.querySelector("form"),
@@ -134,7 +140,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       menu.hidden = false;
       namesPopup.hidden = true;
       names.replaceChildren();
-      namesStatus.textContent = "译名选择";
+      namesStatus.textContent = "选择译文";
       latestNameResult = undefined;
       namesResultKey = "";
       error.textContent = "";
@@ -147,6 +153,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       shadow.querySelector("span").textContent = record.original;
       shadow.querySelector("small").textContent = "AppID " + record.id;
       fillButton.disabled = (prefs.offline && !record.data?.hasSmart) || record.data?.mode === "locked";
+      shadow.getElementById("getAchievements").disabled=prefs.offline||!prefs.textGroups.includes("achievement");
       anchor = { x: event.clientX, y: event.clientY };
       backdrop.hidden = false;
       box.hidden = false;
@@ -246,17 +253,27 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       error.textContent = "";
       namesPopup.hidden = true;
       names.replaceChildren();
-      namesStatus.textContent = "译名选择";
+      namesStatus.textContent = "选择译文";
       latestNameResult = undefined;
       namesResultKey = "";
       menu.hidden = true;
       form.hidden = false;
+      input.removeAttribute("aria-invalid");
       input.value =
         record.data?.manualName || record.data?.name || record.original;
       updateResetButton();
       position();
       input.focus({ preventScroll: true });
       input.select();
+    };
+    shadow.getElementById("getAchievements").onclick=async e=>{
+      if(!target||!e.isTrusted)return;
+      const game=target;
+      try{
+        const message=await call("achievementStart",{mode:"sync",ids:[game.id]});
+        if(target===game)error.textContent=message;
+      }catch(e){if(target===game)error.textContent=e.message}
+      if(target===game)position();
     };
     shadow.getElementById("open").onclick = () => {
       close();
@@ -266,7 +283,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
     shadow.getElementById("closeNames").onclick = () => {
       namesPopup.hidden = true;
       names.replaceChildren();
-      namesStatus.textContent = "译名选择";
+      namesStatus.textContent = "选择译文";
       latestNameResult = undefined;
       namesResultKey = "";
       fillButton.focus({ preventScroll: true });
@@ -276,7 +293,18 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       clearInEditor.hidden =
         input.value.trim() === target?.record.original.trim();
     }
-    input.addEventListener("input", updateResetButton);
+    input.addEventListener("invalid", e => {
+      e.preventDefault();
+      error.textContent = "请填写译文";
+      input.setAttribute("aria-invalid","true");
+      input.focus();
+      position();
+    });
+    input.addEventListener("input", () => {
+      input.removeAttribute("aria-invalid");
+      error.textContent = "";
+      updateResetButton();
+    });
     async function save(action) {
       const session = target;
       if (!session || session.saving) return;
@@ -330,7 +358,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       session.saving = true;
       refreshNamesButton.disabled = true;
       namesPopup.hidden = false;
-      namesStatus.textContent = "正在查询所有译名来源…";
+      namesStatus.textContent = "正在查询所有翻译来源…";
       positionNamesPopup();
       refreshNamesButton.focus({ preventScroll: true });
       try {
@@ -338,7 +366,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
           id: session.id,
         });
         if (target !== session || box.hidden || namesPopup.hidden) return;
-        namesStatus.textContent = "译名选择";
+        namesStatus.textContent = "选择译文";
         latestNameResult = result;
         const resultKey = JSON.stringify(
           result.candidates.map(({ library, label, name, smartKey, relevance, baseOriginal }) => ({
@@ -580,6 +608,9 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       refreshing = false;
       recent.clear();
       prefs = next;
+      if (!prefs.translateApps)
+        for (const key of ["community", "store", "wishlist", "library"])
+          prefs[key] = false;
       formatName = globalThis.steamNameFormatter(prefs);
       revision++;
       observer.disconnect();
@@ -651,7 +682,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
         if (!namesPopup.hidden) {
           namesPopup.hidden = true;
           names.replaceChildren();
-          namesStatus.textContent = "译名选择";
+          namesStatus.textContent = "选择译文";
           latestNameResult = undefined;
           namesResultKey = "";
           fillButton.focus({ preventScroll: true });
@@ -826,7 +857,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
   document.addEventListener("steam-zh:search", (event) => {
     if (typeof event.detail === "string") answer(event.detail);
   });
-  let catalogEnabled = false;
+  let catalogEnabled = false, discoverWindows = false;
   const requestCatalog = () =>
     document.dispatchEvent(new Event("steam-zh:read-catalog"));
   document.addEventListener("steam-zh:catalog", async (event) => {
@@ -868,7 +899,8 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
       Object.assign(index.keys, result.data.keys);
       Object.assign(index.sort, result.data.sort);
     } else index = result.data;
-    if (catalogEnabled !== index.enabled) {
+    if (catalogEnabled !== index.enabled || discoverWindows !== index.discoverWindows) {
+      discoverWindows = index.discoverWindows;
       catalogEnabled = index.enabled;
       scheduleScans();
       if (catalogEnabled) requestCatalog();
@@ -914,14 +946,25 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
   // Steam can create or replace the desktop long after index.html loads.
   const discover = () =>
     document.dispatchEvent(new Event("steam-zh:find-desktop"));
-  let discovery, catalogTimer;
+  let discovery, catalogTimer, initialScan;
+  document.addEventListener("steam-zh:installed",({detail})=>{
+    if(discoverWindows&&typeof detail==="string")
+      chrome.runtime.sendMessage({type:"installedGames",ids:JSON.parse(detail)}).catch(()=>{});
+  });
+  function scanGames(){
+    document.dispatchEvent(new Event("steam-zh:read-installation"));
+    if(catalogEnabled)requestCatalog();
+  }
   function scheduleScans() {
     clearInterval(discovery);
     clearInterval(catalogTimer);
-    if (!catalogEnabled) return;
+    clearTimeout(initialScan);
+    if (!discoverWindows) return;
     discover();
     discovery = setInterval(discover, document.hidden ? 6000 : 1500);
-    catalogTimer = setInterval(requestCatalog, document.hidden ? 60000 : 10000);
+    scanGames();
+    initialScan=setTimeout(scanGames,2000);
+    catalogTimer = setInterval(scanGames, document.hidden ? 60000 : 10000);
   }
   document.addEventListener("visibilitychange", () => {
     scheduleScans();
@@ -931,6 +974,7 @@ input{width:100%;background:#111c23;margin-bottom:10px;outline-color:#78c7ef}
     if (event.persisted) return;
     clearInterval(discovery);
     clearInterval(catalogTimer);
+    clearTimeout(initialScan);
     clearTimeout(indexTimer);
     chrome.runtime.onMessage.removeListener(changed);
     chrome.storage.local.onChanged.removeListener(onNameIndexChange);

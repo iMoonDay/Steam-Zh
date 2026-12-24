@@ -6,7 +6,7 @@ export async function testDelete(ui, api, worker) {
   const query = () => api("query", { items, page: "library" });
   await api("set", { key: "offline", value: true });
   await query();
-  await api("edit", { id, action: "manual", name: "手动译名" });
+  await api("edit", { id, action: "manual", name: "手动翻译" });
   await api("organize", { id, value: { aliases: ["别名"], sortName: "AAA" } });
   await api("organize", {
     id: other,
@@ -73,7 +73,7 @@ export async function testDelete(ui, api, worker) {
   await api("restore", { id: backup.id });
   assert.equal(await cacheCount(), 1);
   const restored = (await rows()).find((r) => r.id === id);
-  assert.equal(restored.choice.name, "手动译名");
+  assert.equal(restored.choice.name, "手动翻译");
   assert.equal(restored.organization.sortName, "AAA");
   assert.equal((await api("history", { id })).length, 1);
   await ui.reload();
@@ -87,7 +87,7 @@ export async function testDelete(ui, api, worker) {
   const fresh = (await rows())[0];
   assert.equal(fresh.mode, "auto");
   assert.equal(fresh.choice.name, "词典译名");
-  assert.equal(fresh.manualName, "手动译名");
+  assert.equal(fresh.manualName, "手动翻译");
   assert.equal(fresh.organization, undefined);
   console.log("Delete, cancel, backup, restore, batch and rediscovery OK");
 }

@@ -144,7 +144,7 @@ export async function testTranslation(ui, api, worker, one, two) {
   const before = await count();
   await picker.click();
   await panel.locator('[data-library="original"]').click();
-  await picker.filter({ hasText: "游戏原名" }).waitFor();
+  await picker.filter({ hasText: "保留原名" }).waitFor();
   assert.equal(await listedName(id), "First Light");
   assert.equal((await row()).mode, "original");
   assert.equal((await row()).choice, undefined);
@@ -152,12 +152,12 @@ export async function testTranslation(ui, api, worker, one, two) {
   assert.equal((await api("export", { delta: true })).entries[id], undefined);
   await api("query", { items: [items[0]], page: "library" });
   await api("batch", { ids: [id], action: "fill" });
-  await assert.rejects(api("previewNames", { id }), /游戏原名/);
+  await assert.rejects(api("previewNames", { id }), /保留原名/);
   assert.equal(await count(), before);
   await ui.reload();
   await ui.locator("#source").click();
   await ui.locator('#pickerOptions [value="original"] span').click();
-  await picker.filter({ hasText: "游戏原名" }).waitFor();
+  await picker.filter({ hasText: "保留原名" }).waitFor();
   assert.equal(await ui.locator("#rows tr").count(), 1);
   await picker.click();
   assert.equal(
@@ -171,7 +171,7 @@ export async function testTranslation(ui, api, worker, one, two) {
   const blankPicker = ui.locator(`[data-source-game="${blank}"]`);
   await blankPicker.click();
   await panel.locator('[data-library="original"]').click();
-  await blankPicker.filter({ hasText: "游戏原名" }).waitFor();
+  await blankPicker.filter({ hasText: "保留原名" }).waitFor();
   assert.equal(await listedName(blank), "Unlisted");
   const originals = ui.locator('#tabs [data-group="original"]');
   assert.equal(await originals.locator("small").innerText(), "1");

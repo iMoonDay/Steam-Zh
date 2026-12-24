@@ -4,8 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Steam 汉化小助手</title>
+    <link rel="stylesheet" href="shared/ui/tokens.css" />
+    <link rel="stylesheet" href="shared/ui/base.css" />
     <link rel="stylesheet" href="options/options.css" />
     <link rel="stylesheet" href="options/logs/log-view.css" />
+    <link rel="stylesheet" href="shared/ui/controls.css" />
+    <link rel="stylesheet" href="shared/ui/calendar.css" />
+    <script src="shared/ui/scrollbars.js"></script>
+    <script src="shared/ui/tooltip.js"></script>
     <script src="shared/smart-menu.js"></script>
     <script type="module" src="options/options.js"></script>
   </head>
@@ -15,12 +21,17 @@
         <i data-icon="languages"></i><span>Steam 汉化小助手</span>
       </div>
       <nav aria-label="管理中心">
-        <button data-tab="games" data-tip="游戏译名" aria-label="游戏译名">
-          <i data-icon="gamepad-2"></i><span>游戏译名</span>
+        <details open id="translationNav">
+          <summary data-tip="翻译管理" aria-label="翻译管理"><i data-icon="languages"></i><span>翻译管理</span></summary>
+          <div role="group" aria-label="翻译管理">
+            <button data-tab="games" aria-controls="games" data-tip="应用名称" aria-label="应用名称"><i data-icon="gamepad-2"></i><span>应用名称</span></button>
+            <button data-tab="texts" aria-controls="texts" data-tip="成就" aria-label="成就"><i data-icon="list-checks"></i><span>成就</span></button>
+          </div>
+        </details>
+        <button data-tab="libs" data-tip="翻译源" aria-label="翻译源">
+          <i data-icon="library-big"></i><span>翻译源</span>
         </button>
-        <button data-tab="libs" data-tip="译名库" aria-label="译名库">
-          <i data-icon="library-big"></i><span>译名库</span>
-        </button>
+        <button data-action="glossary" data-tip="术语表" aria-label="术语表"><i data-icon="book-open"></i><span>术语表</span></button>
         <button data-tab="logs" data-tip="操作日志" aria-label="操作日志">
           <i data-icon="history"></i><span>操作日志</span>
         </button>
@@ -43,7 +54,7 @@
       <section id="games" hidden>
         <div class="game-controls">
           <div class="heading">
-            <h1>游戏译名</h1>
+            <h1>应用名称</h1>
             <button
               data-action="import"
               class="icon"
@@ -61,7 +72,7 @@
               <i data-icon="download"></i>
             </button>
             <button data-action="new"><i data-icon="plus"></i>添加译名</button>
-            <button data-action="start" class="primary" id="fillAll" disabled>
+            <button data-action="start" class="primary" id="fillAll" data-tip="处理全部未汉化条目，忽略当前筛选" disabled>
               <i data-icon="list-checks"></i>一键汉化
             </button>
           </div>
@@ -75,7 +86,7 @@
               ><input
                 id="keyword"
                 type="search"
-                placeholder="游戏名称、拼音、别名或 AppID"
+                placeholder="原名、译名、拼音、别名或 AppID"
                 aria-label="搜索"
             /></label>
             <div id="gameFilters">
@@ -117,7 +128,7 @@
                   </div>
                 </div>
                 <label class="ownership-toggle">
-                  忽略未拥有
+                  隐藏未拥有的应用
                   <input type="checkbox" role="switch" id="ignoreUnowned" />
                 </label>
                 <div id="advancedSearch" role="group" aria-labelledby="advancedTitle">
@@ -125,11 +136,11 @@
                     <strong id="advancedTitle"><i data-icon="search"></i>高级搜索</strong>
                     <button type="button" id="clearAdvanced" aria-label="清空高级搜索">清空</button>
                   </div>
-                  <label for="searchOriginal" data-tip="可单独搜索符号。用双引号保留空格和符号，例如 “Half-Life”">游戏原名</label>
+                  <label for="searchOriginal" data-tip="可单独搜索符号。用双引号保留空格和符号，例如 “Half-Life”">原名</label>
                   <input id="searchOriginal" type="search" placeholder="原名或拼音" />
                   <label for="searchAppId">AppID</label>
                   <input id="searchAppId" type="search" inputmode="numeric" placeholder="完整或部分 AppID" />
-                  <label for="searchName" data-tip="可单独搜索符号。用双引号保留空格和符号，例如 “半条命 2”">中文译名</label>
+                  <label for="searchName" data-tip="可单独搜索符号。用双引号保留空格和符号，例如 “半条命 2”">译名</label>
                   <input id="searchName" type="search" placeholder="当前译名或拼音" />
                 </div>
               </div>
@@ -144,7 +155,7 @@
           </div>
           <div id="bulk" hidden></div>
         </div>
-        <div class="scroll" role="region" aria-label="游戏列表" tabindex="0">
+        <div class="scroll" role="region" aria-label="应用名称列表" tabindex="0">
           <table>
             <thead>
               <tr>
@@ -156,10 +167,10 @@
                   /><label for="all">全选筛选结果</label>
                 </th>
                 <th>
-                  <button data-sort="original">游戏原名</button>
+                  <button data-sort="original">原名</button>
                 </th>
-                <th><button data-sort="name">中文译名</button></th>
-                <th><button data-sort="source">译名来源</button></th>
+                <th><button data-sort="name">译名</button></th>
+                <th><button data-sort="source">翻译来源</button></th>
                 <th><button data-sort="status">状态</button></th>
                 <th>操作</th>
               </tr>
@@ -169,9 +180,10 @@
           <div id="empty" hidden></div>
         </div>
       </section>
+      <section id="texts" hidden></section>
       <section id="libs" hidden>
         <div class="heading">
-          <h1>译名库</h1>
+          <h1>翻译源</h1>
           <button id="importMenuButton" popovertarget="importMenu">
             <i data-icon="upload"></i>导入<i data-icon="chevron-right"></i>
           </button>
@@ -186,7 +198,7 @@
             <i data-icon="plus"></i>添加来源
           </button>
         </div>
-        <p class="library-help">自动选择时，按从上到下的顺序使用第一个可用译名。拖动左侧手柄可调整优先级。手动指定和智能推荐需单独选择。</p>
+        <p class="library-help">拖动左侧手柄可调整优先级。应用名称按顺序取首个可用译名，手动指定和智能推荐需单独选择。成就优先使用 Steam 官方简中，缺译可由已启用的 AI 翻译源补齐。</p>
         <div id="libraries"></div>
       </section>
       <section id="logs" hidden></section>
@@ -202,13 +214,13 @@
       accept=".json,application/json"
       hidden
     />
-    <div id="gameMenu" popover="auto" role="menu" aria-label="游戏操作"></div>
-    <div id="libraryMenu" popover="auto" role="menu" aria-label="译名库操作"></div>
+    <div id="gameMenu" popover="auto" role="menu" aria-label="条目操作"></div>
+    <div id="libraryMenu" popover="auto" role="menu" aria-label="翻译源操作"></div>
     <div
       id="sourceOptions"
       popover="auto"
       role="listbox"
-      aria-label="选择译名来源"
+      aria-label="选择翻译来源"
     ></div>
     <div id="pickerOptions" popover="auto" role="group">
       <label class="search" hidden>

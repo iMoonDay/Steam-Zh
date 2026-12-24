@@ -61,7 +61,7 @@ export async function fillAction(action, selected) {
         !busy && (!current || current.offset === current.ids.length),
         "已有未完成的汉化任务",
       );
-      check(canQuery(s), "暂无可用的在线译名库");
+      check(canQuery(s), "暂无可用的在线翻译源");
       if (retry) {
         check(current?.failedIds?.length, "暂无可重试的游戏");
         selected = current.failedIds.filter(
@@ -85,7 +85,7 @@ export async function fillAction(action, selected) {
           "游戏列表已更新，请重新选择。",
         );
       }
-      check(ids.length, "暂无需要汉化译名的游戏");
+      check(ids.length, "暂无待汉化的条目");
       const fill = {
         ids,
         compare,
@@ -118,7 +118,7 @@ export async function fillAction(action, selected) {
     }
     check(action === "pause" || action === "resume", "未知操作");
     if (action === "resume")
-      check(!busy && canQuery(s), "当前批次尚未结束，或暂无可用的在线译名库");
+      check(!busy && canQuery(s), "当前批次尚未结束，或暂无可用的在线翻译源");
     return {
       jobs: { fill: { ...current, paused: action === "pause", error: "" } },
     };
@@ -170,7 +170,7 @@ async function fillGame(s, id) {
       "skipped",
       row.status === "skipped"
         ? "已开启跳过含汉字的原名"
-        : row.mode === "original" ? "游戏原名" : row.choice?.name || "已跳过",
+        : row.mode === "original" ? "保留原名" : row.choice?.name || "已跳过",
     );
   }
   try {
@@ -223,7 +223,7 @@ async function pump() {
             fill: {
               ...s.jobs.fill,
               paused: true,
-              error: canQuery(s) ? "" : "网络访问已停用或未启用在线译名库",
+              error: canQuery(s) ? "" : "网络访问已停用或未启用在线翻译源",
             },
           },
         }), { action: "自动暂停汉化", automatic: true });
@@ -243,7 +243,7 @@ async function pump() {
               fill: {
                 ...fill,
                 paused: true,
-                error: "网络访问已停用或未启用在线译名库",
+                error: "网络访问已停用或未启用在线翻译源",
               },
             },
           };
