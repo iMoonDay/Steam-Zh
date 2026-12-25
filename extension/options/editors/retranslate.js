@@ -137,7 +137,7 @@ export function reviewNames({ call, notice, reload, source, items, getState }) {
           <button type="button">${icon("rotate-ccw")}恢复默认</button></div>
         <textarea id="retranslatePrompt" maxlength="4000" rows="6" spellcheck="false"></textarea>
       </details>
-      <small class="review-cost">将发送 AppID、原名、原译名、可用的 DLC 本体译名及提示词至 ${esc(new URL(source.endpoint).host)}，可能产生费用。开始后记住本次提示词。</small>
+      <small class="review-cost">将发送 AppID、原名、原译名、可用的本体译名及提示词至 ${esc(new URL(source.endpoint).host)}，可能产生费用。开始后记住本次提示词。</small>
       <div id="reviewProgress" hidden>
         <progress aria-label="重译进度" max="${eligible.length || 1}" value="0"></progress>
         <span role="status"></span>

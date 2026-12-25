@@ -87,12 +87,7 @@ function validate(items, lib, parents) {
     seen.add(id);
     const input = { appid: id, title: item.original, translation: item.before };
     const parent = parents?.get(id);
-    const type = state.games[id]?.appType;
-    if (
-      parent &&
-      (type === 32 || type == null) &&
-      state.games[parent]?.appType !== 32
-    ) {
+    if (parent) {
       if (!bases.has(parent)) {
         const base = resolve(
           state,

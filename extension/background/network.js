@@ -1,6 +1,6 @@
 import {forAchievements,parseDictionary,mergeAchievementChanges} from "./achievement-library.js";
 import { broadcastChanges, read, state, write } from "./db.js";
-import { queueAppTypes, cancelAppTypes, dlcParents } from "./app-types.js";
+import { queueAppTypes, cancelAppTypes, appParents } from "./app-types.js";
 import { fetchAiModels, queryAiBatch, queryProvider, queryTextBatch, queryRetranslation } from "./providers.js";
 import { addStoreHints } from "./store-descriptions.js";
 import { readSnapshot } from "./mirrors.js";
@@ -117,7 +117,7 @@ export function retranslateBatch(lib, prompt, prepare, taskSignal) {
       signal.throwIfAborted();
       check(state.libs[lib.id] === lib && lib.enabled && lib.platform === "ai", "AI 来源已变更");
       const items = prepare();
-      const parents = await dlcParents(items.map((item) => item.appid), signal);
+      const parents = await appParents(items.map((item) => item.appid), signal);
       signal.throwIfAborted();
       check(state.libs[lib.id] === lib && !sourcePause(lib.id), "AI 来源已变更或暂停");
       // Read current effective names after the metadata request and recheck the

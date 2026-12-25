@@ -3,7 +3,7 @@ import {textAction,manageAchievements} from "./background/texts.js";
 import { read, state, write, record, queryLogs, latestLogTimes } from "./background/db.js";
 import "./background/backup/full-backup.js";
 import "./shared/wishlist.js";
-import { queueAppTypes } from "./background/app-types.js";
+import { queueAppTypes, parentIdOf } from "./background/app-types.js";
 import { previewRetranslation, applyRetranslation, retranslationPort } from "./background/retranslate.js";
 import { validateGameLinks } from "./shared/game-links.js";
 import { seriesName, validateGlossary } from "./shared/glossary.js";
@@ -171,12 +171,13 @@ async function handle(m, sender) {
         if (!s.prefs.library || !s.prefs.translateApps) return {};
         const games = {};
         const ownedAppIds = [];
-        for (const { id, original, appType, groups } of m.items) {
+        for (const { id, original, appType, groups, parentAppId } of m.items) {
           check(validId(id), "无效的 AppID");
           check(appTypes.has(appType), "无效的应用类型");
           ownedAppIds.push(id);
           const name = title(original);
           const previous = s.games[id];
+          const parent = parentIdOf(id, parentAppId) ?? previous?.parentAppId;
           if (previous?.original !== name) renamed.push(id);
           let memberships = previous?.groups;
           if (groups !== undefined) {
@@ -189,12 +190,13 @@ async function handle(m, sender) {
           if (
             previous?.original !== name ||
             previous.appType !== appType ||
+            previous.parentAppId !== parent ||
             JSON.stringify(previous.groups) !== JSON.stringify(memberships)
           )
             games[id] = {
               englishName: previous?.englishName,
               englishRetryAt: previous?.englishRetryAt,
-              ...(appType === 32 && previous?.parentAppId && { parentAppId: previous.parentAppId }),
+              ...(parent && { parentAppId: parent }),
               original: name,
               page: "library",
               appType,

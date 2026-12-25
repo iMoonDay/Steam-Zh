@@ -75,7 +75,7 @@ test("重译只发送原名、原译名和 AppID，允许英文专名及无变�
   assert.match(results[4].error, /遗漏/);
   assert.ok(results.slice(5).every((r) => r.error));
 });
-test("DLC 参考只统一原译名已有的本体名，混合批次按条目隔离", async (t) => {
+test("关联类型只统一原译名已有的本体名，混合批次按条目隔离", async (t) => {
   const input = [
     {
       appid: "20",
@@ -90,19 +90,26 @@ test("DLC 参考只统一原译名已有的本体名，混合批次按条目隔�
       baseTranslation: "本体译名",
     },
     { appid: "22", title: "Another", translation: "另一款游戏" },
+    {
+      appid: "23",
+      title: "Portal 2 Demo",
+      translation: "传送门二 试玩版",
+      baseTranslation: "传送门2",
+    },
   ];
   t.mock.method(globalThis, "fetch", async (_, options) => {
     const { messages } = JSON.parse(options.body);
     assert.deepEqual(JSON.parse(messages[1].content), input);
     assert.match(
       messages[0].content,
-      /baseTranslation.*统一为本体译名.*不要补加本体名/,
+      /baseTranslation.*试玩版、音轨、工具、DLC.*统一为本体译名.*不要补加本体名/,
     );
     return Response.json({
       choices: [
         {
           message: {
             content: JSON.stringify([
+              { appid: 23, name: "传送门2 试玩版" },
               { appid: 22, name: "另一款游戏" },
               { appid: 21, name: "夏日" },
               { appid: 20, name: "本体译名 冬日" },
@@ -120,7 +127,7 @@ test("DLC 参考只统一原译名已有的本体名，混合批次按条目隔�
   );
   assert.deepEqual(
     output.map((r) => r.name),
-    ["本体译名 冬日", "夏日", "另一款游戏"],
+    ["本体译名 冬日", "夏日", "另一款游戏", "传送门2 试玩版"],
   );
 });
 

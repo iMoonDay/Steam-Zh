@@ -19,6 +19,11 @@ const storeTypes = new Map([
   [13, 4],
 ]);
 
+export function parentIdOf(id, value) {
+  const parent = typeof value === "number" ? String(value) : value;
+  return validId(parent) && parent !== id ? parent : undefined;
+}
+
 async function fetchMetadata(ids, signal) {
   const url = new URL(
     "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/",
@@ -44,17 +49,10 @@ async function fetchMetadata(ids, signal) {
     if (item?.success !== 1 || item.item_type !== 0 || item.id !== item.appid)
       continue;
     const name = typeof item.name === "string" ? item.name.trim() : "";
-    const parent = item.related_items?.parent_appid;
-    const parentId =
-      typeof parent === "number" || typeof parent === "string"
-        ? String(parent)
-        : "";
-    metadata.set(String(item.appid), {
+    const id = String(item.appid);
+    metadata.set(id, {
       appType: storeTypes.get(item.type),
-      parentAppId:
-        item.type === 4 && validId(parentId) && parentId !== String(item.appid)
-          ? parentId
-          : undefined,
+      parentAppId: parentIdOf(id, item.related_items?.parent_appid),
       englishName: name && name.length <= 512 ? name : undefined,
     });
   }
@@ -63,22 +61,17 @@ async function fetchMetadata(ids, signal) {
 
 // Older records and client-only catalogs may know the type but not the base.
 // Look up only missing associations in the confirmed batch, never infer by title.
-export async function dlcParents(ids, signal) {
+// Reuse successful lookups (including no parent) while the same game record
+// is loaded. Never keep its translation here: users can switch sources at any time.
+const parentLookups = new WeakMap();
+export async function appParents(ids, signal) {
   const parents = new Map();
   const missing = [];
   for (const id of ids) {
     const game = state.games[id];
-    if (
-      game?.appType === 32 &&
-      validId(game.parentAppId) &&
-      game.parentAppId !== id
-    )
-      parents.set(id, game.parentAppId);
-    else if (
-      game?.appType === 32 ||
-      (!appTypes.has(game?.appType) && !(game?.typeRetryAt > Date.now()))
-    )
-      missing.push(id);
+    const parent = parentIdOf(id, game?.parentAppId) ?? parentLookups.get(game);
+    if (parent) parents.set(id, parent);
+    else if (parent !== null && !(game?.typeRetryAt > Date.now())) missing.push(id);
   }
   if (!missing.length) return parents;
   const timeout = AbortSignal.timeout(4000);
@@ -91,7 +84,9 @@ export async function dlcParents(ids, signal) {
         AbortSignal.any([signal, timeout]),
       );
       for (const id of batch) {
-        const parent = data.get(id)?.parentAppId;
+        const game = state.games[id];
+        const parent = parentIdOf(id, game?.parentAppId) ?? data.get(id)?.parentAppId;
+        if (game && data.has(id)) parentLookups.set(game, parent ?? null);
         if (parent) parents.set(id, parent);
       }
     } catch {
@@ -166,7 +161,7 @@ async function drain() {
               changed = true;
             } else game.typeRetryAt = retryAt;
           }
-          if (game.appType === 32 && item?.parentAppId)
+          if (!game.parentAppId && item?.parentAppId)
             game.parentAppId = item.parentAppId;
           if (!game.englishName) {
             if (item?.englishName) {

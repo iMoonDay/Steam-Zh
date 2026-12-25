@@ -177,6 +177,7 @@
           id: String(app.appid),
           original,
           appType: app.app_type,
+          parentAppId: app.optional_parent_app_id || undefined,
           groups: membership ? (membership.get(app.appid) ?? []) : undefined,
         });
     }

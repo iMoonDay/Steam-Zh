@@ -387,25 +387,38 @@ try {
   await worker.evaluate(() => {
     globalThis.delayed = false;
     globalThis.metadataRequests = [];
-    globalThis.dlcRequests = [];
+    globalThis.relatedRequests = [];
     globalThis.fetch = async (url, options) => {
       if (!url.endsWith("/chat/completions")) {
         const ids = JSON.parse(new URL(url).searchParams.get("input_json")).ids;
         const records = ids.map(({ appid }) => {
           const queried = metadataRequests.includes(appid);
           metadataRequests.push(appid);
-          const base = { 42: 41, 43: 41, 44: 999, 45: 45, 46: 41, 47: 41 }[
-            appid
-          ];
+          const base = {
+            42: 41,
+            43: 41,
+            44: 999,
+            45: 45,
+            46: 41,
+            47: 41,
+            48: 41,
+            49: 41,
+            51: 42,
+            53: 41,
+            54: 4294967296,
+          }[appid];
           if (appid === 47 && queried) throw new Error("Steam unavailable");
           return {
             id: appid,
             appid,
             success: 1,
             item_type: 0,
-            type: appid === 43 || !base ? 0 : 4,
+            type:
+              { 43: 0, 46: 11, 48: 1, 49: 13, 51: 12, 53: 1, 54: 6 }[appid] ??
+              (base ? 4 : 0),
             related_items: {
-              parent_appid: appid >= 46 && !queried ? undefined : base,
+              parent_appid:
+                [46, 47].includes(appid) && !queried ? undefined : base,
             },
           };
         });
@@ -413,7 +426,7 @@ try {
       }
       const { messages } = JSON.parse(options.body);
       const items = JSON.parse(messages[1].content);
-      dlcRequests.push({ items, instruction: messages[0].content });
+      relatedRequests.push({ items, instruction: messages[0].content });
       const rows = [...items].reverse().map((i) => ({
         appid: i.appid,
         name: i.translation.replace("旧称", i.baseTranslation || "旧称"),
@@ -423,29 +436,68 @@ try {
       });
     };
   });
-  const dlcTitles = [
+  const titlesWithParents = [
     "Base",
     "Expansion - Winter",
     "Expansion Game",
     "Expansion - Other",
     "Expansion - Self",
-    "Expansion - Summer",
+    "Expansion - Soundtrack",
     "Expansion - Unknown",
+    "Expansion Demo",
+    "Expansion Editor",
+    null,
+    "Expansion Playtest",
+    "Expansion Unrelated",
+    null,
+    "Expansion Software",
   ];
-  await add(dlcTitles.map((original, i) => ({ id: String(i + 41), original })));
+  await set("includeTools", true);
+  await add(
+    titlesWithParents.flatMap((original, i) =>
+      original ? [{ id: String(i + 41), original }] : [],
+    ),
+  );
+  const client = await ctx.newPage();
+  await client.route("https://steamloopback.host/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<body></body>" }),
+  );
+  await client.addInitScript(() => {
+    window.appStore = {
+      allApps: [
+        {
+          appid: 50,
+          app_type: 4,
+          display_name: "Expansion Client Tool",
+          optional_parent_app_id: 41,
+        },
+        { appid: 53, app_type: 8, display_name: "Expansion Legacy Demo" },
+      ],
+    };
+  });
+  await client.goto("https://steamloopback.host/index.html");
+  await wait(async () => (await row("50"))?.appType === 4);
+  await client.close();
   await api("save", {
     lib: {
       platform: "local",
       enabled: true,
-      name: "DLC 词典",
+      name: "关联应用词典",
       names: {
         41: "本体旧译名",
         42: "旧称 冬日",
-        43: "独立游戏",
+        43: "旧称 特别版",
         44: "无本体译名",
         45: "无效关联",
-        46: "夏日",
+        46: "原声带",
         47: "无法查证",
+        48: "旧称 试玩版",
+        49: "旧称 编辑器",
+        50: "旧称 工具",
+        51: "测试版",
+        52: "无所属关系",
+        53: "旧称 旧试玩版",
+        54: "无效父级",
       },
     },
   });
@@ -456,30 +508,46 @@ try {
   await ui.reload();
   await $("#keyword").fill("Expansion");
   await ui.waitForFunction(
-    () => document.querySelector("#games table").ariaRowCount === "7",
+    () => document.querySelector("#games table").ariaRowCount === "14",
   );
   await $("#all").check();
   await open(42);
-  assert.match(await $(".review-cost").innerText(), /DLC 本体译名/);
-  assert.equal(await worker.evaluate(() => dlcRequests.length), 0);
+  assert.match(await $(".review-cost").innerText(), /可用的本体译名/);
+  assert.equal(await worker.evaluate(() => relatedRequests.length), 0);
   await start.click();
   await start.waitFor({ state: "hidden" });
-  const dlc = await worker.evaluate(() => dlcRequests);
-  const sent = dlc.flatMap((r) => r.items);
-  assert.equal(sent.length, 6);
+  const batches = await worker.evaluate(() => relatedRequests);
+  const sent = batches.flatMap((r) => r.items);
+  assert.equal(sent.length, 13);
   assert.deepEqual(
     sent
       .filter((i) => i.baseTranslation)
       .map((i) => [i.appid, i.baseTranslation]),
     [
       ["42", "本体新译名"],
+      ["43", "本体新译名"],
       ["46", "本体新译名"],
+      ["48", "本体新译名"],
+      ["49", "本体新译名"],
+      ["50", "本体新译名"],
+      ["51", "旧称 冬日"],
+      ["53", "本体新译名"],
     ],
   );
-  assert.match(dlc[0].instruction, /不要补加本体名/);
+  assert.match(
+    batches[0].instruction,
+    /试玩版、音轨、工具、DLC.*不要补加本体名/,
+  );
   assert.equal(await input(42).inputValue(), "本体新译名 冬日");
-  assert.equal(await input(46).inputValue(), "夏日");
-  assert.equal(await $(".review-base:visible").count(), 2);
+  assert.equal(await input(46).inputValue(), "原声带");
+  assert.equal(await input(48).inputValue(), "本体新译名 试玩版");
+  assert.equal(await input(49).inputValue(), "本体新译名 编辑器");
+  assert.equal(await input(50).inputValue(), "本体新译名 工具");
+  assert.equal(await $(".review-base:visible").count(), 8);
+  assert.equal(
+    await worker.evaluate(() => metadataRequests.includes(50)),
+    false,
+  );
   assert.match(
     await $('[data-app="42"] .review-base').innerText(),
     /本体新译名/,
@@ -497,7 +565,7 @@ try {
     2,
   );
   await ui.screenshot({
-    path: "output/playwright/retranslate-dlc.png",
+    path: "output/playwright/retranslate-parents.png",
     animations: "disabled",
     style: "progress::-webkit-progress-value { transition: none !important; }",
   });
@@ -505,9 +573,25 @@ try {
   assert.equal((await row("41")).choice.name, "本体新译名");
   assert.equal((await row("41")).mode, "locked");
   assert.equal((await row("42")).choice.name, "本体新译名 冬日");
-  assert.equal((await row("46")).choice.name, "夏日");
+  assert.equal((await row("46")).choice.name, "原声带");
+  // Refreshing a base translation must not require another metadata lookup.
+  await edit("41", "unlock");
+  await edit("41", "manual", "本体改名");
+  await ui.reload();
+  await $("#keyword").fill("Expansion");
+  await open(53, true);
+  await start.click();
+  await start.waitFor({ state: "hidden" });
+  assert.match(await $('[data-app="53"] .review-base').innerText(), /本体改名/);
+  assert.equal(
+    await worker.evaluate(
+      () => metadataRequests.filter((id) => id === 53).length,
+    ),
+    1,
+  );
+  await abandon();
   console.log(
-    "DLC references: known, missing, locked, invalid, cached and unavailable OK",
+    "Base references: DLC, game, soundtrack, demo, tools, playtest, client and fallback OK",
   );
 
   const many = Array.from({ length: 1000 }, (_, i) => ({
