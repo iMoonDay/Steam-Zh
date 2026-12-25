@@ -1186,9 +1186,14 @@ dialog:has(#checkList) {
   justify-content: space-between;
   flex-wrap: wrap;
 }
-#checkSelection label {
+#checkSelection label, #protectNames {
   display: flex;
   align-items: center;
+}
+@media (max-width: 520px) {
+  #protectNames small {
+    display: none;
+  }
 }
 #discardCheck {
   flex-wrap: wrap;

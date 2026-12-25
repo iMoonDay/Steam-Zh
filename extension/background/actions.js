@@ -109,8 +109,9 @@ function formatRevision(row) {
   ]);
 }
 
-export function previewNameFormat(preset) {
+export function previewNameFormat(preset, protect = true) {
   check(Object.hasOwn(formatPresets, preset), "未知的检查方案");
+  check(typeof protect === "boolean", "无效的符号保护选项");
   const libs = ordered(state.libs, state.settings.libraryOrder);
   const items = [];
   let count = 0;
@@ -118,7 +119,7 @@ export function previewNameFormat(preset) {
     const row = resolve(state, id, state.games[id]?.original, libs);
     if (!row.choice) continue;
     count++;
-    const { changed, suggestion, reasons } = checkNameFormat(row.choice.name, preset);
+    const { changed, suggestion, reasons } = checkNameFormat(row.choice.name, preset, protect);
     if (!changed) continue;
     items.push({
       id, original: row.original, source: row.choice.label, before: row.choice.name,
@@ -129,8 +130,9 @@ export function previewNameFormat(preset) {
   return { count, items };
 }
 
-export async function applyNameFormat(preset, items) {
+export async function applyNameFormat(preset, items, protect = true) {
   check(Object.hasOwn(formatPresets, preset), "未知的检查方案");
+  check(typeof protect === "boolean", "无效的符号保护选项");
   check(Array.isArray(items) && items.length, "请选择要修正的译名");
   await write((s) => {
     const ids = managementIds();
@@ -143,7 +145,7 @@ export async function applyNameFormat(preset, items) {
       const row = resolve(s, id, s.games[id]?.original, libs);
       check(
         row.choice && row.mode !== "locked" && formatRevision(row) === revision &&
-          checkNameFormat(row.choice.name, preset).changed,
+          checkNameFormat(row.choice.name, preset, protect).changed,
         conflict,
       );
       const value = title(name);

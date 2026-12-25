@@ -42,6 +42,7 @@ try {
     await $("#checkStart:enabled").waitFor();
   };
   const field = $('#checkControls [name="preset"]');
+  const protect = $('#protectNames [name="protect"]');
   const submit = $("dialog .primary"),
     all = $("#checkAll");
   const box = (id) => $(`[data-app="${id}"] [type=checkbox]`);
@@ -124,9 +125,11 @@ try {
   }
   await ui.setViewportSize({ width: 390, height: 680 });
   await pick(field, "clean");
+  assert.ok(await protect.isHidden());
   await $("#checkStart").click();
   assert.equal(await proposal(1).inputValue(), "游戏 - 重制版：序章！");
   await pick(field, "plain");
+  assert.ok(await protect.isChecked());
   await $("#checkStart").click();
   assert.equal(await proposal(1).inputValue(), "游戏 重制版 序章");
   await field.press("ArrowDown");
@@ -135,6 +138,10 @@ try {
   assert.equal(await field.getAttribute("value"), preset);
   await $("#checkStart").click();
   await proposal(1).fill("暂存");
+  await protect.press("Space");
+  await $("#discardCheck button").first().click();
+  assert.ok(await protect.isChecked());
+  assert.equal(await proposal(1).inputValue(), "暂存");
   await pick(field, "clean");
   await $("#discardCheck button").first().click();
   assert.equal(await proposal(1).inputValue(), "暂存");
@@ -161,13 +168,15 @@ try {
   await proposal(6).fill("补充标题");
   assert.ok(await box(6).isChecked());
   await proposal(1).fill("C++ 教程");
+  assert.doesNotMatch(await $('[data-app="1"]').innerText(), /仍不符合/);
+  await proposal(1).fill("C++ 教程！");
   assert.match(await $('[data-app="1"]').innerText(), /仍不符合/);
   await proposal(1).press("Enter");
   assert.ok(await submit.isVisible());
   await submit.click();
   await $("dialog").waitFor({ state: "hidden" });
   await $('#rows tr[data-game="1"]')
-    .getByText("C++ 教程", { exact: true })
+    .getByText("C++ 教程！", { exact: true })
     .first()
     .waitFor();
   assert.equal((await row("1")).choice.library, "manual");
@@ -181,7 +190,7 @@ try {
     ["1", "3", "7"],
   );
   const history = (await api("history", { id: "1" }))[0];
-  assert.equal(history.afterManual.name, "C++ 教程");
+  assert.equal(history.afterManual.name, "C++ 教程！");
   assert.equal(
     (await api("queryLogs", { appId: "1", limit: 1 })).rows[0].action,
     "批量修正译名格式",
@@ -222,9 +231,36 @@ try {
     ids: Array.from({ length: 8 }, (_, i) => String(i + 1)),
   });
   await edit("100", "manual", "全部合规");
+  await edit("91", "manual", "红色管弦乐：东线41-45");
+  await edit("92", "manual", "毁灭战士1+2");
+  await edit("93", "manual", "NieR:Automata");
+  await edit("94", "manual", "Half-Life");
+  await edit("95", "manual", "C++ 教程");
   await open();
   assert.match(await $("#checkStats").innerText(), /全部符合要求/);
-  await $("dialog .cancel").click();
+  assert.ok(await protect.isChecked());
+  await protect.uncheck();
+  assert.ok(await submit.isDisabled());
+  await $("#checkStart").click();
+  assert.equal(await proposal(91).inputValue(), "红色管弦乐：东线41 45");
+  assert.equal(await proposal(92).inputValue(), "毁灭战士1 2");
+  assert.equal(await proposal(93).inputValue(), "NieR：Automata");
+  assert.equal(await proposal(94).inputValue(), "Half Life");
+  assert.equal(await proposal(95).inputValue(), "C 教程");
+  await all.uncheck();
+  await box(94).check();
+  await submit.click();
+  await $("dialog").waitFor({ state: "hidden" });
+  assert.equal((await row("94")).choice.name, "Half Life");
+  assert.equal((await row("92")).choice.name, "毁灭战士1+2");
+  await edit("96", "manual", "东线41-45™ - 重制版");
+  await open();
+  assert.ok(await protect.isChecked());
+  assert.equal(await $(".check-row").count(), 1);
+  assert.equal(await proposal(96).inputValue(), "东线41-45 重制版");
+  await submit.click();
+  await $("dialog").waitFor({ state: "hidden" });
+  assert.equal((await row("96")).choice.name, "东线41-45 重制版");
 
   await add([
     { id: "101", original: "Portal 2" },

@@ -270,9 +270,9 @@ async function handle(m, sender) {
       return;
     }
     case "previewNameFormat":
-      return previewNameFormat(m.preset);
+      return previewNameFormat(m.preset, m.protect);
     case "applyNameFormat":
-      return applyNameFormat(m.preset, m.items);
+      return applyNameFormat(m.preset, m.items, m.protect);
     case "unifyNames": {
       const { items } = m;
       check(Array.isArray(items) && items.length, "请选择译名");

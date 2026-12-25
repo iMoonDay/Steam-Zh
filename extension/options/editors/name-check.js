@@ -2,8 +2,8 @@ import { $, escape as esc, icon, picker, setPickerValue } from "../view.js";
 import { checkNameFormat, formatPresets } from "../../shared/name-check.js";
 
 const descriptions = {
-  colon: "最多保留一个全角冒号，前后不留空格，其他符号按分词边界处理。",
-  plain: "只保留文字、数字和单个半角空格。",
+  colon: "标题间最多留一个全角冒号，前后不留空格，清理其他未受保护的符号。",
+  plain: "保留文字、数字和单个半角空格，清理未受保护的符号。",
   clean: "删除商标与版权标记，合并多余空格，保留其他标点。",
 };
 const pageSize = 50;
@@ -41,6 +41,7 @@ function validate(item) {
 
 export function reviewNames(modal, call, notice, autoPush) {
   let preset = "colon",
+    protect = true,
     items = [],
     page = 0;
   modal(
@@ -50,6 +51,10 @@ export function reviewNames(modal, call, notice, autoPush) {
       <button type="button" id="checkStart">开始检查</button>
     </div>
     <small id="checkHint">${descriptions[preset]}</small>
+    <label id="protectNames" data-tip="保留数字范围、合集、版本号和常见专名中的符号，例如 41-45、1+2、1.5、C++、NieR:Automata 和 Half-Life">
+      <input type="checkbox" name="protect" checked>保护数字和专名中的符号
+      <small>如 41-45、1+2、C++、Half-Life</small>
+    </label>
     <div id="discardCheck" class="actions" hidden>
       <span>放弃本次手动编辑？</span>
       <button type="button">继续编辑</button><button type="button">放弃编辑</button>
@@ -77,6 +82,7 @@ export function reviewNames(modal, call, notice, autoPush) {
       try {
         const count = await call("applyNameFormat", {
           preset,
+          protect,
           items: selected,
         });
         return `已修正 ${count} 个译名`;
@@ -89,6 +95,7 @@ export function reviewNames(modal, call, notice, autoPush) {
 
   const form = $("#form"),
     field = form.elements.preset,
+    protection = form.elements.protect,
     submit = form.querySelector(".primary");
   const controls = $("#checkControls"),
     start = $("#checkStart"),
@@ -121,7 +128,7 @@ export function reviewNames(modal, call, notice, autoPush) {
     box.disabled = !item.enabled;
     row.querySelector("button").disabled = item.name === item.suggestion;
     const warn =
-      !item.error && checkNameFormat(item.name.trim(), preset).changed;
+      !item.error && checkNameFormat(item.name.trim(), preset, protect).changed;
     row.querySelector('[role="status"]').textContent =
       item.error ||
       (warn ? "仍不符合方案，可按输入保存，下次检查仍会列出。" : "");
@@ -186,12 +193,12 @@ export function reviewNames(modal, call, notice, autoPush) {
   };
 
   async function scan() {
-    start.disabled = field.disabled = true;
+    start.disabled = field.disabled = protection.disabled = true;
     start.textContent = "检查中…";
     list.inert = selection.inert = true;
     submit.disabled = true;
     try {
-      const result = await call("previewNameFormat", { preset });
+      const result = await call("previewNameFormat", { preset, protect });
       if (!list.isConnected || !form.closest("dialog").open) return;
       items = result.items;
       for (const item of items) {
@@ -213,7 +220,7 @@ export function reviewNames(modal, call, notice, autoPush) {
       if (list.isConnected && form.closest("dialog").open)
         notice(error.message, true);
     } finally {
-      start.disabled = field.disabled = false;
+      start.disabled = field.disabled = protection.disabled = false;
       start.textContent = "开始检查";
       list.inert = selection.inert = false;
       updateSelection();
@@ -230,12 +237,16 @@ export function reviewNames(modal, call, notice, autoPush) {
     $("#feedback").hidden = true;
     if (!items.some((i) => i.name !== i.suggestion)) return change();
     discard.hidden = false;
-    controls.inert = selection.inert = list.inert = true;
+    controls.inert = protection.disabled = selection.inert = list.inert = true;
     submit.disabled = true;
     const [keep, drop] = discard.querySelectorAll("button");
     function finish() {
       discard.hidden = true;
-      controls.inert = selection.inert = list.inert = false;
+      controls.inert =
+        protection.disabled =
+        selection.inert =
+        list.inert =
+          false;
       updateSelection();
       start.focus();
     }
@@ -247,12 +258,17 @@ export function reviewNames(modal, call, notice, autoPush) {
     keep.focus();
   }
   start.onclick = () => request(scan);
-  field.onchange = () => {
+  field.onchange = protection.onchange = () => {
     const value = field.value;
-    if (value === preset) return;
+    const checked = protection.checked;
+    if (value === preset && checked === protect) return;
     setPreset(preset);
+    protection.checked = protect;
     request(() => {
       preset = value;
+      protect = checked;
+      protection.checked = protect;
+      $("#protectNames").hidden = preset === "clean";
       setPreset(preset);
       $("#checkHint").textContent = descriptions[preset];
       stats.textContent = prompt;
