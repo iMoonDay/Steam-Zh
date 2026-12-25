@@ -451,10 +451,18 @@ export function settings(p, content = "") {
     content +
     "<h2>应用名称</h2>" +
     control("translateApps", "启用应用名称汉化与游戏库检索") +
+    control(
+      "autoTranslateApps",
+      "自动汉化<p>关闭后，各页面仍显示已有译名，仅在主动汉化时查询在线翻译源。</p>",
+    ) +
     control("includeTools", "在管理中心显示并统计工具") +
     control("librarySearch", "中文、拼音与别名搜索") +
     control("librarySort", "按译名或自定义名称排序") +
     control("skip", "自动汉化时跳过含汉字的原名") +
+    control(
+      "storeOnDemand",
+      "商店按需汉化<p>进入游戏详情页后才自动查询译名，浏览商店时仅显示已有译名。</p>",
+    ) +
     "<h2>应用名称 · 译名显示</h2>" +
     control("display", "显示模式", {
       zh: "仅显示译名",

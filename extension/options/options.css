@@ -1158,6 +1158,114 @@ dialog:has(#linkEditor) {
     padding-inline: 8px;
   }
 }
+dialog:has(#checkList) {
+  width: min(780px, 96%);
+  padding: var(--lg) var(--xl);
+  max-height: 96dvh;
+}
+#form:has(#checkList) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+  max-height: calc(96dvh - 2 * var(--lg) - 2px);
+}
+#form:has(#checkList) :is(footer, label, p) {
+  margin: 0;
+}
+#form:has(#checkList) small {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#checkControls .picker {
+  flex: 1;
+}
+#checkStats {
+  font-weight: 600;
+}
+#checkSelection {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#checkSelection label {
+  display: flex;
+  align-items: center;
+}
+#discardCheck {
+  flex-wrap: wrap;
+  color: var(--warning);
+}
+#checkList {
+  border-block: 1px solid var(--border);
+  min-height: 104px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.check-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--md);
+  padding: var(--md) var(--sm);
+  overflow-wrap: anywhere;
+}
+.check-row + .check-row {
+  border-top: 1px solid var(--line);
+}
+.check-row > :first-child {
+  margin-top: var(--xs);
+}
+.check-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--md);
+  flex-wrap: wrap;
+}
+.check-before {
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.check-edit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--md);
+  margin-block: var(--xs);
+}
+.check-edit input:read-only {
+  background: var(--canvas);
+}
+#form #checkList .check-warning:not(:empty) {
+  display: block;
+  color: var(--warning);
+}
+@media (max-width: 600px), (max-height: 550px) {
+  dialog:has(#checkList) {
+    padding: var(--sm) var(--md);
+  }
+  #form:has(#checkList) {
+    max-height: calc(96dvh - 2 * var(--sm) - 2px);
+    gap: var(--xs);
+  }
+  #checkSelection .actions, .check-row, .check-edit {
+    gap: var(--xs);
+  }
+  #checkStats {
+    font-size: 13px;
+  }
+}
+@media (max-height: 460px) {
+  #form:has(#checkList) > h2, #checkHint {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #checkList {
+    min-height: 68px;
+  }
+}
 dialog:has(#translations) {
   width: min(560px, 94%);
 }
@@ -2313,6 +2421,13 @@ footer button:first-child:not(.cancel) {
   #games .heading #fillAll {
     grid-column: 4;
     grid-row: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  #games .heading [data-action="checkNames"] {
+    grid-column: 1/-1;
+    grid-row: 3;
   }
 }
 

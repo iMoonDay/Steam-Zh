@@ -49,6 +49,7 @@ export function lookupLimits({ libs, prefs }) {
 export const defaults = {
   ...textDefaults,
   translateApps: true,
+  autoTranslateApps: true,
   autoTranslateAchievements: false,
   aiPrompt: defaultAiPrompt,
   aiBatchSize: 30,
@@ -61,6 +62,7 @@ export const defaults = {
   store: true,
   community: true,
   skip: false,
+  storeOnDemand: false,
   nameTemplate: "{译名} / {原名}",
   replacements: [],
   offline: false,

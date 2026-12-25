@@ -37,6 +37,7 @@ import { gameMenu, selectionActions } from "./game-menu.js";
 import { logView } from "./logs/log-view.js";
 import { manualFill } from "./manual-fill.js";
 import { editLinks } from "./editors/link-editor.js";
+import { reviewNames } from "./editors/name-check.js";
 import { unifySeries, editGlossary } from "./editors/glossary-editor.js";
 import { editTemplate, editReplacements } from "./editors/name-editor.js";
 import { sourcePicker, fieldPickers } from "./source-picker.js";
@@ -786,6 +787,8 @@ async function action(a, id, b) {
       return editGlossary(state.glossary, modal, call);
     case "unify":
       return unifySeries(state, modal, call);
+    case "checkNames":
+      return reviewNames(modal, call, notice, state.libs.some((l) => l.autoPushSince && l.content !== "achievements"));
     case "openLink":
       return chrome.tabs.create({ url: b.dataset.url });
     case "copyName":

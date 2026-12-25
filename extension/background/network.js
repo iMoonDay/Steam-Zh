@@ -581,8 +581,13 @@ function dispatchAi({ lib, signal, items, timer }) {
       await checkAccess(lib);
       check(state.libs[lib.id] === lib, "翻译源已变更");
       const games = new Map();
+      const explicit = new Set();
       for (const { appid, title, mode, resolve: done } of items) {
-        if (!hasRecord(state, appid) || state.games[appid]?.original !== title) {
+        if (
+          autoDisabled(mode) ||
+          !hasRecord(state, appid) ||
+          state.games[appid]?.original !== title
+        ) {
           done(null);
           continue;
         }
@@ -593,11 +598,22 @@ function dispatchAi({ lib, signal, items, timer }) {
             continue;
           }
         }
+        if (mode !== "auto") explicit.add(appid);
         games.set(appid, { appid, title });
       }
       if (!games.size) return;
-      const batch = [...games.values()];
+      let batch = [...games.values()];
       await addStoreHints(batch, signal);
+      // The setting can change while Steam returns hints for a mixed batch.
+      if (!state.prefs.autoTranslateApps) {
+        items = items.filter((item) => {
+          if (item.mode !== "auto") return true;
+          item.resolve(null);
+          return false;
+        });
+        batch = batch.filter(({ appid }) => explicit.has(appid));
+        if (!batch.length) return;
+      }
       check(state.libs[lib.id] === lib, "翻译源已变更");
       const paused = sourceStatus(lib.id);
       if (paused) {
@@ -639,6 +655,7 @@ async function fetchCandidate(id, lib, signal, preview, automatic, mode) {
       if (!data || data.blocked) return data;
     } else {
       await checkAccess(lib);
+      if (autoDisabled(mode)) return null;
       data = await queryProvider(
         lib.platform, id, original, state.credentials[key], signal, lib,
       );
@@ -692,8 +709,13 @@ function eligible(row) {
     row.status !== "skipped"
   );
 }
+function autoDisabled(mode) {
+  return mode === "auto" && !state.prefs.autoTranslateApps;
+}
+
 export function needsLookup(row, libs) {
-  if (state.prefs.offline || !eligible(row)) return false;
+  if (!state.prefs.autoTranslateApps || state.prefs.offline || !eligible(row))
+    return false;
   for (const l of libs) {
     if (!isLookupSource(l)) continue;
     if (!online(l)) {
@@ -726,7 +748,7 @@ async function lookupSources(id, mode, report, preview) {
   for (const lib of ordered(state.libs, state.settings.libraryOrder)) {
     if (!isLookupSource(lib)) continue;
     signal.throwIfAborted();
-    if (state.prefs.offline) break;
+    if (state.prefs.offline || autoDisabled(mode)) break;
     if (!online(lib)) {
       const name = lib.entries[id]?.name;
       report?.(lib, name ? "local" : "empty", name ?? "本地词典");
@@ -746,7 +768,9 @@ async function lookupSources(id, mode, report, preview) {
         : mode === "refresh"
           ? "refresh:"
           : "name:";
-      entry = await share(request + key + ":" + id, () => {
+      // A manual fill must not join an automatic lookup about to be dropped.
+      const prefix = mode === "fill" && !state.prefs.autoTranslateApps ? "fill:" : request;
+      entry = await share(prefix + key + ":" + id, () => {
         const fetch = () =>
           fetchCandidate(id, lib, signal, preview, mode === "auto" || !!report, mode);
         if (lib.platform === "ai") return fetch();

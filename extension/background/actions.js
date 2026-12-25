@@ -1,6 +1,7 @@
 import {forAchievements,achievementFormat,parseDictionary,parseAchievementEntries} from "./achievement-library.js";
 import { state, write, backup } from "./db.js";
 import { configuredGameLinks } from "../shared/game-links.js";
+import { checkNameFormat, formatPresets } from "../shared/name-check.js";
 import {
   title,
   check,
@@ -88,13 +89,7 @@ function libraryCounts(lib, entries) {
   return { count: records.filter((e) => e.name).length, cacheCount: records.length };
 }
 
-export function snapshot() {
-  const list = libraryList(state.libs, state.settings.libraryOrder);
-  const sources = list.filter(isLookupSource);
-  const libs = list.filter((l) => l.enabled && !forAchievements(l));
-  const targets = libs.filter(
-    (lib) => lib.access === "auth_write" && state.credentials[lib.id],
-  );
+function managementIds() {
   const all = new Set([
     ...Object.keys(state.games),
     ...Object.keys(state.rules),
@@ -103,6 +98,73 @@ export function snapshot() {
   if (!state.prefs.includeTools) {
     for (const id of all) if (state.games[id]?.appType === 4) all.delete(id);
   }
+  return all;
+}
+
+// Include the inactive manual entry too, since applying a suggestion replaces it.
+function formatRevision(row) {
+  return JSON.stringify([
+    row.original, row.choice.name, row.choice.library, row.choice.label, row.choice.smartKey,
+    row.choice.updated_at, state.rules[row.id], state.manual[row.id],
+  ]);
+}
+
+export function previewNameFormat(preset) {
+  check(Object.hasOwn(formatPresets, preset), "未知的检查方案");
+  const libs = ordered(state.libs, state.settings.libraryOrder);
+  const items = [];
+  let count = 0;
+  for (const id of managementIds()) {
+    const row = resolve(state, id, state.games[id]?.original, libs);
+    if (!row.choice) continue;
+    count++;
+    const { changed, suggestion, reasons } = checkNameFormat(row.choice.name, preset);
+    if (!changed) continue;
+    items.push({
+      id, original: row.original, source: row.choice.label, before: row.choice.name,
+      manual: row.manualName, locked: row.mode === "locked",
+      revision: formatRevision(row), suggestion, reasons,
+    });
+  }
+  return { count, items };
+}
+
+export async function applyNameFormat(preset, items) {
+  check(Object.hasOwn(formatPresets, preset), "未知的检查方案");
+  check(Array.isArray(items) && items.length, "请选择要修正的译名");
+  await write((s) => {
+    const ids = managementIds();
+    const libs = ordered(s.libs, s.settings.libraryOrder);
+    const patch = { manual: {}, rules: {} };
+    const updated_at = now();
+    for (const { id, revision, name } of items) {
+      const conflict = "应用或译名已变化，请重新检查";
+      check(validId(id) && ids.delete(id), conflict);
+      const row = resolve(s, id, s.games[id]?.original, libs);
+      check(
+        row.choice && row.mode !== "locked" && formatRevision(row) === revision &&
+          checkNameFormat(row.choice.name, preset).changed,
+        conflict,
+      );
+      const value = title(name);
+      check(value !== row.choice.name, "修正后的译名不能与当前译名相同");
+      patch.manual[id] = { name: value, source: "manual", locked: false, updated_at };
+      patch.rules[id] = { mode: "source", library: "manual", updated_at };
+    }
+    return patch;
+  }, { backupLabel: "批量修正译名格式" });
+  notify(items.map(({ id }) => id));
+  return items.length;
+}
+
+export function snapshot() {
+  const list = libraryList(state.libs, state.settings.libraryOrder);
+  const sources = list.filter(isLookupSource);
+  const libs = list.filter((l) => l.enabled && !forAchievements(l));
+  const targets = libs.filter(
+    (lib) => lib.access === "auth_write" && state.credentials[lib.id],
+  );
+  const all = managementIds();
   const owned =
     state.settings.ownedAppIds && new Set(state.settings.ownedAppIds);
   const rows = Array.from(all, (id) => {

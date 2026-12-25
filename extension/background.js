@@ -43,6 +43,8 @@ import {
 } from "./background/network.js";
 import {
   batch,
+  previewNameFormat,
+  applyNameFormat,
   deleteGames,
   selectSource,
   saveLibrary,
@@ -63,7 +65,7 @@ import {
   listBackups,
 } from "./background/backup/recovery.js";
 
-async function query({ items, page }) {
+async function query({ items, page }, sender) {
   check(["store", "wishlist", "library", "community"].includes(page), "页面类型无效");
   if (!state.prefs[page] || !state.prefs.translateApps) return {};
   if (page === "wishlist") {
@@ -88,6 +90,11 @@ async function query({ items, page }) {
     state.prefs.display === "custom" &&
       state.prefs.nameTemplate.includes("{英文原名}"),
   );
+  // Keep local results for every card, but only query the top-level app online.
+  const onDemand = page === "store" && state.prefs.storeOnDemand;
+  const detailId = onDemand && sender.frameId === 0
+    ? sender.url?.match(/^https:\/\/store\.steampowered\.com\/app\/(\d+)(?:[/?#]|$)/)?.[1]
+    : undefined;
   const libs = ordered(state.libs, state.settings.libraryOrder),
     rows = {};
   for (const { id, original } of items) {
@@ -101,7 +108,7 @@ async function query({ items, page }) {
       manualName: row.manualName,
       hasSmart: row.candidates.some((c) => c.library === "smart"),
     };
-    if (needsLookup(row, libs))
+    if ((!onDemand || id === detailId) && needsLookup(row, libs))
       lookup(id).then(
         () => notify([id]),
         (e) => {
@@ -212,7 +219,7 @@ async function handle(m, sender) {
       return renamed;
     }
     case "query":
-      return query(m);
+      return query(m, sender);
     case "edit":
       return batch([m.id], m.action, m.name);
     case "options":
@@ -262,6 +269,10 @@ async function handle(m, sender) {
       chrome.runtime.sendMessage({ type: "changed" }).catch(() => {});
       return;
     }
+    case "previewNameFormat":
+      return previewNameFormat(m.preset);
+    case "applyNameFormat":
+      return applyNameFormat(m.preset, m.items);
     case "unifyNames": {
       const { items } = m;
       check(Array.isArray(items) && items.length, "请选择译名");
