@@ -1,11 +1,11 @@
 {
   "概览": {
-    "译名": 2710,
+    "译名": 2717,
     "已锁定": 0
   },
   "version": 1,
   "locale": "zh-Hans",
-  "updated_at": "2026-12-25T21:38:19.080Z",
+  "updated_at": "2026-12-25T21:40:59.774Z",
   "entries": {
     "10": {
       "name": "反恐精英",
@@ -12782,6 +12782,12 @@
       "updated_at": "2026-12-17T19:27:46.577Z",
       "locked": false
     },
+    "3343980": {
+      "name": "拉杆战士：弓箭与魔法 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-25T21:39:44.594Z",
+      "locked": false
+    },
     "3345670": {
       "name": "无处不在",
       "source": "steam-buff",
@@ -13422,6 +13428,12 @@
       "name": "战锤40K：暗潮 法务官职业外观升级包",
       "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
       "updated_at": "2026-12-24T20:36:24.993Z",
+      "locked": false
+    },
+    "3712740": {
+      "name": "金币战争 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-25T21:39:44.594Z",
       "locked": false
     },
     "3714960": {
@@ -14312,6 +14324,12 @@
       "updated_at": "2026-12-14T04:21:34.259Z",
       "locked": false
     },
+    "4151940": {
+      "name": "罪之残响：消除罪格 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-25T21:39:44.594Z",
+      "locked": false
+    },
     "4152550": {
       "name": "疯狂鸡蛋农场",
       "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
@@ -14618,6 +14636,12 @@
       "updated_at": "2026-12-24T20:33:46.104Z",
       "locked": false
     },
+    "4340350": {
+      "name": "沉默大陆 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-25T21:39:44.594Z",
+      "locked": false
+    },
     "4347800": {
       "name": "勇者传承",
       "source": "heybox",
@@ -14724,6 +14748,12 @@
       "name": "猎人：荒野的召唤 全能武器组合包",
       "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
       "updated_at": "2026-12-25T21:08:37.169Z",
+      "locked": false
+    },
+    "4425970": {
+      "name": "裂隙远征 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-25T21:39:44.594Z",
       "locked": false
     },
     "4427430": {
@@ -14934,6 +14964,12 @@
       "name": "消逝的光芒2：坚守人性 迎新特惠 新手必备包",
       "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
       "updated_at": "2026-12-24T20:25:15.690Z",
+      "locked": false
+    },
+    "4624480": {
+      "name": "难蚌尖塔 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-25T21:39:44.594Z",
       "locked": false
     },
     "4626940": {
@@ -15252,6 +15288,12 @@
       "name": "后室点击器",
       "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
       "updated_at": "2026-12-21T16:35:31.028Z",
+      "locked": false
+    },
+    "4899680": {
+      "name": "丢丢 试玩版",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-25T21:39:44.594Z",
       "locked": false
     },
     "4901540": {
