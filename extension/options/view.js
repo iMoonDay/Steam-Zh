@@ -172,6 +172,8 @@ const specials = {
   format: "仅格式不同",
   noHan: "译名不含汉字",
   hasEnglish: "译名包含英文字母",
+  hasSpecialSymbol: "译名包含特殊符号",
+  hasAnySymbol: "译名包含任意符号",
   noOriginal: "暂无原名",
   multipleNames: "存在不同译名",
   unavailable: "指定来源不可用",
@@ -189,6 +191,12 @@ function specialMatches(row) {
   }
   if (name && !hasHan(name)) keys.push("noHan");
   if (name && /[a-zA-Z]/.test(name)) keys.push("hasEnglish");
+  if (name && /[\p{P}\p{S}]/u.test(name)) {
+    keys.push("hasAnySymbol");
+    // Exclude common keyboard symbols and their fullwidth forms.
+    if (/[\p{S}--[\p{ASCII}\uFF01-\uFF5E]]/v.test(name))
+      keys.push("hasSpecialSymbol");
+  }
   if (!original) keys.push("noOriginal");
   if (
     multipleSources(row) &&

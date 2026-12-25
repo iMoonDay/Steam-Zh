@@ -12,14 +12,18 @@ export async function testSpecialFilters(ui, api) {
       { id: "975004", original: "Missing" },
       { id: "975005", original: "Frozen" },
       { id: "975006", original: "Unavailable" },
+      { id: "975008", original: "Star" },
+      { id: "975009", original: "Adventure" },
     ],
   });
   for (const [id, name] of Object.entries({
     975001: "Portal",
     975002: "portal2",
     975003: "传送门",
-    975005: "旧译名",
+    975005: "旧译名®",
     975007: "仅译名 DLC",
+    975008: "星空™",
+    975009: "冒险：启程 - 第 2 章（重制版）· +＋",
   }))
     await api("edit", { id, action: "manual", name });
   await api("edit", { id: "975005", action: "lock" });
@@ -39,7 +43,7 @@ export async function testSpecialFilters(ui, api) {
       name: "对照来源",
       platform: "local",
       enabled: true,
-      names: { 975001: "Portal", 975002: "传送门 2" },
+      names: { 975001: "Portal", 975002: "传送门™ 2" },
     },
   });
   await ui.reload();
@@ -81,6 +85,8 @@ export async function testSpecialFilters(ui, api) {
     format: [2],
     noHan: [1, 2],
     hasEnglish: [1, 2, 7],
+    hasSpecialSymbol: [5, 8],
+    hasAnySymbol: [5, 8, 9],
     noOriginal: [7],
     multipleNames: [2],
     manual: [5],
@@ -102,6 +108,13 @@ export async function testSpecialFilters(ui, api) {
   }
   const option = (key) => panel.locator(`[role="option"][value="${key}"]`);
   const toggle = (key) => option(key).locator("input").click();
+  await pick(field, "hasSpecialSymbol");
+  await field.click();
+  await option("hasSpecialSymbol").press("ArrowDown");
+  await ui.keyboard.press("Space");
+  assert.deepEqual(await ids(), ["975005", "975008", "975009"]);
+  assert.equal(await field.locator("small").innerText(), "3");
+  await ui.keyboard.press("Escape");
   await pick(field, "same");
   await field.click();
   await toggle("noHan");
@@ -117,7 +130,7 @@ export async function testSpecialFilters(ui, api) {
   assert.deepEqual(await ids(), ["975001", "975003"]);
   await field.click();
   await toggle("same");
-  assert.equal((await ids()).length, 7);
+  assert.equal((await ids()).length, 9);
   assert.equal(await field.getAttribute("value"), "");
   await ui.keyboard.press("Space");
   assert.deepEqual(await ids(), ["975001", "975003"]);
