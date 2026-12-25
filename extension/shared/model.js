@@ -36,6 +36,52 @@ osu! → ""
 
 ${outputPrompt}
 若最终完整名称与原名相同，保留该项 AppID，name 返回空字符串 ""。仅主标题相同、其他部分已翻译时，返回完整译名。`;
+export const defaultRetranslatePrompt = `你是 Steam 游戏本地化编辑。请参考每款游戏或应用的原名，在已有中文译名的基础上进行整理和润色，使标题自然、简洁、格式统一，并保留原译名的含义和辨识度。
+
+【选名】
+1. 以原译名为准，原名仅用于理解标题结构、识别重复内容和核对专名。
+2. 保留已有中文译名、系列名称、人名、地名和习惯用语。不主动更换译法，不重新起名。
+3. 原译名已经自然、准确且格式规范时，直接返回原译名。
+
+【完整汉化】
+1. 删除与已有中文译名重复的英文原名，包括括号、方括号、斜杠及其他分隔符连接的重复内容。
+2. 保留具有独立含义的英文专名、缩写、型号及必要的外文内容。
+3. 仅整理原译名中已有的信息，不根据原名补充原译名缺少的副标题、版本、章节、附加内容或其他信息。
+4. 保留已有编号、年代、数字范围、合集关系及版本区别。无法确定某段内容是否重复时，优先保留。
+
+【标题格式】
+1. 推荐格式为主标题：副标题 版本 内容类型。
+2. 主副标题之间使用全角冒号，前后不留空格。多级副标题可自然连接或用一个半角空格分隔。
+3. 试玩版、测试版、豪华版、重制版等已有版本后缀，根据标题结构使用冒号或一个半角空格。
+4. 原声带、美术设定集、扩展包等已有内容类型前使用一个半角空格。
+5. 清理商标符号、多余空格、无意义的装饰符号及空括号。
+6. 保留名称内部有实际含义的符号，例如数字范围、合集加号、小数点，以及 C++、Half-Life、NieR:Automata 等专名中的符号。
+
+【示例】
+原名：Stardew Valley
+原译名：星露谷物语（Stardew Valley）
+新译名：星露谷物语
+
+原名：Hollow Knight: Silksong
+原译名：空洞骑士 - 丝之歌™
+新译名：空洞骑士：丝之歌
+
+原名：Red Orchestra: Ostfront 41-45
+原译名：红色管弦乐：东线41-45
+新译名：红色管弦乐：东线41-45
+
+原名：DOOM + DOOM II
+原译名：毁灭战士1+2
+新译名：毁灭战士1+2
+
+原名：Stardew Valley - Original Soundtrack
+原译名：星露谷物语
+新译名：星露谷物语
+
+【输出】
+逐项核对原名和原译名，检查是否存在重复内容、格式问题或信息丢失。
+每项只返回一个最终译名。无需修改时返回完整原译名，不要解释。`;
+
 export const maxAiBatchSize = 100;
 export const maxAiConcurrency = 10;
 
@@ -52,6 +98,7 @@ export const defaults = {
   autoTranslateApps: true,
   autoTranslateAchievements: false,
   aiPrompt: defaultAiPrompt,
+  retranslatePrompt: defaultRetranslatePrompt,
   aiBatchSize: 30,
   aiConcurrency: 3,
   library: true,
@@ -195,7 +242,7 @@ export const cacheKey = (lib, id) =>
   lib.id === lib.platform ? id : lib.id + ":" + id;
 // Older AI results could store the original title as a successful translation.
 function aiResult(s, lib, id, entry) {
-  if (lib?.platform === "ai" && entry?.name && entry.name.trim() === s.games?.[id]?.original?.trim())
+  if (lib?.platform === "ai" && !entry?.retranslated && entry?.name && entry.name.trim() === s.games?.[id]?.original?.trim())
     return { ...entry, name: "" };
   return entry;
 }
@@ -395,6 +442,7 @@ export function upgradePrefs(input = {}) {
 export function validatePref(key, value) {
   if (Object.hasOwn(textDefaults,key)) return textPreference(key,value);
   if (key === "aiPrompt") return aiPrompt(value);
+  if (key === "retranslatePrompt") return aiPrompt(value, defaultRetranslatePrompt);
   if (key === "aiConcurrency") {
     check(
       Number.isInteger(value) && value >= 1 && value <= maxAiConcurrency,

@@ -2,6 +2,7 @@ import {migrateAchievements} from "./achievement-migration.js";
 import {
   defaults,
   equal,
+  cacheKey,
   upgradePrefs,
   starter,
   now,
@@ -369,7 +370,7 @@ function trackRegistration(patch) {
 
 export function write(
   build,
-  { backupLabel, action = backupLabel ?? "保存数据", automatic = false } = {},
+  { backupLabel, action = backupLabel ?? "保存数据", automatic = false, retranslation = false } = {},
 ) {
   const task = tail.then(async () => {
     const db = await ready;
@@ -436,7 +437,10 @@ export function write(
         previous?.smartKey === rule?.smartKey &&
         previous?.library === rule?.library
       );
-      if (!manualChanged && !ruleChanged) continue;
+      const lib = retranslation && state.libs[rule?.library];
+      const index = lib?.platform === "ai" && cacheKey(lib, id);
+      const result = index && patch.aiCache?.[index];
+      if (!manualChanged && !ruleChanged && !result) continue;
       patch.history ??= {};
       patch.history[id] = [
         {
@@ -444,6 +448,10 @@ export function write(
           time: now(),
           before: previous,
           after: rule,
+          ...(result && {
+            beforeAI: state.aiCache[index] ?? null,
+            afterAI: result,
+          }),
           ...(manualChanged
             ? {
                 ruleChanged,

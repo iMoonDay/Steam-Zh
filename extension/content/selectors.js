@@ -328,12 +328,14 @@ globalThis.steamTitles = (() => {
     return { text, original, prefix: text.data.slice(0, start) };
   }
   function visible(el, observer) {
+    // A client popup may close before its last mutation callback runs.
+    const view = el.ownerDocument.defaultView;
+    if (!view) return false;
     if (el.matches("head > title") || el.getClientRects().length) return true;
     // The carousel changes the slide class, which hides a descendant .info.
     // Elsewhere Steam toggles the hidden container itself (tabs, DLC lists).
     let container = el.closest(".store_main_capsule");
     if (!container) {
-      const view = el.ownerDocument.defaultView;
       container = el;
       while (container && view.getComputedStyle(container).display !== "none")
         container = container.parentElement;

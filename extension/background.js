@@ -4,6 +4,7 @@ import { read, state, write, record, queryLogs, latestLogTimes } from "./backgro
 import "./background/backup/full-backup.js";
 import "./shared/wishlist.js";
 import { queueAppTypes } from "./background/app-types.js";
+import { previewRetranslation, applyRetranslation, retranslationPort } from "./background/retranslate.js";
 import { validateGameLinks } from "./shared/game-links.js";
 import { seriesName, validateGlossary } from "./shared/glossary.js";
 import { libraryIndex } from "./shared/search.js";
@@ -43,8 +44,6 @@ import {
 } from "./background/network.js";
 import {
   batch,
-  previewNameFormat,
-  applyNameFormat,
   deleteGames,
   selectSource,
   saveLibrary,
@@ -145,7 +144,7 @@ async function handle(m, sender) {
   await read();
   switch (m.type) {
     case "prefs": {
-      const { aiPrompt, textPrompts, aiConcurrency, ...displayPrefs } = state.prefs;
+      const { aiPrompt, retranslatePrompt, textPrompts, aiConcurrency, ...displayPrefs } = state.prefs;
       return displayPrefs;
     }
     case "catalog":
@@ -258,6 +257,12 @@ async function handle(m, sender) {
     case "snapshot": {
       const times = await latestLogTimes();
       const data = snapshot();
+      await Promise.all(data.libs.map(async (lib) => {
+        if (lib.platform === "ai" && lib.configured && lib.enabled && !lib.blocked && !data.prefs.offline)
+          lib.canRetranslate = await chrome.permissions.contains({
+            origins: [providerPermission("ai", lib.endpoint)],
+          });
+      }));
       for (const row of data.rows)
         row.modifiedAt = times.get(row.id) ?? row.addedAt;
       queueAppTypes(data.rows.map(({ id }) => id));
@@ -269,10 +274,10 @@ async function handle(m, sender) {
       chrome.runtime.sendMessage({ type: "changed" }).catch(() => {});
       return;
     }
-    case "previewNameFormat":
-      return previewNameFormat(m.preset, m.protect);
-    case "applyNameFormat":
-      return applyNameFormat(m.preset, m.items, m.protect);
+    case "previewRetranslation":
+      return previewRetranslation(m);
+    case "applyRetranslation":
+      return applyRetranslation(m);
     case "unifyNames": {
       const { items } = m;
       check(Array.isArray(items) && items.length, "请选择译名");
@@ -427,6 +432,7 @@ async function handle(m, sender) {
   }
 }
 
+chrome.runtime.onConnect.addListener(retranslationPort);
 chrome.runtime.onMessage.addListener((m, sender, reply) => {
   handle(m, sender).then(
     (data) => reply({ data }),

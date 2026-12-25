@@ -31,6 +31,7 @@ const read = () =>
 try {
   await ui.goto(new URL("options.html", worker.url()).href);
   await api("set", { key: "offline", value: true });
+  await api("set", { key: "retranslatePrompt", value: "重译时保留特殊符号" });
   await api("query", {
     items: [{ id: "220", original: "Half-Life 2" }],
     page: "library",

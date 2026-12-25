@@ -37,7 +37,7 @@ import { gameMenu, selectionActions } from "./game-menu.js";
 import { logView } from "./logs/log-view.js";
 import { manualFill } from "./manual-fill.js";
 import { editLinks } from "./editors/link-editor.js";
-import { reviewNames } from "./editors/name-check.js";
+import { reviewNames } from "./editors/retranslate.js";
 import { unifySeries, editGlossary } from "./editors/glossary-editor.js";
 import { editTemplate, editReplacements } from "./editors/name-editor.js";
 import { sourcePicker, fieldPickers } from "./source-picker.js";
@@ -722,7 +722,8 @@ async function showHistory(row) {
     label(r[key]) +
     (Object.hasOwn(r, key + "Manual")
       ? `<small>手动指定：${esc(r[key + "Manual"]?.name ?? "空")}</small>`
-      : "");
+      : "") +
+    (r.afterAI ? `<small>AI 缓存：${esc(r[key + "AI"]?.name ?? "空")}</small>` : "");
   const items = records
     .map(
       (
@@ -787,8 +788,16 @@ async function action(a, id, b) {
       return editGlossary(state.glossary, modal, call);
     case "unify":
       return unifySeries(state, modal, call);
-    case "checkNames":
-      return reviewNames(call, notice, reload, state.libs.some((l) => l.autoPushSince && l.content !== "achievements"));
+    case "startRetranslation": {
+      const source = state.libs.find((l) => l.id === b.dataset.library);
+      if (!source?.canRetranslate || (source.revision ?? "") !== b.dataset.revision)
+        throw new Error("AI 来源已变化，请重新选择");
+      const ids = id ? [id] : [...selected];
+      const items = await call("previewRetranslation", { ids, library: source.id, revision: source.revision });
+      if (!$("#games").hidden && !$("#nameReview"))
+        reviewNames({call, notice, reload, source, items, getState: () => state});
+      return;
+    }
     case "openLink":
       return chrome.tabs.create({ url: b.dataset.url });
     case "copyName":

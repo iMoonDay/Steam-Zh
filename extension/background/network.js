@@ -1,7 +1,7 @@
 import {forAchievements,parseDictionary,mergeAchievementChanges} from "./achievement-library.js";
 import { broadcastChanges, read, state, write } from "./db.js";
 import { queueAppTypes, cancelAppTypes } from "./app-types.js";
-import { fetchAiModels, queryAiBatch, queryProvider, queryTextBatch } from "./providers.js";
+import { fetchAiModels, queryAiBatch, queryProvider, queryTextBatch, queryRetranslation } from "./providers.js";
 import { addStoreHints } from "./store-descriptions.js";
 import { readSnapshot } from "./mirrors.js";
 import {
@@ -103,6 +103,25 @@ export function translateContent(lib, payload, jobSignal, allowed) {
       state.settings.glossary,
       state.prefs.textPrompts,
     );
+  });
+}
+
+export function retranslateBatch(lib, prompt, prepare, taskSignal) {
+  const signal = AbortSignal.any([onlineChannel.signal, taskSignal]);
+  return queues.ai(async () => {
+    signal.throwIfAborted();
+    check(!state.prefs.offline, "离线模式下无法重译");
+    check(!sourcePause(lib.id), "AI 翻译源已暂停");
+    try {
+      await checkAccess(lib);
+      signal.throwIfAborted();
+      check(state.libs[lib.id] === lib && lib.enabled && lib.platform === "ai", "AI 来源已变更");
+      return await queryRetranslation(prepare(), state.credentials[lib.id], signal, prompt);
+    } catch (error) {
+      if (error.stop || error.pause)
+        await pauseSource(lib, signal, error, Date.now() + 300000);
+      throw error;
+    }
   });
 }
 

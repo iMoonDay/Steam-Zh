@@ -36,6 +36,14 @@ try {
   const ui = await context.newPage();
   const base = worker.url().split("/background.js")[0];
   await ui.goto(base + "/options.html");
+  await ui.addScriptTag({ url: base + "/content/selectors.js" });
+  assert.equal(await ui.evaluate(() => {
+    const frame = document.createElement("iframe");
+    document.body.append(frame);
+    const title = frame.contentDocument.body.appendChild(frame.contentDocument.createElement("span"));
+    frame.remove();
+    return steamTitles.visible(title, new MutationObserver(() => {}));
+  }), false);
   const api = async (type, args = {}) => {
     const result = await ui.evaluate((m) => chrome.runtime.sendMessage(m), {
       type,
@@ -212,7 +220,21 @@ try {
   await api("set", { key: "library", value: false });
   await expectName(beta, "Half-Life 2 [legacy-1.2]");
   await beta.close();
+  // The previous menu scenario edited AppID 220. Wait for the debounced
+  // index rebuild before installing the search fixture that counts merges.
+  await launcher.evaluate((expected) => {
+    window.libraryIndexReady = false;
+    function onIndex(event) {
+      const { ids, sort, sortEnabled } = JSON.parse(event.detail);
+      if (!ids && sortEnabled && sort[220] === expected) {
+        document.removeEventListener("steam-zh:sort", onIndex);
+        window.libraryIndexReady = true;
+      }
+    }
+    document.addEventListener("steam-zh:sort", onIndex);
+  }, starter[220]);
   await api("set", { key: "library", value: true });
+  await launcher.waitForFunction(() => window.libraryIndexReady);
   console.log("Steam beta labels survive translation without renaming the game");
   await testLibrarySearch(launcher, ui, api);
   await launcher.close();

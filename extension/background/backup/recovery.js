@@ -2,6 +2,7 @@ import {forAchievements,parseAchievementEntries} from "../achievement-library.js
 import {cleanGroups} from "../../shared/texts.js";
 import {
   check,
+  equal,
   now,
   title,
   validId,
@@ -485,6 +486,14 @@ export async function undoRule(id, key) {
       setRule(patch, id, item.before);
     if (Object.hasOwn(item, "beforeManual"))
       patch.manual = { [id]: item.beforeManual };
+    if (item.afterAI) {
+      const lib = s.libs[item.after.library];
+      check(lib?.platform === "ai", "原 AI 来源已移除");
+      const index = cacheKey(lib, id);
+      check(equal(s.aiCache[index], item.afterAI), "AI 缓存已变化，无法直接撤销");
+      patch.aiCache = { [index]: item.beforeAI };
+      if (s.rules[id]?.mode === "locked") delete patch.rules[id];
+    }
     return patch;
   }, { action: "撤销译名修改" });
   notify([id]);

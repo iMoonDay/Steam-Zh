@@ -66,7 +66,7 @@ export function gameMenu(rows, menu, selected, getState, execute) {
     if (open()) menu.hidePopover();
   }
   function item(key, symbol, label, disabled = false, extra = "") {
-    const parent = ["sources", "copy", "fill", "links"].includes(key);
+    const parent = ["sources", "copy", "fill", "links", "retranslate"].includes(key);
     const arrow =
       key === "fill"
         ? `<span class="fill-arrow">${icon("chevron-right")}</span>`
@@ -76,7 +76,12 @@ export function gameMenu(rows, menu, selected, getState, execute) {
     return `<button type="button" role="menuitem" tabindex="-1" data-command="${key}" ${disabled ? "disabled" : ""} ${extra}
       ${parent ? 'aria-haspopup="menu" aria-controls="gameSubmenu" aria-expanded="false"' : ""}>${icon(symbol)}<span>${esc(label)}</span>${arrow}</button>`;
   }
+  let aiSources;
   function main() {
+    const state = getState();
+    aiSources = state.libs.filter((lib) => lib.canRetranslate);
+    const reason = state.prefs.offline ? "离线模式下无法重译" :
+      !aiSources.length ? "暂无可用 AI 来源，请检查配置、授权或暂停状态" : "";
     const group = selectionActions(getState()).map(
       ([key, symbol, label, disabled]) => {
         if (key === "clear")
@@ -90,6 +95,8 @@ export function gameMenu(rows, menu, selected, getState, execute) {
         return item(key, symbol, label, disabled, "data-group-action");
       },
     );
+    group.splice(1, 0, item("retranslate", "languages", "AI 重译", !!reason,
+      reason ? `data-tip="${reason}" aria-description="${reason}"` : ""));
     return (
       item("edit", "pencil", "编辑译名") +
       (row.manualName
@@ -139,6 +146,12 @@ export function gameMenu(rows, menu, selected, getState, execute) {
     );
   }
   function submenuItems(page) {
+    if (page === "retranslate")
+      return aiSources.map((lib) =>
+        `<button type="button" role="menuitem" tabindex="-1" data-command="startRetranslation"
+          data-group-action data-library="${esc(lib.id)}" data-revision="${esc(lib.revision)}">
+          ${icon("languages")}<span><b>${esc(lib.name)}</b><small>${esc(lib.model)}</small></span></button>`
+      ).join("");
     if (page === "links")
       return gameLinks(row, getState().gameLinks)
         .map(

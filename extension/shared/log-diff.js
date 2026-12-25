@@ -48,6 +48,7 @@ const labels = {
   model: "模型",
   prompt: "提示词",
   aiPrompt: "应用名称提示词",
+  retranslatePrompt: "AI 重译提示词",
   aiBatchSize: "AI 批量请求数量",
   aiConcurrency: "AI 并发请求数",
   field: "返回字段",

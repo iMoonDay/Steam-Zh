@@ -1166,10 +1166,12 @@ dialog:has(#linkEditor) {
   gap: var(--sm);
 }
 .check-tools {
-  flex: none;
+  flex: 0 1 auto;
+  overflow: auto;
+  min-height: 0;
   padding-top: var(--xl);
 }
-.check-heading, #checkControls, #protectNames, .check-edit {
+.check-heading, #checkControls, #reviewProgress, .check-edit {
   display: flex;
   align-items: center;
   gap: var(--sm);
@@ -1185,12 +1187,48 @@ dialog:has(#linkEditor) {
   font-size: 13px;
 }
 #checkControls .picker {
-  min-width: 176px;
-}
-#checkStats {
+  min-width: 140px;
   margin-left: auto;
+}
+#checkControls b {
+  overflow-wrap: anywhere;
+}
+#reviewProgress, #checkControls > span {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+#reviewProgress {
+  font-size: 13px;
+  margin-top: var(--sm);
+  flex-wrap: wrap;
+}
+#reviewProgress progress {
+  flex: 1 1 130px;
+  min-width: 100px;
+}
+#reviewPrompt {
+  margin-block: var(--xs);
+}
+#reviewPrompt summary {
+  cursor: pointer;
+  color: var(--accent);
+  width: fit-content;
+}
+#reviewPrompt textarea {
+  width: 100%;
+  resize: vertical;
+  font-size: 13px;
+}
+.review-cost {
+  display: block;
+  color: var(--warning);
+  overflow-wrap: anywhere;
+}
+#nameReview .check-heading {
+  flex-wrap: wrap;
+}
+#nameReview .check-heading button:not(.icon) {
+  flex-shrink: 0;
 }
 #discardCheck, #checkError {
   margin-top: var(--sm);
@@ -1199,8 +1237,8 @@ dialog:has(#linkEditor) {
   color: var(--warning);
 }
 #checkList {
-  flex: 1;
-  min-height: 100px;
+  flex: 1 0 min(36dvh,240px);
+  min-height: 90px;
   scroll-padding-top: 44px;
 }
 #checkEmpty {
@@ -1257,8 +1295,15 @@ dialog:has(#linkEditor) {
   width: 100%;
   font-size: 14px;
 }
-.check-edit input:read-only {
-  background: var(--canvas);
+.review-ai {
+  color: var(--accent);
+}
+.check-edit .use-ai {
+  flex: none;
+  font-size: 12px;
+  min-height: 32px;
+  padding: var(--xs) var(--sm);
+  color: var(--accent);
 }
 .check-warning {
   color: var(--warning);
@@ -1289,9 +1334,6 @@ dialog:has(#linkEditor) {
   #checkControls {
     gap: var(--xs) var(--md);
     margin: var(--sm) 0 0;
-  }
-  #checkStats {
-    margin-left: 0;
   }
   #checkList th:first-child {
     width: auto;
@@ -1336,12 +1378,12 @@ dialog:has(#linkEditor) {
   .check-heading button {
     padding-inline: var(--sm);
   }
-  #checkStart span {
-    display: none;
+  #nameReview h1 {
+    flex-basis: calc(100% - 40px);
   }
-  #checkStart {
-    padding: 0;
-    min-width: 32px;
+  #checkStart, #retryNames {
+    font-size: 13px;
+    padding-block: var(--xs);
     min-height: 32px;
   }
   #checkControls .picker {
@@ -1350,20 +1392,9 @@ dialog:has(#linkEditor) {
   }
   #nameReview .primary {
     font-size: 13px;
-    flex: none;
+    flex: 1;
     padding: var(--xs);
     min-height: 34px;
-  }
-}
-@media (max-width: 370px) {
-  .check-heading {
-    flex-wrap: wrap;
-  }
-  #nameReview h1 {
-    flex-basis: calc(100% - 40px);
-  }
-  #nameReview .primary {
-    flex: 1;
   }
 }
 @media (max-height: 520px) {
@@ -2534,13 +2565,6 @@ footer button:first-child:not(.cancel) {
   #games .heading #fillAll {
     grid-column: 4;
     grid-row: 2;
-  }
-}
-
-@media (max-width: 600px) {
-  #games .heading [data-action="checkNames"] {
-    grid-column: 1/-1;
-    grid-row: 3;
   }
 }
 
