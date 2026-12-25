@@ -38,12 +38,12 @@ try {
   const $ = (selector) => ui.locator(selector);
   const open = async () => {
     await $('[data-action="checkNames"]').click();
-    await $("#checkStart").click();
+    assert.equal(await $("dialog[open]").count(), 0);
     await $("#checkStart:enabled").waitFor();
   };
   const field = $('#checkControls [name="preset"]');
   const protect = $('#protectNames [name="protect"]');
-  const submit = $("dialog .primary"),
+  const submit = $("#nameReview .primary"),
     all = $("#checkAll");
   const box = (id) => $(`[data-app="${id}"] [type=checkbox]`);
   const proposal = (id) => $("#proposal" + id);
@@ -102,18 +102,19 @@ try {
 
   for (const [width, height] of [
     [1200, 800],
+    [820, 680],
     [390, 680],
     [720, 360],
   ]) {
     await ui.setViewportSize({ width, height });
     assert.ok(
       await ui.evaluate(() => {
-        const dialog = document.querySelector("dialog");
+        const review = document.querySelector("#nameReview");
         const list = document.querySelector("#checkList");
         return (
-          dialog.scrollWidth <= dialog.clientWidth &&
+          review.scrollWidth <= review.clientWidth &&
           list.scrollWidth <= list.clientWidth &&
-          dialog.querySelector("footer").getBoundingClientRect().bottom <=
+          review.querySelector(".primary").getBoundingClientRect().bottom <=
             innerHeight &&
           list.clientHeight > 60 &&
           document.documentElement.scrollWidth <= innerWidth
@@ -126,18 +127,24 @@ try {
   await ui.setViewportSize({ width: 390, height: 680 });
   await pick(field, "clean");
   assert.ok(await protect.isHidden());
-  await $("#checkStart").click();
+  await $("#checkStart:enabled").waitFor();
   assert.equal(await proposal(1).inputValue(), "游戏 - 重制版：序章！");
   await pick(field, "plain");
   assert.ok(await protect.isChecked());
-  await $("#checkStart").click();
+  await $("#checkStart:enabled").waitFor();
   assert.equal(await proposal(1).inputValue(), "游戏 重制版 序章");
   await field.press("ArrowDown");
   await ui.keyboard.press("ArrowDown");
   await ui.keyboard.press("Enter");
   assert.equal(await field.getAttribute("value"), preset);
-  await $("#checkStart").click();
+  await $("#checkStart:enabled").waitFor();
   await proposal(1).fill("暂存");
+  await $('[data-tab="prefs"]').click();
+  await $('[data-tab="games"]').click();
+  assert.equal(await proposal(1).inputValue(), "暂存");
+  await $("#checkBack").click();
+  await $("#discardCheck button").first().click();
+  assert.equal(await proposal(1).inputValue(), "暂存");
   await protect.press("Space");
   await $("#discardCheck button").first().click();
   assert.ok(await protect.isChecked());
@@ -148,8 +155,10 @@ try {
   assert.equal(await field.getAttribute("value"), preset);
   await $("#checkStart").click();
   await $("#discardCheck button").last().click();
+  await $("#checkStart:enabled").waitFor();
   assert.equal(await proposal(1).inputValue(), "游戏 重制版：序章");
-  await $("dialog .cancel").click();
+  await $("#checkBack").click();
+  assert.equal(await $("#keyword").inputValue(), "Example 1");
   assert.equal((await backups()).length, 0);
 
   await ui.setViewportSize({ width: 1100, height: 760 });
@@ -174,7 +183,7 @@ try {
   await proposal(1).press("Enter");
   assert.ok(await submit.isVisible());
   await submit.click();
-  await $("dialog").waitFor({ state: "hidden" });
+  await $("#nameReview").waitFor({ state: "hidden" });
   await $('#rows tr[data-game="1"]')
     .getByText("C++ 教程！", { exact: true })
     .first()
@@ -222,11 +231,11 @@ try {
   await open();
   await edit("2", "lock");
   await submit.click();
-  await $("#feedback")
+  await $("#checkError")
     .getByText(/重新检查/)
     .waitFor();
   assert.equal((await row("1")).mode, "auto");
-  await $("dialog .cancel").click();
+  await $("#checkBack").click();
   await api("deleteGames", {
     ids: Array.from({ length: 8 }, (_, i) => String(i + 1)),
   });
@@ -240,8 +249,7 @@ try {
   assert.match(await $("#checkStats").innerText(), /全部符合要求/);
   assert.ok(await protect.isChecked());
   await protect.uncheck();
-  assert.ok(await submit.isDisabled());
-  await $("#checkStart").click();
+  await $("#checkStart:enabled").waitFor();
   assert.equal(await proposal(91).inputValue(), "红色管弦乐：东线41 45");
   assert.equal(await proposal(92).inputValue(), "毁灭战士1 2");
   assert.equal(await proposal(93).inputValue(), "NieR：Automata");
@@ -250,7 +258,7 @@ try {
   await all.uncheck();
   await box(94).check();
   await submit.click();
-  await $("dialog").waitFor({ state: "hidden" });
+  await $("#nameReview").waitFor({ state: "hidden" });
   assert.equal((await row("94")).choice.name, "Half Life");
   assert.equal((await row("92")).choice.name, "毁灭战士1+2");
   await edit("96", "manual", "东线41-45™ - 重制版");
@@ -259,7 +267,7 @@ try {
   assert.equal(await $(".check-row").count(), 1);
   assert.equal(await proposal(96).inputValue(), "东线41-45 重制版");
   await submit.click();
-  await $("dialog").waitFor({ state: "hidden" });
+  await $("#nameReview").waitFor({ state: "hidden" });
   assert.equal((await row("96")).choice.name, "东线41-45 重制版");
 
   await add([
@@ -297,28 +305,86 @@ try {
   await api("save", {
     lib: {
       platform: "local",
-      name: "分页检查",
+      name: "连续审阅",
       enabled: true,
       names: Object.fromEntries(many.map(({ id }) => [id, "标题™ " + id])),
     },
   });
+  await $("#keyword").fill("");
+  await ui.setViewportSize({ width: 1200, height: 800 });
+  const gamesList = $("#games .scroll");
+  await ui.waitForFunction(
+    () => document.querySelector("#games table").ariaRowCount > 120,
+  );
+  await gamesList.evaluate((el) => {
+    el.scrollTop = 800;
+  });
+  await ui.waitForFunction(
+    () => document.querySelector("#games .scroll").scrollTop === 800,
+  );
   await open();
-  assert.equal(await $(".check-row").count(), 50);
+  await $("#checkBack").click();
+  assert.equal(await gamesList.evaluate((el) => el.scrollTop), 800);
+  await open();
+  assert.equal(
+    await $("#checkList table").getAttribute("aria-rowcount"),
+    "121",
+  );
+  assert.equal(await $("#nameReview [aria-label=下一页]").count(), 0);
+  assert.ok((await $(".check-row").count()) < 120);
+  const visible = await $(".check-row").evaluateAll((rows) => {
+    const end = document
+      .querySelector("#checkList")
+      .getBoundingClientRect().bottom;
+    return rows.filter((row) => row.getBoundingClientRect().bottom <= end)
+      .length;
+  });
+  assert.ok(visible >= 8, "visible rows: " + visible);
+  await $("#notice").waitFor({ state: "hidden", timeout: 7000 });
+  await ui.screenshot({ path: "output/playwright/name-check-long.png" });
   await proposal(1000).fill("保留编辑");
   await box(1001).uncheck();
-  await $("#checkSelection [aria-label=下一页]").click();
+  const list = $("#checkList");
+  await list.evaluate((el) => {
+    el.scrollTop = el.scrollHeight;
+  });
+  await proposal(1119).waitFor();
+  assert.ok(
+    await proposal(1119).evaluate(
+      (input) =>
+        input.getBoundingClientRect().bottom <=
+        input.closest("#checkList").getBoundingClientRect().bottom,
+    ),
+    "最后一条译名可见",
+  );
+  assert.equal(await proposal(1000).count(), 0);
+  assert.ok(await all.evaluate((input) => input.indeterminate));
+  await all.click();
+  assert.equal(await submit.innerText(), "一键修正（120）");
+  await all.uncheck();
+  assert.ok(await submit.isDisabled());
+  await all.check();
+  assert.equal(await submit.innerText(), "一键修正（120）");
+  await box(1119).uncheck();
+  await list.evaluate((el) => {
+    el.scrollTop = el.scrollHeight * 0.4;
+  });
   await box(1050).uncheck();
-  await $("#checkSelection [aria-label=上一页]").click();
+  await list.evaluate((el) => {
+    el.scrollTop = 0;
+  });
   assert.equal(await proposal(1000).inputValue(), "保留编辑");
-  assert.ok(!(await box(1001).isChecked()));
+  assert.ok(await box(1001).isChecked());
   assert.equal(await submit.innerText(), "一键修正（118）");
   await submit.click();
-  await $("dialog").waitFor({ state: "hidden" });
-  assert.equal((await row("1119")).choice.name, "标题 1119");
+  await $("#nameReview").waitFor({ state: "hidden" });
+  assert.equal((await row("1000")).choice.name, "保留编辑");
+  assert.equal((await row("1118")).choice.name, "标题 1118");
+  assert.equal((await row("1119")).choice.name, "标题™ 1119");
   assert.equal((await row("1050")).choice.name, "标题™ 1050");
   assert.deepEqual(errors, []);
   console.log(
-    "Name check: presets, editing, pagination, conflicts, backup, history and responsive layout OK",
+    "Name check: presets, editing, continuous scrolling, conflicts, backup, history and responsive layout OK",
   );
 } finally {
   await ctx.close();

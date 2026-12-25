@@ -1,7 +1,20 @@
 import { rowHTML } from "./view.js";
 
 export function gameWindow(body, selected) {
-  const list = body.closest(".scroll");
+  return tableWindow(body, {
+    render: (row, index, key) => rowHTML(row, selected.has(row.id), key),
+    sync(tr, row) {
+      tr.dataset.game = row.id;
+      tr.querySelector("[data-row]").checked = selected.has(row.id);
+    },
+    estimate: (key) => (matchMedia("(max-width:910px)").matches ? 100 : 66) +
+      (key === "addedAt" || key === "modifiedAt" ? 18 : 0),
+  });
+}
+
+// Both lists keep selection and edits in their own models, outside the rendered window.
+export function tableWindow(body, { render, sync, estimate }) {
+  const list = body.closest(".scroll, .content-scroll");
   const table = body.parentElement;
   const header = table.tHead;
   const top = document.createElement("tbody");
@@ -9,7 +22,7 @@ export function gameWindow(body, selected) {
   for (const spacer of [top, bottom]) {
     spacer.setAttribute("aria-hidden", "true");
     spacer.innerHTML =
-      '<tr style="display:table-row;border:0"><td colspan="6" style="padding:0;border:0"></td></tr>';
+      `<tr style="display:table-row;border:0"><td colspan="${header.rows[0].cells.length}" style="padding:0;border:0"></td></tr>`;
   }
   body.before(top);
   body.after(bottom);
@@ -21,11 +34,10 @@ export function gameWindow(body, selected) {
     last = 0;
   const buffer = 24;
   function offsets() {
-    const estimate = (matchMedia("(max-width:910px)").matches ? 100 : 66) +
-      (sortKey === "addedAt" || sortKey === "modifiedAt" ? 18 : 0);
+    const fallback = estimate(sortKey);
     positions = [0];
     for (const row of rows)
-      positions.push(positions.at(-1) + (heights.get(row) ?? estimate));
+      positions.push(positions.at(-1) + (heights.get(row) ?? fallback));
   }
   function indexAt(y) {
     let low = 0,
@@ -39,7 +51,8 @@ export function gameWindow(body, selected) {
   }
   const indexOf = (box) => first + box.closest("tr").sectionRowIndex;
   function draw(target, force = false) {
-    const start = target ?? indexAt(list.scrollTop);
+    const scrollTop = list.scrollTop;
+    const start = target ?? indexAt(scrollTop);
     const end = indexAt(positions[start] + list.clientHeight) + 1;
     if (
       !force &&
@@ -47,25 +60,34 @@ export function gameWindow(body, selected) {
       (last === rows.length || end <= last - 8)
     )
       return;
+    // New measurements can change the scroll range while the user drags to the end.
+    const atEnd = !force && scrollTop > 0 &&
+      list.scrollHeight - list.clientHeight - scrollTop <= 1;
     const small = rows.length <= 2 * buffer;
     first = small ? 0 : Math.max(0, start - buffer);
     last = small ? rows.length : Math.min(rows.length, end + buffer);
     const focused = document.activeElement.dataset.row;
     // Keep unchanged nodes stable while notifications refresh nearby rows.
-    const old = new Map(Array.from(body.rows, (tr) => [tr.dataset.game, tr]));
+    const old = new Map(Array.from(body.rows, (tr) => [tr.rowKey, tr]));
+    // Remove rows above the new window before moving siblings to preserve input focus.
+    for (const tr of old.values()) {
+      if (tr.rowIndexInList >= first) break;
+      tr.remove();
+    }
     let next = body.firstElementChild;
     for (let i = first; i < last; i++) {
       const row = rows[i];
-      const html = rowHTML(row, selected.has(row.id), sortKey);
+      const html = render(row, i, sortKey);
       let tr = old.get(row.id);
       if (!tr || tr.sourceHTML !== html) {
         const temp = document.createElement("tbody");
         temp.innerHTML = html;
         tr = temp.firstElementChild;
-        tr.dataset.game = row.id;
+        tr.rowKey = row.id;
         tr.sourceHTML = html;
       }
-      tr.querySelector("[data-row]").checked = selected.has(row.id);
+      tr.rowIndexInList = i;
+      sync(tr, row);
       tr.setAttribute("aria-rowindex", i + 2);
       if (next !== tr) body.insertBefore(tr, next);
       next = tr.nextElementSibling;
@@ -89,15 +111,19 @@ export function gameWindow(body, selected) {
     bottom.style.height = positions.at(-1) - positions[last] + "px";
     top.hidden = first === 0;
     bottom.hidden = last === rows.length;
-    if (target === undefined && positions[start] !== anchor)
-      list.scrollTop += positions[start] - anchor;
+    if (target === undefined) {
+      if (atEnd) list.scrollTop = list.scrollHeight;
+      else if (positions[start] !== anchor)
+        list.scrollTop = scrollTop + positions[start] - anchor;
+    }
     if (focused && document.activeElement.dataset.row !== focused)
       (body.querySelector('[data-row="' + focused + '"]') || list).focus({
         preventScroll: true,
       });
   }
-  list.addEventListener("scroll", () => draw());
-  new ResizeObserver(() => {
+  const scroll = () => draw();
+  list.addEventListener("scroll", scroll);
+  const observer = new ResizeObserver(() => {
     if (!list.clientWidth) return;
     if (width !== list.clientWidth) {
       width = list.clientWidth;
@@ -105,9 +131,14 @@ export function gameWindow(body, selected) {
       offsets();
       draw(undefined, true);
     } else draw();
-  }).observe(list);
+  });
+  observer.observe(list);
 
   return {
+    dispose() {
+      observer.disconnect();
+      list.removeEventListener("scroll", scroll);
+    },
     get rows() {
       return rows;
     },

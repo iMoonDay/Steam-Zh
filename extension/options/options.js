@@ -788,7 +788,7 @@ async function action(a, id, b) {
     case "unify":
       return unifySeries(state, modal, call);
     case "checkNames":
-      return reviewNames(modal, call, notice, state.libs.some((l) => l.autoPushSince && l.content !== "achievements"));
+      return reviewNames(call, notice, reload, state.libs.some((l) => l.autoPushSince && l.content !== "achievements"));
     case "openLink":
       return chrome.tabs.create({ url: b.dataset.url });
     case "copyName":

@@ -1158,117 +1158,225 @@ dialog:has(#linkEditor) {
     padding-inline: 8px;
   }
 }
-dialog:has(#checkList) {
-  width: min(780px, 96%);
-  padding: var(--lg) var(--xl);
-  max-height: 96dvh;
-}
-#form:has(#checkList) {
+#nameReview {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: var(--sm);
-  max-height: calc(96dvh - 2 * var(--lg) - 2px);
 }
-#form:has(#checkList) :is(footer, label, p) {
-  margin: 0;
+.check-tools {
+  flex: none;
+  padding-top: var(--xl);
 }
-#form:has(#checkList) small {
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-#checkControls .picker {
-  flex: 1;
-}
-#checkStats {
-  font-weight: 600;
-}
-#checkSelection {
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-#checkSelection label, #protectNames {
+.check-heading, #checkControls, #protectNames, .check-edit {
   display: flex;
   align-items: center;
+  gap: var(--sm);
 }
-@media (max-width: 520px) {
-  #protectNames small {
-    display: none;
-  }
+#nameReview h1 {
+  font-size: 22px;
+  flex: 1 1 auto;
+}
+#checkControls {
+  flex-wrap: wrap;
+  gap: var(--sm) var(--lg);
+  margin: var(--md) 0 var(--xs);
+  font-size: 13px;
+}
+#checkControls .picker {
+  min-width: 176px;
+}
+#checkStats {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#discardCheck, #checkError {
+  margin-top: var(--sm);
 }
 #discardCheck {
-  flex-wrap: wrap;
   color: var(--warning);
 }
 #checkList {
-  border-block: 1px solid var(--border);
-  min-height: 104px;
-  overflow: auto;
-  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 100px;
+  scroll-padding-top: 44px;
 }
-.check-row {
+#checkEmpty {
   display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  align-items: start;
-  gap: var(--md);
-  padding: var(--md) var(--sm);
+  place-items: center;
+  min-height: 100%;
+  color: var(--muted);
+}
+#checkList table {
+  min-width: 0;
+}
+#checkList th {
+  width: auto;
+  padding-block: 10px;
+}
+#checkList th:first-child {
+  width: 44px;
+}
+#checkList th:nth-child(2), #checkList th:nth-child(3) {
+  width: 29%;
+}
+#checkList th:last-child {
+  color: var(--accent);
+}
+#checkList label[for="checkAll"], .check-warning:empty {
+  display: none;
+}
+#checkRows td {
+  padding-block: var(--sm);
+  vertical-align: middle;
+  font-weight: normal;
   overflow-wrap: anywhere;
+  max-width: none;
+  justify-self: stretch;
 }
-.check-row + .check-row {
-  border-top: 1px solid var(--line);
+#checkRows small {
+  font-family: inherit;
+  line-height: 1.45;
 }
-.check-row > :first-child {
-  margin-top: var(--xs);
+#checkRows b {
+  font-weight: 600;
 }
-.check-title {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--md);
-  flex-wrap: wrap;
+#checkRows tr:focus-within td {
+  background: var(--hover);
+}
+#checkRows tr:has(input[type="checkbox"]:not(:checked)) td:not(:last-child) {
+  color: var(--muted);
 }
 .check-before {
-  font-size: 13px;
   white-space: pre-wrap;
 }
-.check-edit {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--md);
-  margin-block: var(--xs);
+.check-edit input {
+  flex: 1;
+  width: 100%;
+  font-size: 14px;
 }
 .check-edit input:read-only {
   background: var(--canvas);
 }
-#form #checkList .check-warning:not(:empty) {
-  display: block;
+.check-warning {
   color: var(--warning);
 }
-@media (max-width: 600px), (max-height: 550px) {
-  dialog:has(#checkList) {
-    padding: var(--sm) var(--md);
+.check-note {
+  flex: none;
+}
+@media (min-width: 741px) and (max-width: 910px) {
+  #checkList :is(thead, tbody) {
+    display: table-row-group;
   }
-  #form:has(#checkList) {
-    max-height: calc(96dvh - 2 * var(--sm) - 2px);
-    gap: var(--xs);
+  #checkList table {
+    display: table;
   }
-  #checkSelection .actions, .check-row, .check-edit {
-    gap: var(--xs);
-  }
-  #checkStats {
-    font-size: 13px;
+  #checkList :is(td, th) {
+    display: table-cell;
+    padding-inline: var(--sm);
+    border-bottom: 1px solid var(--line);
   }
 }
-@media (max-height: 460px) {
-  #form:has(#checkList) > h2, #checkHint {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
+@media (max-width: 740px) {
+  .check-tools {
+    padding-top: var(--md);
   }
-  #checkList {
-    min-height: 68px;
+  #nameReview h1 {
+    font-size: 18px;
+  }
+  #checkControls {
+    gap: var(--xs) var(--md);
+    margin: var(--sm) 0 0;
+  }
+  #checkStats {
+    margin-left: 0;
+  }
+  #checkList th:first-child {
+    width: auto;
+  }
+  #checkList label[for="checkAll"] {
+    display: inline;
+  }
+  #checkRows tr {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: var(--xs);
+    border-bottom: 1px solid var(--line);
+    padding: var(--sm) var(--sm) var(--sm) 0;
+  }
+  #checkRows tr:focus-within {
+    background: var(--hover);
+  }
+  #checkRows td {
+    display: block;
+    grid-area: auto / 2;
+    padding: 0;
+  }
+  #checkRows td:first-child {
+    grid-area: 1 / 1 / 4;
+    padding-top: var(--xs);
+  }
+  #checkRows td:nth-child(2) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--sm);
+  }
+  #checkRows td:nth-child(3) small {
+    display: inline;
+    margin-left: var(--sm);
+  }
+}
+@media (max-width: 600px) {
+  .check-heading, .check-edit {
+    gap: var(--xs);
+  }
+  .check-heading button {
+    padding-inline: var(--sm);
+  }
+  #checkStart span {
+    display: none;
+  }
+  #checkStart {
+    padding: 0;
+    min-width: 32px;
+    min-height: 32px;
+  }
+  #checkControls .picker {
+    flex: 1;
+    min-width: 130px;
+  }
+  #nameReview .primary {
+    font-size: 13px;
+    flex: none;
+    padding: var(--xs);
+    min-height: 34px;
+  }
+}
+@media (max-width: 370px) {
+  .check-heading {
+    flex-wrap: wrap;
+  }
+  #nameReview h1 {
+    flex-basis: calc(100% - 40px);
+  }
+  #nameReview .primary {
+    flex: 1;
+  }
+}
+@media (max-height: 520px) {
+  .check-tools {
+    padding-top: var(--xs);
+    max-height: 50dvh;
+    overflow: auto;
+  }
+  #checkControls {
+    margin: var(--xs) 0 0;
+  }
+  #nameReview {
+    gap: var(--xs);
   }
 }
 dialog:has(#translations) {
@@ -2292,7 +2400,7 @@ footer button:first-child:not(.cancel) {
   }
 }
 @media (max-width: 600px) {
-  #games h1 {
+  #games .heading h1 {
     flex: 1 0 calc(100% - 96px);
   }
   #games [data-action="new"],
