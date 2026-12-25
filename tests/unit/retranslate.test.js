@@ -55,6 +55,7 @@ test("重译只发送原名、原译名和 AppID，允许英文专名及无变�
     const { model, messages } = JSON.parse(options.body);
     assert.equal(model, "mock");
     assert.ok(messages[0].content.startsWith("自定重译要求"));
+    assert.doesNotMatch(messages[0].content, /baseTranslation/);
     assert.deepEqual(JSON.parse(messages[1].content), items);
     return Response.json({
       choices: [{ message: { content: JSON.stringify(names) } }],
@@ -74,6 +75,55 @@ test("重译只发送原名、原译名和 AppID，允许英文专名及无变�
   assert.match(results[4].error, /遗漏/);
   assert.ok(results.slice(5).every((r) => r.error));
 });
+test("DLC 参考只统一原译名已有的本体名，混合批次按条目隔离", async (t) => {
+  const input = [
+    {
+      appid: "20",
+      title: "Game - Winter",
+      translation: "老译名 冬日",
+      baseTranslation: "本体译名",
+    },
+    {
+      appid: "21",
+      title: "Game - Summer",
+      translation: "夏日",
+      baseTranslation: "本体译名",
+    },
+    { appid: "22", title: "Another", translation: "另一款游戏" },
+  ];
+  t.mock.method(globalThis, "fetch", async (_, options) => {
+    const { messages } = JSON.parse(options.body);
+    assert.deepEqual(JSON.parse(messages[1].content), input);
+    assert.match(
+      messages[0].content,
+      /baseTranslation.*统一为本体译名.*不要补加本体名/,
+    );
+    return Response.json({
+      choices: [
+        {
+          message: {
+            content: JSON.stringify([
+              { appid: 22, name: "另一款游戏" },
+              { appid: 21, name: "夏日" },
+              { appid: 20, name: "本体译名 冬日" },
+            ]),
+          },
+        },
+      ],
+    });
+  });
+  const output = await queryRetranslation(
+    input,
+    source,
+    new AbortController().signal,
+    "只整理已有译名",
+  );
+  assert.deepEqual(
+    output.map((r) => r.name),
+    ["本体译名 冬日", "夏日", "另一款游戏"],
+  );
+});
+
 test("重译同名缓存只作用于选中的 AI 实例，普通同名仍视为未命中", () => {
   const a = { id: "a", platform: "ai" },
     b = { ...a, id: "b" };

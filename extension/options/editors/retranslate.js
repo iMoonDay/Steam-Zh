@@ -38,7 +38,8 @@ function rowHTML(item) {
   return `<tr class="check-row" data-app="${id}">
     <td>${skip ? icon("lock-keyhole") : `<input type="checkbox" aria-label="选择 ${id}">`}</td>
     <td><b>${esc(original || "暂无原名")}</b><small>AppID ${id}</small></td>
-    <td><span class="check-before">${esc(before || "—")}</span><small>${esc(source)}</small></td>
+    <td><span class="check-before">${esc(before || "—")}</span><small>${esc(source)}</small>
+      <small class="review-base" hidden></small></td>
     <td>${
       skip
         ? `<small>已跳过 · ${esc(skip)}</small>`
@@ -57,6 +58,9 @@ function rowHTML(item) {
 
 function syncRow(row, item) {
   if (item.skip) return;
+  const base = row.querySelector(".review-base");
+  base.hidden = !item.baseTranslation;
+  base.textContent = item.baseTranslation ? "本体参考：" + item.baseTranslation : "";
   const input = row.querySelector(".check-edit input");
   if (input.value !== item.name) input.value = item.name;
   const box = row.querySelector('[type="checkbox"]');
@@ -133,7 +137,7 @@ export function reviewNames({ call, notice, reload, source, items, getState }) {
           <button type="button">${icon("rotate-ccw")}恢复默认</button></div>
         <textarea id="retranslatePrompt" maxlength="4000" rows="6" spellcheck="false"></textarea>
       </details>
-      <small class="review-cost">将发送 AppID、原名、原译名及提示词至 ${esc(new URL(source.endpoint).host)}，可能产生费用。开始后记住本次提示词。</small>
+      <small class="review-cost">将发送 AppID、原名、原译名、可用的 DLC 本体译名及提示词至 ${esc(new URL(source.endpoint).host)}，可能产生费用。开始后记住本次提示词。</small>
       <div id="reviewProgress" hidden>
         <progress aria-label="重译进度" max="${eligible.length || 1}" value="0"></progress>
         <span role="status"></span>

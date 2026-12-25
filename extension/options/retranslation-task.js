@@ -59,6 +59,7 @@ export async function runBatches({
       for (const item of batch) {
         item.busy = false;
         const row = rows.get(item.id);
+        item.baseTranslation = row?.baseTranslation;
         if (row?.name) {
           item.ai = row.name;
           if (!item.edited) item.name = row.name;

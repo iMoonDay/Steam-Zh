@@ -17,6 +17,7 @@ const labels = {
   original: "原文",
   englishName: "英文原名",
   appType: "应用类型",
+  parentAppId: "本体 AppID",
   groups: "分组",
   page: "发现页面",
   addedAt: "登记时间",

@@ -73,10 +73,11 @@ export function previewRetranslation(message) {
   return [...new Set(message.ids)].map((id) => inspect(id, lib, libs));
 }
 
-function validate(items, lib) {
+function validate(items, lib, parents) {
   check(Array.isArray(items) && items.length, "请选择需要重译的应用");
   const libs = ordered(state.libs, state.settings.libraryOrder);
   const seen = new Set();
+  const bases = new Map();
   return items.map(({ id, revision }) => {
     const item = inspect(id, lib, libs);
     check(
@@ -84,7 +85,26 @@ function validate(items, lib) {
       `AppID ${id} 的应用、译名或缓存已变化，请重新选择`,
     );
     seen.add(id);
-    return { appid: id, title: item.original, translation: item.before };
+    const input = { appid: id, title: item.original, translation: item.before };
+    const parent = parents?.get(id);
+    const type = state.games[id]?.appType;
+    if (
+      parent &&
+      (type === 32 || type == null) &&
+      state.games[parent]?.appType !== 32
+    ) {
+      if (!bases.has(parent)) {
+        const base = resolve(
+          state,
+          parent,
+          state.games[parent]?.original,
+          libs,
+        );
+        bases.set(parent, base.choice?.name);
+      }
+      if (bases.get(parent)) input.baseTranslation = bases.get(parent);
+    }
+    return input;
   });
 }
 
@@ -109,7 +129,7 @@ export function retranslationPort(port) {
       const rows = await retranslateBatch(
         lib,
         prompt,
-        () => validate(message.items, lib),
+        (parents) => validate(message.items, lib, parents),
         controller.signal,
       );
       if (!controller.signal.aborted) port.postMessage({ rows });

@@ -1,6 +1,6 @@
 import {forAchievements,parseDictionary,mergeAchievementChanges} from "./achievement-library.js";
 import { broadcastChanges, read, state, write } from "./db.js";
-import { queueAppTypes, cancelAppTypes } from "./app-types.js";
+import { queueAppTypes, cancelAppTypes, dlcParents } from "./app-types.js";
 import { fetchAiModels, queryAiBatch, queryProvider, queryTextBatch, queryRetranslation } from "./providers.js";
 import { addStoreHints } from "./store-descriptions.js";
 import { readSnapshot } from "./mirrors.js";
@@ -116,7 +116,16 @@ export function retranslateBatch(lib, prompt, prepare, taskSignal) {
       await checkAccess(lib);
       signal.throwIfAborted();
       check(state.libs[lib.id] === lib && lib.enabled && lib.platform === "ai", "AI 来源已变更");
-      return await queryRetranslation(prepare(), state.credentials[lib.id], signal, prompt);
+      const items = prepare();
+      const parents = await dlcParents(items.map((item) => item.appid), signal);
+      signal.throwIfAborted();
+      check(state.libs[lib.id] === lib && !sourcePause(lib.id), "AI 来源已变更或暂停");
+      // Read current effective names after the metadata request and recheck the
+      // selected rows before sending any titles to the configured AI service.
+      const batch = prepare(parents);
+      const rows = await queryRetranslation(batch, state.credentials[lib.id], signal, prompt);
+      const references = new Map(batch.map((item) => [item.appid, item.baseTranslation]));
+      return rows.map((row) => ({ ...row, baseTranslation: references.get(row.id) }));
     } catch (error) {
       if (error.stop || error.pause)
         await pauseSource(lib, signal, error, Date.now() + 300000);

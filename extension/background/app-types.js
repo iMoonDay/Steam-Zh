@@ -1,5 +1,5 @@
 import { state, write } from "./db.js";
-import { appTypes, check, hasRecord } from "../shared/model.js";
+import { appTypes, check, hasRecord, validId } from "../shared/model.js";
 
 // IStoreBrowseService uses EStoreAppType, while the client uses EAppType.
 const storeTypes = new Map([
@@ -32,6 +32,8 @@ async function fetchMetadata(ids, signal) {
   );
   const response = await fetch(url.href, {
     credentials: "omit",
+    referrerPolicy: "no-referrer",
+    redirect: "error",
     signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
   });
   check(response.ok, "Steam 项目类型查询失败 HTTP " + response.status);
@@ -42,12 +44,62 @@ async function fetchMetadata(ids, signal) {
     if (item?.success !== 1 || item.item_type !== 0 || item.id !== item.appid)
       continue;
     const name = typeof item.name === "string" ? item.name.trim() : "";
+    const parent = item.related_items?.parent_appid;
+    const parentId =
+      typeof parent === "number" || typeof parent === "string"
+        ? String(parent)
+        : "";
     metadata.set(String(item.appid), {
       appType: storeTypes.get(item.type),
+      parentAppId:
+        item.type === 4 && validId(parentId) && parentId !== String(item.appid)
+          ? parentId
+          : undefined,
       englishName: name && name.length <= 512 ? name : undefined,
     });
   }
   return metadata;
+}
+
+// Older records and client-only catalogs may know the type but not the base.
+// Look up only missing associations in the confirmed batch, never infer by title.
+export async function dlcParents(ids, signal) {
+  const parents = new Map();
+  const missing = [];
+  for (const id of ids) {
+    const game = state.games[id];
+    if (
+      game?.appType === 32 &&
+      validId(game.parentAppId) &&
+      game.parentAppId !== id
+    )
+      parents.set(id, game.parentAppId);
+    else if (
+      game?.appType === 32 ||
+      (!appTypes.has(game?.appType) && !(game?.typeRetryAt > Date.now()))
+    )
+      missing.push(id);
+  }
+  if (!missing.length) return parents;
+  const timeout = AbortSignal.timeout(4000);
+  for (let i = 0; i < missing.length; i += 50) {
+    signal.throwIfAborted();
+    const batch = missing.slice(i, i + 50);
+    try {
+      const data = await fetchMetadata(
+        batch,
+        AbortSignal.any([signal, timeout]),
+      );
+      for (const id of batch) {
+        const parent = data.get(id)?.parentAppId;
+        if (parent) parents.set(id, parent);
+      }
+    } catch {
+      signal.throwIfAborted();
+      break;
+    }
+  }
+  return parents;
 }
 
 // Only page requests for the English placeholder may need a name-only lookup.
@@ -114,6 +166,8 @@ async function drain() {
               changed = true;
             } else game.typeRetryAt = retryAt;
           }
+          if (game.appType === 32 && item?.parentAppId)
+            game.parentAppId = item.parentAppId;
           if (!game.englishName) {
             if (item?.englishName) {
               game.englishName = item.englishName;

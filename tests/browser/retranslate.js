@@ -383,6 +383,133 @@ try {
   assert.equal((await row("1")).choice.name, names[1]);
   console.log("Discard and page reload abort without applying previews OK");
 
+  // Steam's parent_appid is authoritative, including when a title has no prefix.
+  await worker.evaluate(() => {
+    globalThis.delayed = false;
+    globalThis.metadataRequests = [];
+    globalThis.dlcRequests = [];
+    globalThis.fetch = async (url, options) => {
+      if (!url.endsWith("/chat/completions")) {
+        const ids = JSON.parse(new URL(url).searchParams.get("input_json")).ids;
+        const records = ids.map(({ appid }) => {
+          const queried = metadataRequests.includes(appid);
+          metadataRequests.push(appid);
+          const base = { 42: 41, 43: 41, 44: 999, 45: 45, 46: 41, 47: 41 }[
+            appid
+          ];
+          if (appid === 47 && queried) throw new Error("Steam unavailable");
+          return {
+            id: appid,
+            appid,
+            success: 1,
+            item_type: 0,
+            type: appid === 43 || !base ? 0 : 4,
+            related_items: {
+              parent_appid: appid >= 46 && !queried ? undefined : base,
+            },
+          };
+        });
+        return Response.json({ response: { store_items: records.reverse() } });
+      }
+      const { messages } = JSON.parse(options.body);
+      const items = JSON.parse(messages[1].content);
+      dlcRequests.push({ items, instruction: messages[0].content });
+      const rows = [...items].reverse().map((i) => ({
+        appid: i.appid,
+        name: i.translation.replace("旧称", i.baseTranslation || "旧称"),
+      }));
+      return Response.json({
+        choices: [{ message: { content: JSON.stringify(rows) } }],
+      });
+    };
+  });
+  const dlcTitles = [
+    "Base",
+    "Expansion - Winter",
+    "Expansion Game",
+    "Expansion - Other",
+    "Expansion - Self",
+    "Expansion - Summer",
+    "Expansion - Unknown",
+  ];
+  await add(dlcTitles.map((original, i) => ({ id: String(i + 41), original })));
+  await api("save", {
+    lib: {
+      platform: "local",
+      enabled: true,
+      name: "DLC 词典",
+      names: {
+        41: "本体旧译名",
+        42: "旧称 冬日",
+        43: "独立游戏",
+        44: "无本体译名",
+        45: "无效关联",
+        46: "夏日",
+        47: "无法查证",
+      },
+    },
+  });
+  await wait(async () => (await row("47")).appType === 32);
+  await edit("41", "manual", "本体新译名");
+  await edit("41", "lock");
+  await set("aiBatchSize", 5);
+  await ui.reload();
+  await $("#keyword").fill("Expansion");
+  await ui.waitForFunction(
+    () => document.querySelector("#games table").ariaRowCount === "7",
+  );
+  await $("#all").check();
+  await open(42);
+  assert.match(await $(".review-cost").innerText(), /DLC 本体译名/);
+  assert.equal(await worker.evaluate(() => dlcRequests.length), 0);
+  await start.click();
+  await start.waitFor({ state: "hidden" });
+  const dlc = await worker.evaluate(() => dlcRequests);
+  const sent = dlc.flatMap((r) => r.items);
+  assert.equal(sent.length, 6);
+  assert.deepEqual(
+    sent
+      .filter((i) => i.baseTranslation)
+      .map((i) => [i.appid, i.baseTranslation]),
+    [
+      ["42", "本体新译名"],
+      ["46", "本体新译名"],
+    ],
+  );
+  assert.match(dlc[0].instruction, /不要补加本体名/);
+  assert.equal(await input(42).inputValue(), "本体新译名 冬日");
+  assert.equal(await input(46).inputValue(), "夏日");
+  assert.equal(await $(".review-base:visible").count(), 2);
+  assert.match(
+    await $('[data-app="42"] .review-base').innerText(),
+    /本体新译名/,
+  );
+  assert.equal(
+    await worker.evaluate(
+      () => metadataRequests.filter((id) => id === 42).length,
+    ),
+    1,
+  );
+  assert.equal(
+    await worker.evaluate(
+      () => metadataRequests.filter((id) => id === 46).length,
+    ),
+    2,
+  );
+  await ui.screenshot({
+    path: "output/playwright/retranslate-dlc.png",
+    animations: "disabled",
+    style: "progress::-webkit-progress-value { transition: none !important; }",
+  });
+  await save();
+  assert.equal((await row("41")).choice.name, "本体新译名");
+  assert.equal((await row("41")).mode, "locked");
+  assert.equal((await row("42")).choice.name, "本体新译名 冬日");
+  assert.equal((await row("46")).choice.name, "夏日");
+  console.log(
+    "DLC references: known, missing, locked, invalid, cached and unavailable OK",
+  );
+
   const many = Array.from({ length: 1000 }, (_, i) => ({
     id: String(1000 + i),
     original: "Sample " + i,

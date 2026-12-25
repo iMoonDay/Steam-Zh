@@ -194,6 +194,7 @@ async function handle(m, sender) {
             games[id] = {
               englishName: previous?.englishName,
               englishRetryAt: previous?.englishRetryAt,
+              ...(appType === 32 && previous?.parentAppId && { parentAppId: previous.parentAppId }),
               original: name,
               page: "library",
               appType,
