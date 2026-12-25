@@ -3,7 +3,7 @@
 <p align="center">汉化 Steam 游戏名称和成就，包含 DLC。支持手动翻译、AI 翻译、术语表与双语显示。</p>
 
 <p align="center">
-  <a href="extension/manifest.json"><img alt="版本 1.4.9" src="https://img.shields.io/badge/版本-1.4.9-087859"></a>
+  <a href="extension/manifest.json"><img alt="版本 1.5.0" src="https://img.shields.io/badge/版本-1.5.0-087859"></a>
   <img alt="Chromium 扩展" src="https://img.shields.io/badge/Chromium-Manifest_V3-2864AD">
 </p>
 

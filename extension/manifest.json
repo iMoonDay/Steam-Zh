@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Steam汉化小助手",
-  "version": "1.4.9",
+  "version": "1.5.0",
   "optional_host_permissions": ["https://*/*"],
   "description": "为 Steam 客户端、商店和社区提供中文翻译，管理游戏名称、本体与 DLC 成就，支持手动翻译与 AI 翻译。",
   "permissions": ["alarms", "storage", "unlimitedStorage"],
