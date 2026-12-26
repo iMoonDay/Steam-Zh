@@ -1,11 +1,11 @@
 {
   "概览": {
-    "译名": 2717,
+    "译名": 2724,
     "已锁定": 0
   },
   "version": 1,
   "locale": "zh-Hans",
-  "updated_at": "2026-12-25T21:40:59.774Z",
+  "updated_at": "2026-12-26T12:18:04.409Z",
   "entries": {
     "10": {
       "name": "反恐精英",
@@ -923,6 +923,12 @@
       "name": "蝙蝠侠：阿卡姆之城年度版",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "201810": {
+      "name": "德军总部：新秩序",
+      "source": "heybox",
+      "updated_at": "2026-12-26T10:17:47.743Z",
       "locked": false
     },
     "202750": {
@@ -2299,6 +2305,12 @@
       "updated_at": "2026-12-24T20:40:52.297Z",
       "locked": false
     },
+    "350080": {
+      "name": "德军总部：旧血脉",
+      "source": "heybox",
+      "updated_at": "2026-12-26T10:17:32.797Z",
+      "locked": false
+    },
     "350570": {
       "name": "消逝的光芒 开发工具",
       "source": "steam-buff",
@@ -3581,6 +3593,12 @@
       "name": "战锤：末世鼠疫2",
       "source": "steam-buff",
       "updated_at": "2026-12-14T04:21:34.259Z",
+      "locked": false
+    },
+    "552520": {
+      "name": "孤岛惊魂5",
+      "source": "heybox",
+      "updated_at": "2026-12-25T22:01:45.188Z",
       "locked": false
     },
     "552620": {
@@ -5971,6 +5989,12 @@
       "updated_at": "2026-12-18T05:33:26.522Z",
       "locked": false
     },
+    "1056960": {
+      "name": "德军总部：新血脉",
+      "source": "heybox",
+      "updated_at": "2026-12-26T10:17:27.999Z",
+      "locked": false
+    },
     "1057090": {
       "name": "精灵与萤火意志",
       "source": "steam-buff",
@@ -7835,6 +7859,12 @@
       "name": "坦克小队",
       "source": "heybox",
       "updated_at": "2026-12-18T10:12:16.223Z",
+      "locked": false
+    },
+    "1501750": {
+      "name": "堕落之主",
+      "source": "heybox",
+      "updated_at": "2026-12-26T10:17:31.448Z",
       "locked": false
     },
     "1502660": {
@@ -12404,6 +12434,12 @@
       "updated_at": "2026-12-19T13:20:13.704Z",
       "locked": false
     },
+    "3159330": {
+      "name": "刺客信条：影",
+      "source": "heybox",
+      "updated_at": "2026-12-25T21:56:43.142Z",
+      "locked": false
+    },
     "3161310": {
       "name": "Hela：鼠鼠奇旅",
       "source": "heybox",
@@ -15303,9 +15339,9 @@
       "locked": false
     },
     "4918070": {
-      "name": "你一半我一半",
+      "name": "一人一半",
       "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
-      "updated_at": "2026-12-18T20:58:01.017Z",
+      "updated_at": "2026-12-25T21:54:22.329Z",
       "locked": false
     },
     "4921660": {
@@ -16158,6 +16194,12 @@
       "name": "传说之冠",
       "source": "heybox",
       "updated_at": "2026-12-24T20:32:59.748Z",
+      "locked": false
+    },
+    "5604610": {
+      "name": "各位乘客，请系好安全带",
+      "source": "fd02a0e2-fedf-471a-aea9-9cee8da52451",
+      "updated_at": "2026-12-25T21:59:21.311Z",
       "locked": false
     },
     "5608670": {
